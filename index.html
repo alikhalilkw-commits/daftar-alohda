@@ -104,6 +104,7 @@ label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 }
 .c-date,.c-n{display:none;font-size:13px}
 .acts2{display:flex;gap:6px}
+.dsh{display:none}.dfull,.dsh,.hdx{font-style:normal}
 /* شريط النسبة */
 .prg{background:var(--card);border-radius:12px;padding:9px 12px;margin-top:8px}
 .pbar{height:8px;border-radius:5px;background:#F1EFE8;overflow:hidden}.pbar i{display:block;height:100%;border-radius:5px;transition:width .4s}
@@ -149,6 +150,36 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
   .lfl{display:inline;color:var(--mute);font-weight:500}
   .sh .h{padding:12px 14px}.fb{padding:12px 14px;gap:10px}.ft{padding:10px 14px max(14px,env(safe-area-inset-bottom))}
   .bt{min-height:44px;font-size:14px}
+}
+/* جدول الجوال: نفس أعمدة الشيت */
+@media (max-width:699px){
+  .list{border-radius:12px}
+  .hd{display:grid;background:#1D1D1B;color:#fff;font-size:11px;font-weight:600;padding:8px 8px}
+  .hd,.row{grid-template-columns:38px 46px minmax(0,1fr) 54px 58px 54px;gap:5px;align-items:center}
+  .hdx{display:none}
+  .row{display:grid;padding:9px 8px}
+  .row .c-date,.row .c-n{display:block;font-size:11px;color:var(--ink)}
+  .dfull{display:none}.dsh{display:inline}
+  .row .c-n .chip{font-size:10px;padding:1px 4px;white-space:nowrap}
+  .row .mt2.d{display:none}
+  .row .ds{font-size:12px;line-height:1.35;font-weight:600}
+  .amw{display:contents}
+  .amw .am,.row .am{font-size:12px;text-align:left;direction:ltr}
+  .row .lf{display:block;font-size:12px;font-weight:700;text-align:left;direction:ltr}
+  .lfl{display:none}
+  .acts2{gap:4px;justify-content:flex-end}
+  .ib{width:25px;height:25px;border-radius:7px;font-size:11px}
+  .ib.dl.arm{padding:0 4px;font-size:10px}
+  .tot{padding:9px 8px;font-size:13px}
+}
+@media (max-width:380px){
+  .hd,.row{grid-template-columns:32px 40px minmax(0,1fr) 52px 54px 24px;gap:4px;padding-left:6px;padding-right:6px}
+  .hd{font-size:10.5px}
+  .row .c-date,.row .c-n{font-size:10.5px}.row .c-n .chip{font-size:9.5px;padding:1px 3px}
+  .row .ds{font-size:11.5px}
+  .amw .am,.row .am,.row .lf{font-size:11.5px}
+  .acts2{flex-direction:column;gap:4px}
+  .ib{width:24px;height:24px;font-size:10.5px}
 }
 @media (max-width:360px){
   .ac{flex-direction:column;gap:2px}
@@ -209,11 +240,11 @@ function draw(){
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 استلمت'+(d.all?' (كل العهد)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 صرفت</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ زيادة':'💰 الباقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
   $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>صرفت <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ كل الحركات لها فواتير</span>')+'</div>';
-  var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">الباقي من العهدة</span><span></span></div>';
+  var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">الباقي<i class="hdx"> من العهدة</i></span><span></span></div>';
   if(!d.rows.length)L+='<div class="empty">ما في حركات في '+esc(name)+'</div>';
   d.rows.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
     var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' اتسوّت':' · مرحّل '+(r.carry>=0?'+':'')+f3(r.carry)):''):(IC[r.cat]||'📦')+' '+esc(r.desc);
-    L+='<div class="row'+(rec?' rec':'')+'"><span class="c-date">'+r.date+'</span><span class="c-n"><span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span></span>'+
+    L+='<div class="row'+(rec?' rec':'')+'"><span class="c-date"><i class="dfull">'+r.date+'</i><i class="dsh">'+String(r.date).slice(0,5)+'</i></span><span class="c-n"><span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span></span>'+
     '<div class="x"><div class="ds">'+ds+'</div><div class="mt2 d">'+r.date+' · <span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span>'+(rec?'':(r.link?' · <a href="'+esc(r.link)+'" target="_blank" style="color:#17804F">📄 الفاتورة</a>':' · <span style="color:#B07300">⚠️ بدون فاتورة</span>'))+'</div>'+
     (rec?'':'<div class="mt2" style="display:none"></div>')+'</div>'+
     '<span class="amw"><span class="am" style="'+(rec?'color:#17804F':'')+'">'+(rec?'+':'')+f3(r.amt)+'</span><span class="lf" style="color:'+(r.left<0?'#C0392B':'#17804F')+'"><i class="lfl">'+(r.left<0?'زيادة ':'الباقي ')+'</i>'+f3(r.left)+'</span></span>'+
