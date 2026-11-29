@@ -228,7 +228,7 @@ var EXEC='https://script.google.com/macros/s/AKfycbzQhLHT0NezsNG0xNzXLp_V0peD1mc
 function run(fn){var a=[PIN].concat([].slice.call(arguments,1));return fetch(EXEC,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({mfn:fn,args:a})}).then(function(r){return r.text()}).then(function(t){var j;try{j=JSON.parse(t)}catch(e){throw new Error('ما قدرت أوصل للنظام، جرّب مرة ثانية')}if(j.err){if(/PIN_BAD/.test(j.err)){askPin(true);throw new Error('الرقم السري غلط')}throw new Error(j.err)}return j.res},function(){throw new Error('ما في اتصال بالنت، جرّب مرة ثانية')})}
 function askPin(bad){try{localStorage.removeItem('daftarPin')}catch(e){}PIN='';sheet('<div class="h"><span class="ic" style="background:#FDE7D6;color:#993C1D">🔒</span><div><b>الرقم السري</b><small>مرة وحدة بس على هالجهاز</small></div></div><div class="fb"><input class="in" id="pn" inputmode="numeric" type="password" placeholder="••••" style="text-align:center;font-size:24px;letter-spacing:8px">'+(bad?'<div class="nt r">الرقم غلط، جرّب مرة ثانية</div>':'')+'</div><div class="ft"><button class="bt dk" id="pk">دخول</button></div>');$('pk').onclick=function(){PIN=$('pn').value.trim();try{localStorage.setItem('daftarPin',PIN)}catch(e){}closeSheet();load()};setTimeout(function(){$('pn').focus()},100)}
 function load(quiet){if(BUSY)return;BUSY=true;$('rf').classList.add('spin');
-  run('mData',SEL).then(function(d){D=d;draw();$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})
+  run('mData',SEL).then(function(d){D=d;try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})
   .catch(function(e){if(!quiet)toast('ما قدرت أحمّل: '+e.message)})
   .then(function(){BUSY=false;$('rf').classList.remove('spin')})}
 function chipCol(n){return n%2?['#FFEBDD','#B4531A']:['#E4EDFA','#2F5DA8']}
@@ -247,7 +247,7 @@ function draw(){
   h+='</div></div>';
   $('sel').innerHTML=h;
   $('barB').onclick=function(){OPEN=!OPEN;draw()};
-  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;$('list').innerHTML='<div class="empty">جاري التحميل…</div>';draw0();load()}});
+  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd)D=JSON.parse(cd)}catch(e){}if(!D)$('list').innerHTML='<div class="empty">جاري التحميل…</div>';draw0();load()}});
   var ov=t.left<0;
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 استلمت'+(d.all?' (كل العهد)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 صرفت</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ زيادة':'💰 الباقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
@@ -336,5 +336,5 @@ document.querySelectorAll('.ac').forEach(function(b){b.onclick=function(){openFo
 $('rf').onclick=function(){load()};
 setInterval(function(){if(PIN&&!$('ov').classList.contains('on')&&!OPEN&&!document.hidden)load(true)},20000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load(true)});
-if(PIN)load();else askPin(false);
+if(PIN){try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd){D=JSON.parse(cd);draw();$('upd').textContent='جاري التحديث…'}}catch(e){}load()}else askPin(false);
 </script><script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(e.target.click)e.target.click()}_lt=n},{passive:false});</script></body></html>
