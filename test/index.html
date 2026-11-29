@@ -374,7 +374,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 #lgn .hi{margin-top:22px;font-size:22px;font-weight:800}
 #lgn .sub{margin-top:2px;font-size:13px;font-weight:600;opacity:.6}
 #lgn .fid{margin-top:26px;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#FF8B2E;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#lgn .fid:active{transform:scale(.96)}
+#lgn .fid:active{transform:scale(.96)}#lgn .fid.busy{opacity:.6;pointer-events:none}
 #lgn .fid.pulse{box-shadow:0 0 0 0 rgba(232,115,28,.45);animation:lpul 2s infinite}@keyframes lpul{0%{box-shadow:0 0 0 0 rgba(232,115,28,.45)}70%{box-shadow:0 0 0 14px rgba(232,115,28,0)}100%{box-shadow:0 0 0 0 rgba(232,115,28,0)}}
 #lgn .fid svg{width:46px;height:46px}
 #lgn .fl{margin-top:8px;font-size:12.5px;font-weight:700;opacity:.75}
@@ -728,7 +728,7 @@ function render(t,end){
 function finishLogin(){ // put logo into the page flow so it scrolls with the keyboard
  var ph=L('lph'),g=L('lgw');if(g.parentNode!==ph){G=geo();render(99999,'login');ph.appendChild(g)}L('lglw').style.opacity=0;L('lcov').style.opacity=0;
  ['lf1','lf2','lf3'].forEach(function(x){L(x).style.opacity=1;L(x).style.transform='none'});state='login';
- setTimeout(function(){try{if(matchMedia('(any-pointer:fine)').matches)L('pn').focus()}catch(e){}},50)}
+ setTimeout(function(){try{if(matchMedia('(any-pointer:fine)').matches&&!bioOn())L('pn').focus()}catch(e){}},50)}
 function play(end,quick,done){greet();root.style.display='block';root.classList.remove('out');
  var g=L('lgw');if(g.parentNode!==root)root.insertBefore(g,L('lcov'));
  ['lf1','lf2','lf3'].forEach(function(x){L(x).style.opacity=0});
@@ -764,17 +764,17 @@ function bioUI(){var on=bioOn(),show=BIO.avail;L('lfid').style.display=L('lfl').
 BIO.ready=(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable():Promise.resolve(false))
  .then(function(v){BIO.avail=!!v&&window.isSecureContext}).catch(function(){BIO.avail=false}).then(bioUI);
 function note(t){L('lnote').textContent=t;clearTimeout(note._t);note._t=setTimeout(function(){L('lnote').textContent=''},4500)}
-function bioLogin(){if(!bioOn()){note('ادخل بالرقم السري أول مرة، بعدها نفعّل '+BIO.name);L('pn').focus();return}
+function bioLogin(){if(BIO.busy)return;if(!bioOn()){note('ادخل بالرقم السري أول مرة، بعدها نفعّل '+BIO.name);L('pn').focus();return}
  var c;try{c=JSON.parse(localStorage.getItem(FK))}catch(e){}
  var pin='';try{pin=localStorage.getItem('tst_daftarPin')||c.p||''}catch(e){}
- navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id:unb64(c.id)}],userVerification:'required',timeout:60000}})
+ BIO.busy=true;L('lfid').classList.add('busy');navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id:unb64(c.id)}],userVerification:'required',timeout:60000}})
  .then(function(a){if(!a)throw new Error('x');if(!pin){note('ادخل بالرقم السري مرة وحدة');return}enter(pin,true)})
- .catch(function(e){if(e&&e.name==='NotAllowedError')note('تم الإلغاء — حاول مرة ثانية أو ادخل بالرقم السري');else note('تعذّر '+BIO.name+' — ادخل بالرقم السري')})}
+ .catch(function(e){if(e&&e.name==='NotAllowedError')note('تم الإلغاء — اضغط الأيقونة مرة ثانية أو ادخل بالرقم السري');else note('تعذّر '+BIO.name+' — ادخل بالرقم السري')}).then(function(){BIO.busy=false;L('lfid').classList.remove('busy')})}
 function bioEnable(pin){return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'دفتر العهدة — المساح الآلي',id:location.hostname},user:{id:rnd(16),name:'daftar313',displayName:'دفتر العهدة · قسيمة 313'},
   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,attestation:'none'}})
  .then(function(cr){localStorage.setItem(FK,JSON.stringify({id:b64(cr.rawId),p:pin}));bioUI();return true})}
 function askBio(pin){var f=['lf1','lf2'];f.forEach(function(x){L(x).style.display='none'});L('lask').style.display='block';
- L('lasky').onclick=function(){var b=this;b.disabled=true;b.textContent='جارٍ التفعيل…';bioEnable(pin).then(function(){toast('✓ تم تفعيل '+BIO.name);done()}).catch(function(){b.disabled=false;b.textContent='تفعيل';L('lasksb').textContent='ما تم التفعيل — حاول مرة ثانية أو اضغط «ليس الآن»'})};
+ L('lasky').onclick=function(){var b=this;if(b.disabled)return;b.disabled=true;b.textContent='جارٍ التفعيل…';bioEnable(pin).then(function(){toast('✓ تم تفعيل '+BIO.name);done()}).catch(function(){b.disabled=false;b.textContent='تفعيل';L('lasksb').textContent='ما تم التفعيل — حاول مرة ثانية أو اضغط «ليس الآن»'})};
  L('laskn').onclick=function(){try{localStorage.setItem(AK,'1')}catch(e){}done()};
  function done(){hide();setTimeout(function(){L('lask').style.display='none';f.forEach(function(x){L(x).style.display=''})},500)}}
 L('lfid').onclick=bioLogin;
@@ -783,7 +783,7 @@ L('pn').addEventListener('focus',function(){setTimeout(function(){L('lf2').scrol
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function firstToday(){var k='tst_introDay',v=null;try{v=localStorage.getItem(k);localStorage.setItem(k,today())}catch(e){}return v!==today()}
 return {
- start:function(hasPin){var q=!firstToday();if(hasPin&&bioOn()){play('login',q,function(){finishLogin();setTimeout(function(){if(BIO.avail)bioLogin()},250)});return}if(hasPin)play('enter',q,function(){if(pend!==null||!PIN){var b=pend==='bad';pend=null;toLogin(b)}else hide()});else play('login',q,finishLogin)},
+ start:function(hasPin){var q=!firstToday();if(hasPin&&bioOn()){play('login',q,finishLogin);return}if(hasPin)play('enter',q,function(){if(pend!==null||!PIN){var b=pend==='bad';pend=null;toLogin(b)}else hide()});else play('login',q,finishLogin)},
  show:function(bad){if(running){pend=bad?'bad':'ok';return}if(state==='login'){if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى');return}
    greet();root.style.display='block';root.classList.remove('out');finishLogin();if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى')},
  _render:function(t,end){G=geo();render(t,end)}
