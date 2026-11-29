@@ -335,17 +335,29 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 @media (max-width:699px),(any-pointer:coarse){
  .tiles .k{white-space:normal}
  .tiles .s{white-space:normal;line-height:1.35}
- .hd,.row{grid-template-columns:36px 44px minmax(0,1fr) 56px 58px 36px!important}
- .ib{width:32px!important;height:32px!important;font-size:13px!important}
- .row .acts2{flex-direction:column!important;align-items:center;gap:4px!important}
- /* زر تأكيد الحذف: يطلع واضح فوق أرقام الصف بدل ما ينحشر في العمود */
- .row .ib.dl.arm{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:auto!important;height:40px!important;padding:0 14px!important;font-size:13px!important;z-index:3;box-shadow:0 4px 14px rgba(192,57,43,.35);white-space:nowrap}
+ /* وضع السحب: الأزرار تنشال من الجدول */
+ .row .acts2{display:none!important}
+ .hd,.row{grid-template-columns:40px 48px minmax(0,1fr) 60px 64px!important}
+ .hd>span:last-child{display:none}
  .hchg{min-height:36px}
  .tbn a{display:inline-block;padding:6px 4px}
 }
 @media (max-width:380px){
- .hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 54px 56px 34px!important}
+ .hd,.row{grid-template-columns:34px 42px minmax(0,1fr) 56px 60px!important}
 }
+/* ===== بار السحب (تصميم A) ===== */
+.swp{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.swp>.row{position:relative;z-index:2;background:#fff;border-bottom:0!important;touch-action:pan-y;will-change:transform}
+.swp>.row.rec{background:#EEF7F1}
+.swp>.row.anim{transition:transform .22s ease}
+.swp>.row.sw{box-shadow:6px 0 12px rgba(0,0,0,.08)}
+.swb{position:absolute;left:0;top:0;bottom:0;display:flex;z-index:1}
+.swb button{width:84px;display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;font:700 13.5px Cairo,sans-serif;border:0;padding:0;cursor:pointer}
+.swb button i{font-style:normal;font-size:14px;line-height:1}
+.swb .se{background:#2F6FD6}.swb .sd{background:#D2403A}
+.swb.cf .se{display:none}.swb.cf .sd{width:168px}
+.swb .sd:disabled{opacity:.7}
+.swp:not(.act) .swb{visibility:hidden}
 /* شاشات ضيقة جداً (الفولد مقفول وأندرويد صغير) */
 @media (max-width:370px){
  .top{gap:6px;padding:8px}
@@ -448,6 +460,7 @@ function draw(){
   if(goB)LE.scrollTop=LE.scrollHeight;else LE.scrollTop=keep;
   document.querySelectorAll('.ib.ed').forEach(function(b){b.onclick=function(){openEdit(+b.dataset.s,b.dataset.g)}});
   document.querySelectorAll('.ib.dl').forEach(function(b){b.onclick=function(){del(b)}});
+  if(window.swInit)swInit();
 }
 function item(k,t,s){var on=String(SEL)===k;return '<div class="it'+(on?' on':'')+'" data-k="'+k+'"><span class="rb"></span><div class="x"><b>'+t+'</b><small>'+s+'</small></div></div>'}
 function draw0(){if(D)draw()}
@@ -542,7 +555,7 @@ function openEdit(src,sig){
   }).catch(function(e){closeSheet();toast('⚠️ '+e.message);load()})}
 document.querySelectorAll('.ac').forEach(function(b){b.onclick=function(){openForm(b.dataset.f)}});
 $('rf').onclick=function(){load()};
-setInterval(function(){if(PIN&&!$('ov').classList.contains('on')&&!OPEN&&!document.hidden)load(true)},20000);
+setInterval(function(){if(PIN&&!$('ov').classList.contains('on')&&!OPEN&&!window._swOpen&&!document.hidden)load(true)},20000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load(true)});
 
 </script><script>
@@ -604,9 +617,40 @@ if(PIN){try{var cd=localStorage.getItem('tst_daftarD_'+SEL);if(cd){D=JSON.parse(
 (function(){var sy=0;
 function sc(el){while(el&&el!==document.body){if(el.id==='list'||el.classList&&(el.classList.contains('sh')||el.classList.contains('dd')))return el;el=el.parentNode}return null}
 document.addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHeight<=500)return;var el=sc(e.target);if(!el){e.preventDefault();return}
+document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHeight<=500)return;var el=sc(e.target);if(!el){(e.cancelable&&e.preventDefault());return}
  var y=e.touches[0].clientY,down=y>sy;
- if(el.scrollHeight<=el.clientHeight+1){e.preventDefault();return}
- if(down&&el.scrollTop<=0)e.preventDefault();
- else if(!down&&el.scrollTop+el.clientHeight>=el.scrollHeight-1)e.preventDefault();},{passive:false});
+ if(el.scrollHeight<=el.clientHeight+1){(e.cancelable&&e.preventDefault());return}
+ if(down&&el.scrollTop<=0)(e.cancelable&&e.preventDefault());
+ else if(!down&&el.scrollTop+el.clientHeight>=el.scrollHeight-1)(e.cancelable&&e.preventDefault());},{passive:false});
+})();</script><script>/* ===== سحب الصف: تعديل وحذف (تصميم A) ===== */
+(function(){
+var MQ=matchMedia('(max-width:699px),(any-pointer:coarse)'),OPEN=null,BW=168;
+function sc(){var w=document.querySelector('.wrap');var m=w&&getComputedStyle(w).transform;if(m&&m!=='none'){var a=m.match(/matrix\(([^,]+)/);if(a)return parseFloat(a[1])||1}return 1}
+function close(w,now){if(!w)return;var r=w.querySelector('.row');r.classList.add('anim');r.style.transform='';r.classList.remove('sw');var b=w.querySelector('.swb');setTimeout(function(){if(OPEN!==w)w.classList.remove('act');b.classList.remove('cf');var d=b.querySelector('.sd');d.innerHTML='<i>🗑</i>حذف';d.disabled=false},now?0:220);if(OPEN===w){OPEN=null;window._swOpen=false}}
+function open(w){if(OPEN&&OPEN!==w)close(OPEN);w.classList.add('act');var r=w.querySelector('.row');r.classList.add('anim','sw');r.style.transform='translateX('+BW+'px)';OPEN=w;window._swOpen=true}
+window.swClose=function(){close(OPEN)};
+window.swInit=function(){OPEN=null;window._swOpen=false;if(!MQ.matches)return;
+ document.querySelectorAll('#list .row').forEach(function(r){
+  var ed=r.querySelector('.ib.ed'),dl=r.querySelector('.ib.dl');if(!ed)return;
+  var w=document.createElement('div');w.className='swp';r.parentNode.insertBefore(w,r);
+  var b=document.createElement('div');b.className='swb';
+  b.innerHTML='<button class="se" type="button"><i>✏️</i>تعديل</button><button class="sd" type="button"><i>🗑</i>حذف</button>';
+  w.appendChild(b);w.appendChild(r);
+  b.querySelector('.se').onclick=function(){close(w,true);ed.click()};
+  b.querySelector('.sd').onclick=function(){var d=this;
+   if(!b.classList.contains('cf')){b.classList.add('cf');d.innerHTML='<i>🗑</i>تأكيد الحذف';return}
+   d.disabled=true;d.textContent='جارٍ الحذف…';ARM=dl.dataset.s+'|'+dl.dataset.g;ARMT=Date.now();del(dl)};
+  var x0,y0,dx,mode,base;
+  r.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;mode=null;base=(OPEN===w)?BW:0;r.classList.remove('anim')},{passive:true});
+  r.addEventListener('touchmove',function(e){var t=e.touches[0],mx=(t.clientX-x0)/sc(),my=(t.clientY-y0)/sc();
+   if(!mode){if(Math.abs(mx)<8&&Math.abs(my)<8)return;mode=Math.abs(mx)>Math.abs(my)?'h':'v';if(mode==='h'&&OPEN&&OPEN!==w)close(OPEN)}
+   if(mode!=='h')return;w.classList.add('act');if(e.cancelable)e.preventDefault();dx=Math.max(0,Math.min(BW+30,base+mx));r.style.transform='translateX('+dx+'px)'},{passive:false});
+  r.addEventListener('touchend',function(){if(mode!=='h'){if(OPEN===w&&mode===null)close(w);return}
+   if(dx>BW*0.4)open(w);else close(w)});
+ });
+};
+// لمس أي مكان خارج الصف المفتوح يرجعه
+document.addEventListener('touchstart',function(e){if(OPEN&&!OPEN.contains(e.target))close(OPEN)},{passive:true,capture:true});
+document.addEventListener('mousedown',function(e){if(OPEN&&!OPEN.contains(e.target))close(OPEN)},true);
+document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
 })();</script></body></html>
