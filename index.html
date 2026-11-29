@@ -279,6 +279,17 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 .t1.r{border:1.5px solid rgba(192,57,43,.45)!important}
 .t1.b{border:1.5px solid rgba(39,80,10,.45)!important}
 .t1.x{border:1.5px solid rgba(192,57,43,.6)!important}
+
+/* أرقام الكروت أكبر في الشاشات العريضة */
+@media (min-width:700px) and (any-pointer:coarse){
+ .tiles .v{font-size:23px!important}.tiles .k{font-size:12.5px}.tiles .s{font-size:11.5px}
+ .t1{padding:10px 14px!important;gap:3px}
+}
+@media (min-width:700px) and (not (any-pointer:coarse)){
+ .tiles .v{font-size:34px!important;line-height:1.2}.tiles .k{font-size:15px}.tiles .s{font-size:13px}
+ .t1{padding:14px 20px!important;gap:4px}
+ .tiles.v1{gap:14px}
+}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><span class="hdv"></span><div class="hc"><div class="h1r"><h1 id="hN">دفتر العهدة</h1><span class="hst" id="hS"></span></div><p id="hM">قسيمة 313 · المطلاع · شركة المساح الآلي</p></div>
