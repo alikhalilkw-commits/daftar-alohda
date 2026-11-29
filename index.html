@@ -390,7 +390,7 @@ function draw(){
     (rec?'':'<div class="mt2" style="display:none"></div>')+'</div>'+
     '<span class="amw"><span class="am" style="'+(rec?'color:#17804F':'')+'">'+(rec?'+':'')+f3(r.amt)+'</span><span class="lf" style="color:'+(r.left<0?'#C0392B':'#17804F')+'"><i class="lfl">'+(r.left<0?'زيادة ':'الباقي ')+'</i>'+f3(r.left)+'</span></span>'+
     '<span class="acts2"><button class="ib ed" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="تعديل">✏️</button><button class="ib dl" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="حذف">🗑</button></span></div>'});
-  if(d.nExp){L+='<div class="tot"><span>'+(d.all?'الإجمالي (كل العهد)':'الإجمالي')+'</span><span style="color:#C0392B">'+f3(t.spent)+'</span></div>'}
+  
   var LE=$('list'),nR=d.rows.length,atB=LE.scrollHeight-LE.scrollTop-LE.clientHeight<40,goB=window._nR==null||nR>window._nR||atB,keep=LE.scrollTop;
   LE.innerHTML=L;window._nR=nR;
   if(goB)LE.scrollTop=LE.scrollHeight;else LE.scrollTop=keep;
