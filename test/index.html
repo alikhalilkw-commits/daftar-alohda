@@ -470,7 +470,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 <form class="fx" id="lf2" style="width:100%" onsubmit="return false" autocomplete="on">
 <div class="or" id="lor">أو الرقم السري</div>
 <input type="text" name="username" value="daftar313" autocomplete="username" style="display:none" aria-hidden="true">
-<div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
+<div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password webauthn" placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
 <div id="lerr" role="alert"></div>
 <button class="go" id="pk" type="submit">دخول</button></form>
 <div id="lask" style="display:none;width:100%;text-align:center"><div class="fid" style="margin:22px auto 0;pointer-events:none" id="laskic"></div><div class="hi" style="font-size:19px;margin-top:14px" id="lasktt">تفعيل الدخول بـ Face ID؟</div><div class="sub" style="margin-top:6px;line-height:1.6" id="lasksb">المرة الجاية تفتح الدفتر بنظرة بدل الرقم السري</div><button class="go" id="lasky" type="button" style="margin-top:22px">تفعيل</button><button type="button" id="laskn" style="margin-top:10px;background:none;border:0;color:#F3F0EA;opacity:.6;font:700 15px Cairo,sans-serif;height:44px;width:100%">ليس الآن</button></div>
@@ -729,7 +729,7 @@ function render(t,end){
 }
 function finishLogin(){ // put logo into the page flow so it scrolls with the keyboard
  var ph=L('lph'),g=L('lgw');if(g.parentNode!==ph){G=geo();render(99999,'login');ph.appendChild(g)}L('lglw').style.opacity=0;L('lcov').style.opacity=0;
- ['lf1','lf2','lf3'].forEach(function(x){L(x).style.opacity=1;L(x).style.transform='none'});state='login';
+ ['lf1','lf2','lf3'].forEach(function(x){L(x).style.opacity=1;L(x).style.transform='none'});state='login';try{cmStart()}catch(e){}
  setTimeout(function(){try{if(matchMedia('(any-pointer:fine)').matches&&!bioOn())L('pn').focus()}catch(e){}},50)}
 function play(end,quick,done){greet();root.style.display='block';root.classList.remove('out');
  var g=L('lgw');if(g.parentNode!==root)root.insertBefore(g,L('lcov'));
@@ -739,7 +739,7 @@ function play(end,quick,done){greet();root.style.display='block';root.classList.
  function f(ts){if(t0===null)t0=ts;var t=(ts-t0)*k;render(Math.min(t,total),end);if(t<total)requestAnimationFrame(f);else{running=false;done&&done()}}
  requestAnimationFrame(f)}
 function toLogin(bad){G=geo();var t0=null;running=true;function f(ts){if(t0===null)t0=ts;var t=3050+(ts-t0);render(Math.min(t,4350),'login');if(t<4350)requestAnimationFrame(f);else{running=false;finishLogin();if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى')}}requestAnimationFrame(f)}
-function hide(){root.classList.add('out');setTimeout(function(){if(root.classList.contains('out'))root.style.display='none'},500);state=''}
+function hide(){try{cmStop()}catch(e){}root.classList.add('out');setTimeout(function(){if(root.classList.contains('out'))root.style.display='none'},500);state=''}
 function err(msg){var f=L('lfld');f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');L('lerr').textContent=msg;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function submit(){var v=L('pn').value.trim();if(!v){err('أدخل الرقم السري');L('pn').focus();return}enter(v,false)}
 function enter(v,viaBio){var b=L('pk');
@@ -768,7 +768,7 @@ BIO.ready=(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatfo
 function note(t){L('lnote').textContent=t;clearTimeout(note._t);note._t=setTimeout(function(){L('lnote').textContent=''},4500)}
 function bioLogin(){if(BIO.busy)return;if(!bioOn()){note('ادخل بالرقم السري أول مرة، بعدها نفعّل '+BIO.name);L('pn').focus();return}
  var pin='';try{var c=JSON.parse(localStorage.getItem(FK))||{};pin=localStorage.getItem('tst_daftarPin')||c.p||''}catch(e){}
- BIO.busy=true;L('lfid').classList.add('busy');note('جارٍ فتح '+BIO.name+'…');
+ cmStop();BIO.busy=true;L('lfid').classList.add('busy');note('جارٍ فتح '+BIO.name+'…');
  var fin=false,tm=setTimeout(function(){if(fin)return;fin=true;BIO.busy=false;L('lfid').classList.remove('busy');note('ما انفتح '+BIO.name+' — اضغط الأيقونة مرة ثانية أو ادخل بالرقم السري')},12000);
  var req;try{
   // بدون تحديد مفتاح: الآيفون يدوّر على مفتاح الدفتر بنفسه (أضمن مع Passwords و Chrome)
@@ -787,7 +787,17 @@ function askBio(pin){var f=['lf1','lf2'];f.forEach(function(x){L(x).style.displa
  L('lasky').onclick=function(){var b=this;if(b.disabled)return;b.disabled=true;b.textContent='جارٍ التفعيل…';bioEnable(pin).then(function(){toast('✓ تم تفعيل '+BIO.name);done()}).catch(function(){b.disabled=false;b.textContent='تفعيل';L('lasksb').textContent='ما تم التفعيل — حاول مرة ثانية أو اضغط «ليس الآن»'})};
  L('laskn').onclick=function(){try{localStorage.setItem(AK,'1')}catch(e){}done()};
  function done(){hide();setTimeout(function(){L('lask').style.display='none';f.forEach(function(x){L(x).style.display=''})},500)}}
-L('lfid').onclick=bioLogin;
+/* Face ID بدون شاشة أبل الكبيرة: نخلي مفتاح الدفتر يطلع فوق الكيبورد (Passkey autofill) */
+var CM={on:false,ac:null};
+function cmStart(){if(!bioOn()||!BIO.avail||CM.on)return;
+ var ok=window.PublicKeyCredential&&PublicKeyCredential.isConditionalMediationAvailable?PublicKeyCredential.isConditionalMediationAvailable():Promise.resolve(false);
+ ok.then(function(v){if(!v||CM.on)return;CM.on=true;CM.ac=window.AbortController?new AbortController():null;
+  var pin='';try{var c=JSON.parse(localStorage.getItem(FK))||{};pin=localStorage.getItem('tst_daftarPin')||c.p||''}catch(e){}
+  navigator.credentials.get({mediation:'conditional',signal:CM.ac&&CM.ac.signal,publicKey:{challenge:rnd(32),rpId:location.hostname,userVerification:'required',timeout:300000}})
+  .then(function(a){CM.on=false;if(a&&pin){note('');enter(pin,true)}})
+  .catch(function(){CM.on=false})}).catch(function(){})}
+function cmStop(){try{CM.ac&&CM.ac.abort()}catch(e){}CM.on=false}
+L('lfid').onclick=function(){if(CM.on){L('pn').focus();note('اختار «daftar313» فوق الكيبورد — يفتح بـ '+BIO.name+' على طول');return}bioLogin()};
 L('lfoff').onclick=function(){try{localStorage.removeItem(FK);localStorage.removeItem(AK)}catch(e){}bioUI();note('تم إيقاف '+BIO.name)};
 L('pn').addEventListener('focus',function(){setTimeout(function(){L('lf2').scrollIntoView({block:'center',behavior:'smooth'})},350)});
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
