@@ -325,13 +325,52 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
  .t1.r .s,.t1.g .s{white-space:normal;line-height:1.35}.t1.r .s span,.t1.g .s span{display:block;white-space:nowrap}.t1.r .s .sd,.t1.g .s .sd{display:none}
 }
 .tbn{flex:none;background:repeating-linear-gradient(45deg,#FFE08A,#FFE08A 12px,#FFD35A 12px,#FFD35A 24px);color:#4A3600;font-size:12px;font-weight:700;text-align:center;padding:4px 8px}.tbn a{color:#7A3E00;text-decoration:underline}
+
+/* ===== إصلاحات الاختبار ===== */
+@media (max-width:699px){.row .am,.row .lf{white-space:nowrap;letter-spacing:-.3px}.row .am.sm,.row .lf.sm{font-size:10px!important}}
+@media (max-width:699px){.hchg{min-height:36px}.tbn a{display:inline-block;padding:6px 4px}}
+@media (max-width:699px){.ib{width:32px!important;height:32px!important}}
+.tiles .v{overflow:hidden;white-space:nowrap}
+@media (max-width:699px){
+ .tiles .k{white-space:normal}
+ .tiles .s{white-space:normal;line-height:1.35}
+ .ib{width:28px;height:28px;font-size:12px}
+ .hd,.row{grid-template-columns:36px 44px minmax(0,1fr) 56px 58px 36px}
+}
+@media (max-width:380px){
+ .hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 54px 56px 34px}
+ .ib{width:28px;height:28px}
+}
+/* شاشات ضيقة جداً (الفولد مقفول وأندرويد صغير) */
+@media (max-width:370px){
+ .top{gap:6px;padding:8px}
+ .pj{padding:4px 7px}.pj b{font-size:12.5px}.pj small{font-size:9px}
+ .hdv{display:none}
+ .top h1{font-size:13.5px}
+ .ring{width:36px;height:36px}.ring b{font-size:9.5px}
+ .hchg{font-size:10.5px;padding:6px 7px}
+ .rf{width:30px;height:30px;font-size:15px}
+ .tiles .k .kn{font-size:10.5px}
+ .tiles .k .ki{width:22px;height:22px;font-size:12px}
+ .t1{padding:8px 7px 7px!important}
+}
+/* الجوال بالعرض والشاشات القصيرة: الصفحة تنسحب عادي بدل ما يضيق الجدول */
+@media (max-height:500px){
+ html,body{overflow:auto!important;height:auto!important}
+ .wrap{position:static!important;height:auto!important;transform:none!important;width:auto!important}
+ .pad{display:block!important}
+ .pad>.list{overflow:visible!important;max-height:none!important}
+ .list .hd{top:0}
+}
+/* التنبيه ما يغطي أزرار النافذة */
+body:has(.ov.on) .toast{bottom:auto;top:16px}
 </style></head><body>
 <div class="wrap"><div class="tbn">🧪 نسخة تجريبية — بيانات وهمية على هذا الجهاز فقط · <a href="javascript:resetDemo()">إعادة البيانات</a></div>
 <header class="top"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><span class="hdv"></span><div class="hc"><div class="h1r"><h1 id="hN">دفتر العهدة</h1><span class="hst" id="hS"></span></div><p id="hM">قسيمة 313 · المطلاع · شركة المساح الآلي</p></div>
 <div class="ring" id="ring" title="نسبة الصرف"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rb0"/><circle cx="22" cy="22" r="18" class="ra" id="ra"/></svg><b id="rp">0%</b></div>
 <button class="hchg" id="hC">تغيير العهدة <i>▾</i></button><button class="rf" id="rf" aria-label="تحديث">↻</button></header>
 <div class="pad">
-  <div id="sel"><div class="bar"><div class="t"><div class="l">العهدة المعروضة</div><div class="nm">جاري التحميل…</div></div></div></div>
+  <div id="sel"><div class="bar"><div class="t"><div class="l">العهدة المعروضة</div><div class="nm">جارٍ التحميل…</div></div></div></div>
   <div class="tiles" id="tiles"></div>
   <div class="prg" id="prg"></div>
   <div class="acts">
@@ -340,7 +379,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
     <button class="ac" data-f="in"><span class="e">🤝</span>استلام عهدة</button>
   </div>
   <div class="sec"><span id="secT">الحركات</span><span id="upd"></span></div>
-  <div class="list" id="list"><div class="empty">جاري التحميل…</div></div>
+  <div class="list" id="list"><div class="empty">جارٍ التحميل…</div></div>
 </div>
 </div>
 <div class="ov" id="ov"><div class="sh" id="sh"></div></div>
@@ -359,7 +398,7 @@ function run(fn){var a=[PIN].concat([].slice.call(arguments,1));var ac=window.Ab
 function askPin(bad){window._lockSheet=true;try{localStorage.removeItem('tst_daftarPin')}catch(e){}PIN='';sheet('<div class="h"><span class="ic" style="background:#FDE7D6;color:#993C1D">🔒</span><div><b>الرقم السري</b><small>يُطلب مرة واحدة على هذا الجهاز</small></div></div><div class="fb"><input class="in" id="pn" inputmode="numeric" type="password" placeholder="••••" style="text-align:center;font-size:24px;letter-spacing:8px">'+(bad?'<div class="nt r">الرقم السري غير صحيح، حاول مرة أخرى</div>':'')+'</div><div class="ft"><button class="bt dk" id="pk">دخول</button></div>');$('pk').onclick=function(){PIN=$('pn').value.trim();if(!PIN){$('pn').focus();return}window._lockSheet=false;try{localStorage.setItem('tst_daftarPin',PIN)}catch(e){}closeSheet();load()};setTimeout(function(){$('pn').focus()},100)}
 function load(quiet){if(!PIN){askPin(false);return}if(BUSY)return;BUSY=true;$('rf').classList.add('spin');
   run('mData',SEL).then(function(d){D=d;try{localStorage.setItem('tst_daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})
-  .catch(function(e){if(!quiet)toast('تعذّر التحميل: '+e.message);if(!D)$('list').innerHTML='<div class="empty">تعذّر تحميل البيانات<br><button class="bt dk" style="width:auto;padding:0 22px;margin-top:10px" onclick="load()">↻ إعادة المحاولة</button></div>'})
+  .catch(function(e){if(!quiet&&!/الرقم السري/.test(e.message))toast('تعذّر التحميل: '+e.message);if(!D)$('list').innerHTML='<div class="empty">تعذّر تحميل البيانات<br><button class="bt dk" style="width:auto;padding:0 22px;margin-top:10px" onclick="load()">↻ إعادة المحاولة</button></div>'})
   .then(function(){BUSY=false;$('rf').classList.remove('spin')})}
 function chipCol(n){return n%2?['#FFEBDD','#B4531A']:['#E4EDFA','#2F5DA8']}
 function draw(){
@@ -377,7 +416,7 @@ function draw(){
   h+='</div></div>';
   $('sel').innerHTML=h;
   $('barB').onclick=function(){OPEN=!OPEN;draw()};
-  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('tst_daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;try{var cd=localStorage.getItem('tst_daftarD_'+SEL);if(cd)D=JSON.parse(cd)}catch(e){}if(!D)$('list').innerHTML='<div class="empty">جاري التحميل…</div>';draw0();load()}});
+  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('tst_daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;try{var cd=localStorage.getItem('tst_daftarD_'+SEL);if(cd)D=JSON.parse(cd)}catch(e){}if(!D)$('list').innerHTML='<div class="empty">جارٍ التحميل…</div>';draw0();load()}});
   var ov=t.left<0;
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 استلمت'+(d.all?' (كل العهد)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 صرفت</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ زيادة':'💰 الباقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
@@ -413,14 +452,16 @@ function tiles2(d,ni,pct){var t=d.tiles,ov=t.left<0,V=window.TV||1;
  if(V==2){h='<div class="t2">';items.forEach(function(i,n){h+='<div class="c '+i.c+'"><div class="k"><i></i>'+i.k+'</div><div class="v">'+i.v+'</div><div class="s">'+i.s+'</div></div>'});h+='</div>'}
  if(V==3){items.forEach(function(i){h+='<div class="t3 '+i.c+'"><span class="ic">'+i.ic+'</span><div class="tx"><div class="k">'+i.k+'</div><div class="v">'+i.v+'</div><div class="s">'+i.s+'</div></div></div>'})}
  var el=$('tiles');el.className='tiles v'+V;el.innerHTML=h;}
-var _draw=draw;draw=function(){_draw();try{hdr()}catch(e){console.log(e)}};
+function fitNums(){document.querySelectorAll('.row .am,.row .lf').forEach(function(e){e.classList.toggle('sm',e.textContent.replace(/[^0-9]/g,'').length>=8)});document.querySelectorAll('#tiles .v').forEach(function(v){v.style.removeProperty('font-size');var fs=parseFloat(getComputedStyle(v).fontSize),n=0;while(v.scrollWidth>v.clientWidth+1&&n<14){fs-=1;v.style.setProperty('font-size',fs+'px','important');n++}})}
+window.addEventListener('resize',function(){try{fitNums()}catch(e){}});
+var _draw=draw;draw=function(){_draw();setTimeout(fitNums,0);try{hdr()}catch(e){console.log(e)}};
 function hdr(){var d=D,t=d.tiles;if(!d)return;
   var name,st='',col='#9A978F',meta;
   if(d.all){name='كل العهد';st='الإجمالي';col='#9C8CF0';meta='من '+d.first+' · '+d.custodies.length+' عهد'}
   else{var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var op=d.n===d.lastN;name='عهدة '+d.n;st=op?'مفتوحة':'مقفلة';col=op?'#3DD68C':'#9A978F';var nar=innerWidth<700;meta=nar?('استلام '+String(c.date||'').slice(0,5)):('استلام '+(c.date||'')+' · '+f3(c.got)+' د.ك')}
   $('hN').textContent=name;$('hS').innerHTML='<i style="background:'+col+'"></i><span style="color:'+col+'">'+st+'</span>';$('hM').innerHTML=(innerWidth<700&&st?'<span class="hst2" style="color:'+col+'"><i style="background:'+col+'"></i>'+st+'</span>':esc(meta));
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0);
-  $('rp').textContent=pct+'%';$('ra').style.strokeDashoffset=113.1*(1-Math.min(100,pct)/100);$('ring').classList.toggle('over',pct>100);
+  $('rp').textContent=(pct>999?'999+':pct)+'%';$('rp').style.fontSize=pct>=100?'.82em':'';$('ra').style.strokeDashoffset=113.1*(1-Math.min(100,pct)/100);$('ring').classList.toggle('over',pct>100);
   var ni=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
   tiles2(d,ni,pct);
   $('hC').classList.toggle('on',!!OPEN);$('hC').onclick=function(){OPEN=!OPEN;draw()};
@@ -433,7 +474,7 @@ function del(b){var key=b.dataset.s+'|'+b.dataset.g;
 function sheet(html){$('sh').innerHTML=html;$('ov').classList.add('on');document.body.style.overflow='hidden'}
 function closeSheet(){$('ov').classList.remove('on');document.body.style.overflow=''}
 $('ov').onclick=function(e){if(e.target===$('ov')&&!window._lockSheet)closeSheet()};
-function head(ic,bg,fg,t,s){return '<div class="h"><span class="ic" style="background:'+bg+';color:'+fg+'">'+ic+'</span><div><b>'+t+'</b><small>'+s+'</small></div><button class="cl" onclick="closeSheet()" aria-label="سكّر">✕</button></div>'}
+function head(ic,bg,fg,t,s){return '<div class="h"><span class="ic" style="background:'+bg+';color:'+fg+'">'+ic+'</span><div><b>'+t+'</b><small>'+s+'</small></div><button class="cl" onclick="closeSheet()" aria-label="إغلاق">✕</button></div>'}
 function catSel(v){return '<select class="in" id="fc">'+D.cats.map(function(c){return '<option'+(c===v?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select>'}
 var IMG=null;
 function openForm(kind){
@@ -459,7 +500,7 @@ function openForm(kind){
     save(o,b)};
   window._meta=meta;
 }
-function save(o,b){b.disabled=true;b.textContent='جاري الحفظ…';
+function save(o,b){b.disabled=true;b.textContent='جارٍ الحفظ…';
   run('mSave',o).then(function(r){
     if(r&&r.dup){b.disabled=false;b.textContent='✓ حفظ';err('يوجد '+(o.kind==='in'?'استلام':'مصروف')+' مسجل بنفس '+r.by+': «'+r.what+'». إن لم يكن مكرراً، اضغط «حفظ» مرة أخرى');b.onclick=function(){o.force=true;save(o,b)};return}
     closeSheet();toast('✓ تم الحفظ');load()})
@@ -477,14 +518,14 @@ function readIt(){var r=$('rd');r.style.display='block';r.className='nt y';r.tex
     else{r.className='nt y';r.textContent=i&&i.receipt===false?'لم يُعثر على مبلغ مدفوع — أدخل البيانات يدوياً، وستُحفظ الصورة مع المصروف':'تعذّرت قراءة الفاتورة — أدخل البيانات يدوياً، وستُحفظ الصورة مع المصروف'}})
   .catch(function(){delete r.dataset.busy;r.className='nt y';r.textContent='تعذّرت قراءة الفاتورة — أدخل البيانات يدوياً، وستُحفظ الصورة مع المصروف'})}
 function openEdit(src,sig){
-  sheet(head('✏️','#E6F1FB','#185FA5','تعديل حركة','جاري التحميل…')+'<div class="empty">جاري التحميل…</div>');
+  sheet(head('✏️','#E6F1FB','#185FA5','تعديل حركة','جارٍ التحميل…')+'<div class="empty">جارٍ التحميل…</div>');
   run('mEditData',src,sig).then(function(d){var ex=d.kind==='exp';
     var h=head('✏️','#E6F1FB','#185FA5',ex?'تعديل صرف':'تعديل استلام عهدة','عهدة '+d.n+' · مسجل '+d.date.split('-').reverse().join('/'))+
     '<div class="fb"><div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" value="'+Number(d.amt).toFixed(3)+'"><small style="font-size:11px;color:#9A978F">القيمة السابقة '+Number(d.amt).toFixed(3)+'</small></div><div><label>'+(ex?'الوصف':'ملاحظة')+'</label><input class="in" id="fd" value="'+esc(d.desc)+'"></div><div class="g2"><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+d.today+'" value="'+d.date+'"></div>'+(ex?'<div><label>التصنيف</label>'+catSel(d.cat)+'</div>':'<div></div>')+'</div>'+
-    (ex?'<div class="nt" style="background:#F5F3EE;display:flex;justify-content:space-between"><span>📄 الفاتورة</span>'+(d.link?'<a href="'+esc(d.link)+'" target="_blank" style="color:#185FA5">عرض الصورة</a>':'<span style="color:#B07300">بدون صورة</span>')+'</div>':'')+
+    (ex?'<div class="nt" style="background:#F5F3EE;display:flex;justify-content:space-between"><span>📄 الفاتورة</span>'+(d.link?'<a href="'+esc(d.link)+'" target="_blank" style="color:#185FA5">عرض الصورة</a>':'<span style="color:#B07300">لا توجد صورة</span>')+'</div>':'')+
     '<div class="nt y">🕘 يُسجَّل كل تعديل في «سجل التعديلات»: اسم المعدِّل، والتاريخ، والقيمة السابقة</div><div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ حفظ التعديل</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
     sheet(h);
-    $('sv').onclick=function(){var b=this;err('');b.disabled=true;b.textContent='جاري الحفظ…';
+    $('sv').onclick=function(){var b=this;err('');b.disabled=true;b.textContent='جارٍ الحفظ…';
       run('mEdit',src,sig,{amount:$('fa').value,desc:$('fd').value,date:$('ft').value,cat:$('fc')?$('fc').value:''}).then(function(r){closeSheet();toast('✓ '+(r&&r.text||'تم الحفظ'));load()}).catch(function(e){b.disabled=false;b.textContent='✓ حفظ التعديل';err(e.message)})}
   }).catch(function(e){closeSheet();toast('⚠️ '+e.message);load()})}
 document.querySelectorAll('.ac').forEach(function(b){b.onclick=function(){openForm(b.dataset.f)}});
@@ -545,12 +586,12 @@ window.run=function(fn){var a=[].slice.call(arguments,1);
 window.resetDemo=function(){localStorage.removeItem(KEY);Object.keys(localStorage).filter(function(k){return k.indexOf('tst_daftarD_')===0}).forEach(function(k){localStorage.removeItem(k)});location.reload()};
 })();
 </script><script>
-if(PIN){try{var cd=localStorage.getItem('tst_daftarD_'+SEL);if(cd){D=JSON.parse(cd);draw();$('upd').textContent='جاري التحديث…'}}catch(e){}load()}else askPin(false);
+if(PIN){try{var cd=localStorage.getItem('tst_daftarD_'+SEL);if(cd){D=JSON.parse(cd);draw();$('upd').textContent='جارٍ التحديث…'}}catch(e){}load()}else askPin(false);
 </script><script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(e.target.click)e.target.click()}_lt=n},{passive:false});</script><script>/* منع السحب المطاطي في iOS: الجدول ما يطلع فراغ فوق ولا تحت */
 (function(){var sy=0;
 function sc(el){while(el&&el!==document.body){if(el.id==='list'||el.classList&&(el.classList.contains('sh')||el.classList.contains('dd')))return el;el=el.parentNode}return null}
 document.addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchmove',function(e){if(e.touches.length>1)return;var el=sc(e.target);if(!el){e.preventDefault();return}
+document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHeight<=500)return;var el=sc(e.target);if(!el){e.preventDefault();return}
  var y=e.touches[0].clientY,down=y>sy;
  if(el.scrollHeight<=el.clientHeight+1){e.preventDefault();return}
  if(down&&el.scrollTop<=0)e.preventDefault();
