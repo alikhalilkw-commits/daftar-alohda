@@ -765,11 +765,19 @@ BIO.ready=(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatfo
  .then(function(v){BIO.avail=!!v&&window.isSecureContext}).catch(function(){BIO.avail=false}).then(bioUI);
 function note(t){L('lnote').textContent=t;clearTimeout(note._t);note._t=setTimeout(function(){L('lnote').textContent=''},4500)}
 function bioLogin(){if(BIO.busy)return;if(!bioOn()){note('ادخل بالرقم السري أول مرة، بعدها نفعّل '+BIO.name);L('pn').focus();return}
- var c;try{c=JSON.parse(localStorage.getItem(FK))}catch(e){}
- var pin='';try{pin=localStorage.getItem('tst_daftarPin')||c.p||''}catch(e){}
- BIO.busy=true;L('lfid').classList.add('busy');navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id:unb64(c.id)}],userVerification:'required',timeout:60000}})
- .then(function(a){if(!a)throw new Error('x');if(!pin){note('ادخل بالرقم السري مرة وحدة');return}enter(pin,true)})
- .catch(function(e){if(e&&e.name==='NotAllowedError')note('تم الإلغاء — اضغط الأيقونة مرة ثانية أو ادخل بالرقم السري');else note('تعذّر '+BIO.name+' — ادخل بالرقم السري')}).then(function(){BIO.busy=false;L('lfid').classList.remove('busy')})}
+ var pin='';try{var c=JSON.parse(localStorage.getItem(FK))||{};pin=localStorage.getItem('tst_daftarPin')||c.p||''}catch(e){}
+ BIO.busy=true;L('lfid').classList.add('busy');note('جارٍ فتح '+BIO.name+'…');
+ var fin=false,tm=setTimeout(function(){if(fin)return;fin=true;BIO.busy=false;L('lfid').classList.remove('busy');note('ما انفتح '+BIO.name+' — اضغط الأيقونة مرة ثانية أو ادخل بالرقم السري')},12000);
+ var req;try{
+  // بدون تحديد مفتاح: الآيفون يدوّر على مفتاح الدفتر بنفسه (أضمن مع Passwords و Chrome)
+  req=navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,userVerification:'required',timeout:60000}});
+ }catch(e){req=Promise.reject(e)}
+ req.then(function(a){if(fin)return;fin=true;clearTimeout(tm);if(!a)throw new Error('بدون نتيجة');if(!pin){note('ادخل بالرقم السري مرة وحدة');return}note('');enter(pin,true)})
+ .catch(function(e){if(fin&&!e)return;fin=true;clearTimeout(tm);var n=e&&e.name||'';
+   if(n==='NotAllowedError')note('تم الإلغاء — اضغط الأيقونة مرة ثانية أو ادخل بالرقم السري');
+   else if(n==='SecurityError')note('المتصفح رفض '+BIO.name+' هنا — ادخل بالرقم السري');
+   else note('تعذّر '+BIO.name+' ('+(n||'')+(e&&e.message?': '+String(e.message).slice(0,60):'')+')')})
+ .then(function(){BIO.busy=false;L('lfid').classList.remove('busy')})}
 function bioEnable(pin){return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'دفتر العهدة — المساح الآلي',id:location.hostname},user:{id:rnd(16),name:'daftar313',displayName:'دفتر العهدة · قسيمة 313'},
   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,attestation:'none'}})
  .then(function(cr){localStorage.setItem(FK,JSON.stringify({id:b64(cr.rawId),p:pin}));bioUI();return true})}
