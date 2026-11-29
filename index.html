@@ -114,7 +114,7 @@ html,body{overscroll-behavior:none}
 .pad{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .pad{width:100%;max-width:none;margin:0}
 .pad>*{flex:none}
-.pad>.list{flex:1 1 auto;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.pad>.list{flex:1 1 auto;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:none;display:flex;flex-direction:column}
 .list>*{flex:none}
 .list .hd{position:sticky;top:0;z-index:2;border-radius:12px 12px 0 0}
 .pad>.list{scrollbar-width:none;border-radius:14px;box-shadow:0 0 0 1px var(--line)}.pad>.list::-webkit-scrollbar{display:none}
@@ -396,4 +396,13 @@ $('rf').onclick=function(){load()};
 setInterval(function(){if(PIN&&!$('ov').classList.contains('on')&&!OPEN&&!document.hidden)load(true)},20000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load(true)});
 if(PIN){try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd){D=JSON.parse(cd);draw();$('upd').textContent='جاري التحديث…'}}catch(e){}load()}else askPin(false);
-</script><script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(e.target.click)e.target.click()}_lt=n},{passive:false});</script></body></html>
+</script><script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(e.target.click)e.target.click()}_lt=n},{passive:false});</script><script>/* منع السحب المطاطي في iOS: الجدول ما يطلع فراغ فوق ولا تحت */
+(function(){var sy=0;
+function sc(el){while(el&&el!==document.body){if(el.id==='list'||el.classList&&(el.classList.contains('sh')||el.classList.contains('dd')))return el;el=el.parentNode}return null}
+document.addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)return;var el=sc(e.target);if(!el){e.preventDefault();return}
+ var y=e.touches[0].clientY,down=y>sy;
+ if(el.scrollHeight<=el.clientHeight+1){e.preventDefault();return}
+ if(down&&el.scrollTop<=0)e.preventDefault();
+ else if(!down&&el.scrollTop+el.clientHeight>=el.scrollHeight-1)e.preventDefault();},{passive:false});
+})();</script></body></html>
