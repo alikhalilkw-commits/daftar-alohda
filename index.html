@@ -303,6 +303,27 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
  .tiles .v{font-size:22px!important;letter-spacing:-.3px;margin-top:2px}
  .tiles .s{font-size:10px}
 }
+
+/* ضبط الأسماء الطويلة على الجوال */
+.sd{font-style:normal}
+@media (max-width:699px){
+ .tiles .k{align-items:flex-start}
+ .tiles .k .kn{font-size:11.5px;line-height:1.2;white-space:normal}
+ .t1.r .s{white-space:normal;line-height:1.35}
+ .t1.r .s span{display:block;white-space:nowrap}
+ .t1.r .s .sd{display:none}
+ .t1.r .s{font-size:9.5px}
+ .ac{white-space:nowrap;font-size:11.5px!important;gap:4px!important}
+ .ac .e{font-size:13px!important}
+ .h1r{min-width:0}
+ .top h1{flex:none}
+ .hst{display:none!important}
+ .hst2{font-weight:700}.hst2 i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:4px;vertical-align:middle}
+}
+
+@media (min-width:700px) and (any-pointer:coarse){
+ .t1.r .s{white-space:normal;line-height:1.35}.t1.r .s span{display:block;white-space:nowrap}.t1.r .s .sd{display:none}
+}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><span class="hdv"></span><div class="hc"><div class="h1r"><h1 id="hN">دفتر العهدة</h1><span class="hst" id="hS"></span></div><p id="hM">قسيمة 313 · المطلاع · شركة المساح الآلي</p></div>
@@ -313,9 +334,9 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
   <div class="tiles" id="tiles"></div>
   <div class="prg" id="prg"></div>
   <div class="acts">
-    <button class="ac pr" data-f="photo"><span class="e">📷</span>صوّر فاتورة</button>
-    <button class="ac" data-f="exp"><span class="e">＋</span>صرف بدون صورة</button>
-    <button class="ac" data-f="in"><span class="e">🤝</span>استلمت عهدة</button>
+    <button class="ac pr" data-f="photo"><span class="e">📷</span>صرف بفاتورة</button>
+    <button class="ac" data-f="exp"><span class="e">✍️</span>صرف بدون فاتورة</button>
+    <button class="ac" data-f="in"><span class="e">🤝</span>استلام عهدة</button>
   </div>
   <div class="sec"><span id="secT">الحركات</span><span id="upd"></span></div>
   <div class="list" id="list"><div class="empty">جاري التحميل…</div></div>
@@ -343,7 +364,7 @@ function chipCol(n){return n%2?['#FFEBDD','#B4531A']:['#E4EDFA','#2F5DA8']}
 function draw(){
   var d=D,t=d.tiles,open=OPEN?' open':'';
   var name,st,stc,dc,meta;
-  if(!d.custodies.length){name='لسا ما في عهدة';st='';meta='سجّل «استلمت عهدة» أول'}
+  if(!d.custodies.length){name='لسا ما في عهدة';st='';meta='سجّل «استلام عهدة» أول'}
   else if(d.all){name='كل العهد';st='الإجمالي';stc='#534AB7';dc='#7A4FD0';meta='من '+d.first+' · عدد العهد: '+d.custodies.length+' · حركات الصرف: '+d.nExp}
   else{var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var op=d.n===d.lastN;name='عهدة '+d.n;st=op?'مفتوحة':'مقفلة';stc=op?'#2E7D4F':'#77756F';dc=op?'#2E9E5B':'#9A978F';meta='استلام '+(c.date||'')+' · '+f3(c.got)+' د.ك'}
   var h='<div class="'+open+'"><div class="bar" id="barB"><div class="t"><div class="l">العهدة المعروضة</div><div><span class="nm">'+esc(name)+'</span>'+(st?'<span class="st" style="color:'+stc+'"><span class="dot" style="background:'+dc+'"></span>'+st+'</span>':'')+'</div><div class="mt">'+esc(meta)+'</div></div><span class="chg">'+(OPEN?'سكّر':'تغيير العهدة')+' <i>▾</i></span></div><div class="dd">';
@@ -381,10 +402,11 @@ function draw0(){if(D)draw()}
 
 function tiles2(d,ni,pct){var t=d.tiles,ov=t.left<0,V=window.TV||1;
  var gotSub=d.all?('كل العهد · '+d.custodies.length+' عهد'):'عهدة '+d.n;
- var spSub=ni?'<span class="w">⚠️ '+ni+' بدون فاتورة</span>':'<span class="ok">✓ كلها بفواتير</span>';
+ var dc=0,nd=0;d.rows.forEach(function(r){if(r.kind!=='in'){if(r.link)dc+=+r.amt;else nd+=+r.amt}});
+ var spSub=nd>0.0005?'<span class="ok">موثّق '+f3(dc)+'</span><i class="sd"> · </i><span class="w">غير موثّق '+f3(nd)+'</span>':'<span class="ok">✓ كله موثّق</span>';
  var lfSub=d.all?'العهدة الحالية':(ov?'صرفت أكثر من المتاح':'باقي '+Math.max(0,100-pct)+'% من المتاح');
- var lfK=ov?'زيادة':'الباقي';
- var items=[{c:'g',ic:'🤝',k:'استلمت',v:f3(t.got),s:gotSub},{c:'r',ic:'🧾',k:'صرفت',v:f3(t.spent),s:spSub},{c:ov?'x':'b',ic:ov?'⚠️':'💰',k:lfK,v:f3(Math.abs(t.left)),s:lfSub}];
+ var lfK=ov?'عجز العهدة':'الرصيد المتبقي';
+ var items=[{c:'g',ic:'🤝',k:'رصيد العهدة',v:f3(t.got),s:gotSub},{c:'r',ic:'🧾',k:'إجمالي المصروفات',v:f3(t.spent),s:spSub},{c:ov?'x':'b',ic:ov?'⚠️':'💰',k:lfK,v:f3(Math.abs(t.left)),s:lfSub}];
  var h='';
  if(V==1){items.forEach(function(i){h+='<div class="t1 '+i.c+'"><div class="k"><span class="ki">'+i.ic+'</span><span class="kn">'+i.k+'</span></div><div class="v">'+i.v+'</div><div class="s">'+i.s+'</div></div>'})}
  if(V==2){h='<div class="t2">';items.forEach(function(i,n){h+='<div class="c '+i.c+'"><div class="k"><i></i>'+i.k+'</div><div class="v">'+i.v+'</div><div class="s">'+i.s+'</div></div>'});h+='</div>'}
@@ -395,7 +417,7 @@ function hdr(){var d=D,t=d.tiles;if(!d)return;
   var name,st='',col='#9A978F',meta;
   if(d.all){name='كل العهد';st='الإجمالي';col='#9C8CF0';meta='من '+d.first+' · '+d.custodies.length+' عهد'}
   else{var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var op=d.n===d.lastN;name='عهدة '+d.n;st=op?'مفتوحة':'مقفلة';col=op?'#3DD68C':'#9A978F';var nar=innerWidth<700;meta=nar?('استلام '+String(c.date||'').slice(0,5)):('استلام '+(c.date||'')+' · '+f3(c.got)+' د.ك')}
-  $('hN').textContent=name;$('hS').innerHTML='<i style="background:'+col+'"></i><span style="color:'+col+'">'+st+'</span>';$('hM').textContent=meta;
+  $('hN').textContent=name;$('hS').innerHTML='<i style="background:'+col+'"></i><span style="color:'+col+'">'+st+'</span>';$('hM').innerHTML=(innerWidth<700&&st?'<span class="hst2" style="color:'+col+'"><i style="background:'+col+'"></i>'+st+'</span>':esc(meta));
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0);
   $('rp').textContent=pct+'%';$('ra').style.strokeDashoffset=113.1*(1-Math.min(100,pct)/100);$('ring').classList.toggle('over',pct>100);
   var ni=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
@@ -415,15 +437,15 @@ function catSel(v){return '<select class="in" id="fc">'+D.cats.map(function(c){r
 var IMG=null;
 function openForm(kind){
   if(!D)return;
-  if(kind!=='in'&&!D.custodies.length){toast('لسا ما في عهدة — سجّل «استلمت عهدة» أول');return}
+  if(kind!=='in'&&!D.custodies.length){toast('لسا ما في عهدة — سجّل «استلام عهدة» أول');return}
   IMG=null;var h;
   if(kind==='in'){
     var pv=D.prev,pm='';
     if(pv&&Math.abs(pv.left)>0.0005){var ov=pv.left<0;pm='<div><label>عهدة '+pv.n+' فيها '+(ov?'زيادة ':'باقي ')+f3(Math.abs(pv.left))+' — شو صار فيها؟</label><div class="opt2"><div class="o2 on" data-m="carry"><span class="rb"></span><div><b>'+(ov?'رحّل الزيادة':'رحّل الباقي')+' للعهدة الجديدة</b><small>المتاح = اللي استلمته '+(ov?'−':'+')+' '+f3(Math.abs(pv.left))+'</small></div></div><div class="o2" data-m="settle"><span class="rb"></span><div><b>'+(ov?'الشركة رجّعته لي':'رجّعته للشركة')+'</b><small>تنقفل على صفر، والجديدة تبدأ نظيفة</small></div></div></div></div>'}
-    h=head('🤝','#E6F4EA','#2E7D4F','استلمت عهدة جديدة','عهدة '+((D.lastN||0)+1))+'<div class="fb"><div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>ملاحظة</label><input class="in" id="fd" value="عهدة من الشركة"></div><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div>'+pm+'<div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ احفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
+    h=head('🤝','#E6F4EA','#2E7D4F','استلام عهدة جديدة','عهدة '+((D.lastN||0)+1))+'<div class="fb"><div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>ملاحظة</label><input class="in" id="fd" value="عهدة من الشركة"></div><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div>'+pm+'<div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ احفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
   }else{
     var ph=kind==='photo'?'<div class="ph" id="ph"><div id="phc"><div style="font-size:30px">📷</div>صوّر الفاتورة أو ارفعها<br><small style="color:#9A978F">أقرأها وأعبي الخانات لحالي</small></div><input type="file" accept="image/*" capture="environment" id="pf"></div><div class="nt y" id="rd" style="display:none"></div>':'';
-    h=head(kind==='photo'?'📷':'＋','#FDE7D6','#993C1D',kind==='photo'?'صوّر فاتورة':'صرف بدون صورة',D.all||!D.custodies.length?'يتسجل على آخر عهدة':'يتسجل على عهدة '+D.lastN)+'<div class="fb">'+ph+'<div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>الوصف</label><input class="in" id="fd" placeholder="مثلاً: بنزين للمولد"></div><div class="g2"><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div><div><label>التصنيف</label>'+catSel('أخرى')+'</div></div><div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ احفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
+    h=head(kind==='photo'?'📷':'✍️','#FDE7D6','#993C1D',kind==='photo'?'صرف بفاتورة':'صرف بدون فاتورة',D.all||!D.custodies.length?'يتسجل على آخر عهدة':'يتسجل على عهدة '+D.lastN)+'<div class="fb">'+ph+'<div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>الوصف</label><input class="in" id="fd" placeholder="مثلاً: بنزين للمولد"></div><div class="g2"><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div><div><label>التصنيف</label>'+catSel('أخرى')+'</div></div><div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ احفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
   }
   sheet(h);
   document.querySelectorAll('.o2').forEach(function(o){o.onclick=function(){document.querySelectorAll('.o2').forEach(function(x){x.classList.remove('on')});o.classList.add('on')}});
