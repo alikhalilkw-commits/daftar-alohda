@@ -85,7 +85,7 @@ label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .o2.on{border:2px solid #2F7DE1;background:#F2F7FE}
 .o2 b{font-size:14px}.o2 small{display:block;font-size:12px;color:var(--mute)}
 /* الشاشة الداخلية للفولد والشاشات العريضة */
-@media (min-width:700px){
+@media (min-width:700px) and (hover:hover) and (pointer:fine){
   .tl .v{text-align:right}
   body{font-size:14px}
   .pad{padding:16px 20px}
@@ -129,7 +129,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 *{touch-action:manipulation}
 .in,select.in{font-size:16px!important}
 /* مقاسات الجوال */
-@media (max-width:699px){
+@media (max-width:699px), (hover:none) and (pointer:coarse){
   body{font-size:14px}
   .top{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
   .lg,.rf{width:34px;height:34px;font-size:17px;border-radius:9px}
@@ -164,7 +164,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
   .bt{min-height:44px;font-size:14px}
 }
 /* جدول الجوال: نفس أعمدة الشيت */
-@media (max-width:699px){
+@media (max-width:699px), (hover:none) and (pointer:coarse){
   .list{border-radius:12px}
   .hd{display:grid;background:#1D1D1B;color:#fff;font-size:11px;font-weight:600;padding:8px 8px}
   .hd,.row{grid-template-columns:38px 46px minmax(0,1fr) 54px 58px 54px;gap:5px;align-items:center}
@@ -183,6 +183,10 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
   .ib{width:25px;height:25px;border-radius:7px;font-size:11px}
   .ib.dl.arm{padding:0 4px;font-size:10px}
   .tot{padding:9px 8px;font-size:13px}
+}
+/* الآيباد: نفس شكل الجوال بس أكبر */
+@media (min-width:700px) and (hover:none) and (pointer:coarse){
+  .wrap{zoom:1.3;height:calc(100vh / 1.3);height:calc(100dvh / 1.3)}
 }
 @media (max-width:380px){
   .hd,.row{grid-template-columns:32px 40px minmax(0,1fr) 52px 54px 24px;gap:4px;padding-left:6px;padding-right:6px}
