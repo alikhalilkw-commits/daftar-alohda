@@ -701,6 +701,8 @@ window.resetDemo=function(){localStorage.removeItem(KEY);Object.keys(localStorag
 })();
 </script><script>
 /* ===== دخلة اللوجو + الدخول ===== */
+/* وضع الاختبار: صفحة الدخول تطلع كل مرة (نرجّعه false بعد ما نخلص الاختبارات) */
+var ALWAYS_LOGIN=true;
 window.LGN=(function(){
 var L=function(i){return document.getElementById(i)},root=L('lgn'),running=false,mode='',state='',pend=null;
 function cl(x){return x<0?0:x>1?1:x}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
@@ -791,7 +793,7 @@ L('pn').addEventListener('focus',function(){setTimeout(function(){L('lf2').scrol
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function firstToday(){var k='tst_introDay',v=null;try{v=localStorage.getItem(k);localStorage.setItem(k,today())}catch(e){}return v!==today()}
 return {
- start:function(hasPin){var q=!firstToday();if(hasPin&&bioOn()){play('login',q,finishLogin);return}if(hasPin)play('enter',q,function(){if(pend!==null||!PIN){var b=pend==='bad';pend=null;toLogin(b)}else hide()});else play('login',q,finishLogin)},
+ start:function(hasPin){var q=!firstToday();if(ALWAYS_LOGIN||(hasPin&&bioOn())){play('login',q,finishLogin);return}if(hasPin)play('enter',q,function(){if(pend!==null||!PIN){var b=pend==='bad';pend=null;toLogin(b)}else hide()});else play('login',q,finishLogin)},
  show:function(bad){if(running){pend=bad?'bad':'ok';return}if(state==='login'){if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى');return}
    greet();root.style.display='block';root.classList.remove('out');finishLogin();if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى')},
  _render:function(t,end){G=geo();render(t,end)}
