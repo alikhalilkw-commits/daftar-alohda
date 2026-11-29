@@ -116,7 +116,9 @@ html,body{overscroll-behavior:none}
 .pad>*{flex:none}
 .pad>.list{flex:1 1 auto;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
 .list>*{flex:none}
-.list .hd{position:sticky;top:0;z-index:2}
+.list .hd{position:sticky;top:0;z-index:2;border-radius:12px 12px 0 0}
+.pad>.list{scrollbar-width:none;border-radius:14px;box-shadow:0 0 0 1px var(--line)}.pad>.list::-webkit-scrollbar{display:none}
+.list .tot{border-radius:0 0 12px 12px}
 .list .tot{position:sticky;bottom:0;z-index:2;margin-top:auto;box-shadow:0 -1px 0 var(--line)}
 .open .dd{max-height:45vh;overflow-y:auto}
 /* شريط النسبة */
