@@ -205,9 +205,48 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
   .ac{flex-direction:column;gap:2px}
   .tl .v{font-size:14.5px}
 }
+
+/* ===== اقتراح ٣: العهدة ونسبة الصرف في البار الأسود ===== */
+.top{gap:12px;padding:10px 14px}
+.top .hc{min-width:0;flex:1}
+.h1r{display:flex;align-items:center;gap:8px}
+.top h1{font-size:17px;white-space:nowrap}
+.hst{font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border-radius:20px;padding:2px 9px;white-space:nowrap}
+.hst i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.top p{font-size:11.5px;color:#B4B2A9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{position:relative;width:48px;height:48px;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4.5}
+.ring .rb0{stroke:rgba(255,255,255,.13)}
+.ring .ra{stroke:#E8742A;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .6s ease}
+.ring b{font-size:12.5px;color:#fff;font-weight:700;direction:ltr}
+.ring.over .ra{stroke:#E5484D}
+.hchg{background:var(--or);color:#fff;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;white-space:nowrap;flex:none}
+.hchg i{font-style:normal;display:inline-block;transition:transform .25s}.hchg.on i{transform:rotate(180deg)}
+.rf{margin-inline-start:0!important}
+#sel .bar{display:none}
+.top .lg{display:none}
+.pj{flex:none;background:var(--or);border-radius:11px;padding:6px 12px;display:flex;flex-direction:column;align-items:center;line-height:1.15;box-shadow:0 2px 10px rgba(232,116,42,.35)}
+.pj b{font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
+.pj small{font-size:11px;color:#FFE3CF;font-weight:600}
+.hdv{width:1px;align-self:stretch;background:rgba(255,255,255,.14);margin:4px 0;flex:none}
+#sel .dd{border-radius:0 0 14px 14px;margin-top:-12px}
+#sel .open .dd{border:1px solid #EAD9C6;border-top:0}
+#prg{display:none!important}
+.tl .nb{display:block;font-size:10.5px;color:#B07300;font-weight:600;margin-top:2px}
+@media (max-width:699px),(any-pointer:coarse){
+  .top{gap:8px;padding:9px 10px}
+  .top h1{font-size:15px}
+  .ring{width:42px;height:42px}.ring b{font-size:11px}
+  .hchg{font-size:11.5px;padding:7px 9px}
+  .hst{font-size:10.5px;padding:1px 7px}
+  .pj{padding:5px 9px}.pj b{font-size:14px}.pj small{font-size:10px}
+}
 </style></head><body>
 <div class="wrap">
-<header class="top"><span class="lg">🧾</span><div><h1>دفتر العهدة</h1><p>قسيمة 313 · المطلاع · شركة المساح الآلي</p></div><button class="rf" id="rf" aria-label="تحديث">↻</button></header>
+<header class="top"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><span class="hdv"></span><div class="hc"><div class="h1r"><h1 id="hN">دفتر العهدة</h1><span class="hst" id="hS"></span></div><p id="hM">قسيمة 313 · المطلاع · شركة المساح الآلي</p></div>
+<div class="ring" id="ring" title="نسبة الصرف"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rb0"/><circle cx="22" cy="22" r="18" class="ra" id="ra"/></svg><b id="rp">0%</b></div>
+<button class="hchg" id="hC">تغيير العهدة <i>▾</i></button><button class="rf" id="rf" aria-label="تحديث">↻</button></header>
 <div class="pad">
   <div id="sel"><div class="bar"><div class="t"><div class="l">العهدة المعروضة</div><div class="nm">جاري التحميل…</div></div></div></div>
   <div class="tiles" id="tiles"></div>
@@ -278,6 +317,18 @@ function draw(){
 }
 function item(k,t,s){var on=String(SEL)===k;return '<div class="it'+(on?' on':'')+'" data-k="'+k+'"><span class="rb"></span><div class="x"><b>'+t+'</b><small>'+s+'</small></div></div>'}
 function draw0(){if(D)draw()}
+var _draw=draw;draw=function(){_draw();try{hdr()}catch(e){console.log(e)}};
+function hdr(){var d=D,t=d.tiles;if(!d)return;
+  var name,st='',col='#9A978F',meta;
+  if(d.all){name='كل العهد';st='الإجمالي';col='#9C8CF0';meta='من '+d.first+' · '+d.custodies.length+' عهد'}
+  else{var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var op=d.n===d.lastN;name='عهدة '+d.n;st=op?'مفتوحة':'مقفلة';col=op?'#3DD68C':'#9A978F';var nar=innerWidth<700;meta=nar?('استلام '+String(c.date||'').slice(0,5)):('استلام '+(c.date||'')+' · '+f3(c.got)+' د.ك')}
+  $('hN').textContent=name;$('hS').innerHTML='<i style="background:'+col+'"></i><span style="color:'+col+'">'+st+'</span>';$('hM').textContent=meta;
+  var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0);
+  $('rp').textContent=pct+'%';$('ra').style.strokeDashoffset=113.1*(1-Math.min(100,pct)/100);$('ring').classList.toggle('over',pct>100);
+  var ni=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
+  var tl=document.querySelector('#tiles .tl:nth-child(2) .v');if(tl&&ni&&!tl.parentNode.querySelector('.nb')){var e=document.createElement('span');e.className='nb';e.textContent='⚠️ '+ni+' بدون فاتورة';tl.parentNode.appendChild(e)}
+  $('hC').classList.toggle('on',!!OPEN);$('hC').onclick=function(){OPEN=!OPEN;draw()};
+}
 function del(b){var key=b.dataset.s+'|'+b.dataset.g;
   if(ARM!==key||Date.now()-ARMT>8000){document.querySelectorAll('.ib.dl').forEach(function(x){x.classList.remove('arm');x.textContent='🗑'});ARM=key;ARMT=Date.now();b.classList.add('arm');b.textContent='متأكد؟';toast('اضغط «متأكد؟» مرة ثانية عشان تحذف');return}
   ARM=null;b.disabled=true;b.textContent='…';
