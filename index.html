@@ -104,6 +104,39 @@ label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 }
 .c-date,.c-n{display:none;font-size:13px}
 .acts2{display:flex;gap:6px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* مقاسات الجوال */
+@media (max-width:699px){
+  body{font-size:14px}
+  .top{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  .lg,.rf{width:34px;height:34px;font-size:17px;border-radius:9px}
+  .top h1{font-size:16px}.top p{font-size:10.5px}
+  .pad{padding:10px 12px}
+  .bar{border-radius:12px;padding:9px 11px;gap:8px}
+  .bar .nm{font-size:16px}.bar .mt{font-size:11px}
+  .chg{font-size:12px;padding:7px 10px;border-radius:8px}
+  .open .bar{border-radius:12px 12px 0 0}.dd{border-radius:0 0 12px 12px}
+  .tiles,.acts{gap:7px;margin-top:8px}
+  .tl{border-radius:11px;padding:8px 10px}
+  .tl .k{font-size:10.5px}.tl .v{font-size:16px;margin-top:1px}
+  .ac{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 4px;border-radius:11px;font-size:12px;line-height:1.2}
+  .ac .e{display:inline;font-size:15px;margin:0}
+  .sec{margin:12px 2px 6px;font-size:12px}
+  .list{border-radius:12px}
+  .row{padding:9px 10px;gap:7px}
+  .row .ds{font-size:13px}.row .mt2{font-size:10.5px}
+  .row .am{font-size:13.5px}
+  .chip{font-size:10px;padding:0 6px}
+  .ib{width:30px;height:30px;border-radius:8px;font-size:13px}
+  .ib.dl.arm{padding:0 7px;font-size:11px}
+  .tot{padding:9px 10px;font-size:13.5px}
+  .sh .h{padding:12px 14px}.fb{padding:12px 14px;gap:10px}.ft{padding:10px 14px max(14px,env(safe-area-inset-bottom))}
+  .bt{min-height:44px;font-size:14px}
+}
+@media (max-width:360px){
+  .ac{flex-direction:column;gap:2px}
+  .tl .v{font-size:14.5px}
+}
 </style></head><body>
 <div class="wrap">
 <header class="top"><span class="lg">🧾</span><div><h1>دفتر العهدة</h1><p>قسيمة 313 · المطلاع · شركة المساح الآلي</p></div><button class="rf" id="rf" aria-label="تحديث">↻</button></header>
