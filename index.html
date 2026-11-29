@@ -105,6 +105,18 @@ label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .c-date,.c-n{display:none;font-size:13px}
 .acts2{display:flex;gap:6px}
 .dsh{display:none}.dfull,.dsh,.hdx{font-style:normal}
+/* الجزء العلوي ثابت والجدول بس يتحرك */
+html,body{height:100%;overflow:hidden}
+body{padding-bottom:0}
+.wrap{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.top{position:relative;flex:none}
+.pad{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.pad>*{flex:none}
+.pad>.list{flex:1 1 auto;min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.list>*{flex:none}
+.list .hd{position:sticky;top:0;z-index:2}
+.list .tot{position:sticky;bottom:0;z-index:2;margin-top:auto;box-shadow:0 -1px 0 var(--line)}
+.open .dd{max-height:45vh;overflow-y:auto}
 /* شريط النسبة */
 .prg{background:var(--card);border-radius:12px;padding:9px 12px;margin-top:8px}
 .pbar{height:8px;border-radius:5px;background:#F1EFE8;overflow:hidden}.pbar i{display:block;height:100%;border-radius:5px;transition:width .4s}
@@ -235,7 +247,7 @@ function draw(){
   h+='</div></div>';
   $('sel').innerHTML=h;
   $('barB').onclick=function(){OPEN=!OPEN;draw()};
-  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;$('list').innerHTML='<div class="empty">جاري التحميل…</div>';draw0();load()}});
+  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;$('list').innerHTML='<div class="empty">جاري التحميل…</div>';draw0();load()}});
   var ov=t.left<0;
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 استلمت'+(d.all?' (كل العهد)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 صرفت</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ زيادة':'💰 الباقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
@@ -250,7 +262,9 @@ function draw(){
     '<span class="amw"><span class="am" style="'+(rec?'color:#17804F':'')+'">'+(rec?'+':'')+f3(r.amt)+'</span><span class="lf" style="color:'+(r.left<0?'#C0392B':'#17804F')+'"><i class="lfl">'+(r.left<0?'زيادة ':'الباقي ')+'</i>'+f3(r.left)+'</span></span>'+
     '<span class="acts2"><button class="ib ed" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="تعديل">✏️</button><button class="ib dl" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="حذف">🗑</button></span></div>'});
   if(d.nExp){L+='<div class="tot"><span>'+(d.all?'الإجمالي (كل العهد)':'الإجمالي')+'</span><span style="color:#C0392B">'+f3(t.spent)+'</span></div>'}
-  $('list').innerHTML=L;
+  var LE=$('list'),nR=d.rows.length,atB=LE.scrollHeight-LE.scrollTop-LE.clientHeight<40,goB=window._nR==null||nR>window._nR||atB,keep=LE.scrollTop;
+  LE.innerHTML=L;window._nR=nR;
+  if(goB)LE.scrollTop=LE.scrollHeight;else LE.scrollTop=keep;
   document.querySelectorAll('.ib.ed').forEach(function(b){b.onclick=function(){openEdit(+b.dataset.s,b.dataset.g)}});
   document.querySelectorAll('.ib.dl').forEach(function(b){b.onclick=function(){del(b)}});
 }
