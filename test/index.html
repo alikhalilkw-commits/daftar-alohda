@@ -327,19 +327,24 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 .tbn{flex:none;background:repeating-linear-gradient(45deg,#FFE08A,#FFE08A 12px,#FFD35A 12px,#FFD35A 24px);color:#4A3600;font-size:12px;font-weight:700;text-align:center;padding:4px 8px}.tbn a{color:#7A3E00;text-decoration:underline}
 
 /* ===== إصلاحات الاختبار ===== */
-@media (max-width:699px){.row .am,.row .lf{white-space:nowrap;letter-spacing:-.3px}.row .am.sm,.row .lf.sm{font-size:10px!important}}
-@media (max-width:699px){.hchg{min-height:36px}.tbn a{display:inline-block;padding:6px 4px}}
-@media (max-width:699px){.ib{width:32px!important;height:32px!important}.row .acts2{flex-direction:column!important;align-items:center;gap:4px!important}}
 .tiles .v{overflow:hidden;white-space:nowrap}
-@media (max-width:699px){
+.row .am,.row .lf{white-space:nowrap}
+.row .am.sm,.row .lf.sm{font-size:10px!important;letter-spacing:-.3px}
+.row{position:relative}
+.row .ib.dl.arm{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:auto!important;height:38px!important;padding:0 14px!important;font-size:13px!important;z-index:3;box-shadow:0 4px 14px rgba(192,57,43,.35);white-space:nowrap}
+@media (max-width:699px),(any-pointer:coarse){
  .tiles .k{white-space:normal}
  .tiles .s{white-space:normal;line-height:1.35}
- .ib{width:28px;height:28px;font-size:12px}
- .hd,.row{grid-template-columns:36px 44px minmax(0,1fr) 56px 58px 36px}
+ .hd,.row{grid-template-columns:36px 44px minmax(0,1fr) 56px 58px 36px!important}
+ .ib{width:32px!important;height:32px!important;font-size:13px!important}
+ .row .acts2{flex-direction:column!important;align-items:center;gap:4px!important}
+ /* زر تأكيد الحذف: يطلع واضح فوق أرقام الصف بدل ما ينحشر في العمود */
+ .row .ib.dl.arm{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:auto!important;height:40px!important;padding:0 14px!important;font-size:13px!important;z-index:3;box-shadow:0 4px 14px rgba(192,57,43,.35);white-space:nowrap}
+ .hchg{min-height:36px}
+ .tbn a{display:inline-block;padding:6px 4px}
 }
 @media (max-width:380px){
- .hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 54px 56px 34px}
- .ib{width:28px;height:28px}
+ .hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 54px 56px 34px!important}
 }
 /* شاشات ضيقة جداً (الفولد مقفول وأندرويد صغير) */
 @media (max-width:370px){
@@ -349,7 +354,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
  .top h1{font-size:13.5px}
  .ring{width:36px;height:36px}.ring b{font-size:9.5px}
  .hchg{font-size:10.5px;padding:6px 7px}
- .rf{width:30px;height:30px;font-size:15px}
+ .rf{width:34px;height:34px;font-size:15px}
  .tiles .k .kn{font-size:10.5px}
  .tiles .k .ki{width:22px;height:22px;font-size:12px}
  .t1{padding:8px 7px 7px!important}
@@ -361,7 +366,14 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
  .pad{display:block!important}
  .pad>.list{overflow:visible!important;max-height:none!important}
  .list .hd{top:0}
+ /* النافذة تاخذ الشاشة كاملة، والعنوان ما يثبت فوق الخانات */
+ .sh{max-height:100vh!important;height:100vh;border-radius:0!important}
+ .sh .h{position:static!important;padding:10px 16px}
+ .ft{padding:8px 16px 10px}
 }
+#sh a[target]{display:inline-block;padding:8px 6px;margin:-8px -6px}
+/* التنبيه فوق على الجوال حتى ما يغطي أزرار آخر صف */
+@media (max-width:699px),(any-pointer:coarse){.toast{bottom:auto!important;top:calc(env(safe-area-inset-top) + 10px)}}
 /* التنبيه ما يغطي أزرار النافذة */
 body:has(.ov.on) .toast{bottom:auto;top:16px}
 </style></head><body>
@@ -572,12 +584,13 @@ function find(D,src){for(var i=0;i<D.rows.length;i++)if(D.rows[i].src===+src)ret
 function handle(fn,a){var D=db();
  if(fn==='mData')return data(a[0]);
  if(fn==='mSave'){var o=a[0],C=cust(D.rows),ns=Object.keys(C).map(Number),lastN=ns.length?Math.max.apply(null,ns):0,amt=parseFloat(String(o.amount).replace(',','.'));
-  if(!(amt>0))throw new Error('أدخل مبلغاً صحيحاً');if(o.kind!=='in'&&!lastN)throw new Error('لا توجد عهدة بعد');
+  if(!(amt>0))throw new Error('أدخل مبلغاً صحيحاً');if(!o.date)throw new Error('أدخل التاريخ');if(o.date>TODAY)throw new Error('التاريخ في المستقبل، يرجى تصحيحه');if(o.kind!=='in'&&!String(o.desc||'').trim())throw new Error('أدخل وصف المصروف');if(o.kind!=='in'&&!lastN)throw new Error('لا توجد عهدة بعد — ابدأ بتسجيل «استلام عهدة»');
+  if(!o.force){var dp=D.rows.filter(function(x){return x.kind===(o.kind==='in'?'in':'exp')&&Math.abs(x.amt-amt)<0.0005&&x.date===d2(o.date)})[0];if(dp)return {dup:true,by:'المبلغ والتاريخ',what:dp.desc||'استلام عهدة'}}
   D.seq++;if(o.kind==='in')D.rows.push({kind:'in',n:lastN+1,date:d2(o.date),amt:amt,desc:o.desc,cat:'',link:'',mode:o.prevMode==='settle'?'تسوية':'ترحيل',src:D.seq});
   else D.rows.push({kind:'exp',n:lastN,date:d2(o.date),amt:amt,desc:o.desc,cat:o.cat,link:o.img?'x':'',src:D.seq});put(D);return {ok:true}}
  if(fn==='mEditData'){var r=find(D,a[0]);return {kind:r.kind,n:r.n,date:d1(r.date),amt:r.amt,desc:r.desc,cat:r.cat,link:r.link,today:TODAY}}
- if(fn==='mEdit'){var r2=find(D,a[0]),e=a[2];r2.amt=parseFloat(e.amount);r2.desc=e.desc;r2.date=d2(e.date);if(e.cat)r2.cat=e.cat;put(D);return {text:'تم حفظ التعديل'}}
- if(fn==='mDel'){var r3_=find(D,a[0]);D.rows.splice(D.rows.indexOf(r3_),1);put(D);return {text:'تم الحذف'}}
+ if(fn==='mEdit'){var r2=find(D,a[0]),e=a[2];if(!(parseFloat(e.amount)>0))throw new Error('أدخل مبلغاً صحيحاً');if(r2.kind!=='in'&&!String(e.desc||'').trim())throw new Error('أدخل وصف المصروف');if(Math.abs(parseFloat(e.amount)-r2.amt)<0.0005&&e.desc===r2.desc&&d2(e.date)===r2.date&&(!e.cat||e.cat===r2.cat))throw new Error('لا توجد تغييرات للحفظ');r2.amt=parseFloat(e.amount);r2.desc=e.desc;r2.date=d2(e.date);if(e.cat)r2.cat=e.cat;put(D);return {text:'تم حفظ التعديل'}}
+ if(fn==='mDel'){var r3_=find(D,a[0]);if(r3_.kind==='in'){var mx=Math.max.apply(null,D.rows.filter(function(x){return x.kind==='in'}).map(function(x){return x.n}));if(r3_.n!==mx)throw new Error('لا يمكن حذف استلام عهدة سابقة، يمكن حذف آخر عهدة فقط');if(D.rows.some(function(x){return x.kind!=='in'&&x.n===r3_.n}))throw new Error('العهدة تحتوي على مصروفات، احذفها أولاً ثم احذف الاستلام')}D.rows.splice(D.rows.indexOf(r3_),1);put(D);return {text:'تم الحذف'}}
  if(fn==='mRead')return {receipt:true,amount:'7.750',desc:'وقود المولد',vendor:'محطة الشويخ',date:TODAY,category:'سيارات ووقود',ref:'48213'};
  return null}
 window.run=function(fn){var a=[].slice.call(arguments,1);
