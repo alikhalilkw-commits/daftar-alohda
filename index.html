@@ -104,6 +104,11 @@ label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 }
 .c-date,.c-n{display:none;font-size:13px}
 .acts2{display:flex;gap:6px}
+/* شريط النسبة */
+.prg{background:var(--card);border-radius:12px;padding:9px 12px;margin-top:8px}
+.pbar{height:8px;border-radius:5px;background:#F1EFE8;overflow:hidden}.pbar i{display:block;height:100%;border-radius:5px;transition:width .4s}
+.pinfo{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--mute)}
+.pinfo b{color:var(--ink)}.pw{color:#B07300;font-weight:600}.pok{color:var(--gr);font-weight:600}
 /* الباقي تحت المبلغ في الجوال */
 .amw{display:contents}.lfl{display:none;font-style:normal}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -155,6 +160,7 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 <div class="pad">
   <div id="sel"><div class="bar"><div class="t"><div class="l">العهدة المعروضة</div><div class="nm">جاري التحميل…</div></div></div></div>
   <div class="tiles" id="tiles"></div>
+  <div class="prg" id="prg"></div>
   <div class="acts">
     <button class="ac pr" data-f="photo"><span class="e">📷</span>صوّر فاتورة</button>
     <button class="ac" data-f="exp"><span class="e">＋</span>صرف بدون صورة</button>
@@ -201,6 +207,8 @@ function draw(){
   document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;$('list').innerHTML='<div class="empty">جاري التحميل…</div>';draw0();load()}});
   var ov=t.left<0;
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 استلمت'+(d.all?' (كل العهد)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 صرفت</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ زيادة':'💰 الباقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
+  var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
+  $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>صرفت <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ كل الحركات لها فواتير</span>')+'</div>';
   var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">الباقي من العهدة</span><span></span></div>';
   if(!d.rows.length)L+='<div class="empty">ما في حركات في '+esc(name)+'</div>';
   d.rows.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
