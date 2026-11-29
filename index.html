@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -105,6 +105,9 @@ label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .c-date,.c-n{display:none;font-size:13px}
 .acts2{display:flex;gap:6px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
+*{touch-action:manipulation}
+.in,select.in{font-size:16px!important}
 /* مقاسات الجوال */
 @media (max-width:699px){
   body{font-size:14px}
@@ -275,4 +278,4 @@ $('rf').onclick=function(){load()};
 setInterval(function(){if(PIN&&!$('ov').classList.contains('on')&&!OPEN&&!document.hidden)load(true)},20000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load(true)});
 if(PIN)load();else askPin(false);
-</script></body></html>
+</script><script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(e.target.click)e.target.click()}_lt=n},{passive:false});</script></body></html>
