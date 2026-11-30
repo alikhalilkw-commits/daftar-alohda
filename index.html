@@ -635,6 +635,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 /* ===== سحب الصف: تعديل وحذف (من النسخة التجريبية) ===== */
 .swp{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .swp:last-child{border-bottom:0}
+.swp{isolation:isolate}
 .swp>.row{position:relative;z-index:2;background:#fff;border-bottom:0!important;touch-action:pan-y;will-change:transform}
 .swp>.row.anim{transition:transform .22s ease}
 .swp>.row.sw{box-shadow:6px 0 12px rgba(0,0,0,.08)}
