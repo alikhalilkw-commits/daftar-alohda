@@ -535,7 +535,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 /* لوحة التحكم */
 .itA{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;background:#FFF8F2;border-top:1px dashed #F2B48A}
 .itA .g{font-size:18px}.itA b{font-size:14.5px}.itA small{margin-inline-start:auto;font-size:10.5px;font-weight:700;background:#FFEBDD;color:#B4531A;padding:2px 8px;border-radius:6px;white-space:nowrap}
-#adm{position:fixed;inset:0;z-index:60;background:#F2F1EE;display:none;flex-direction:column;font-family:Cairo,sans-serif}
+#adm{position:fixed;inset:0;height:100vh;height:100dvh;z-index:60;background:#F2F1EE;display:none;flex-direction:column;font-family:Cairo,sans-serif}
 #adm.on{display:flex}
 #adm .atop{background:#1D1D1B;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;display:flex;align-items:center;gap:10px}
 #adm .atop b{font-size:18px;flex:1}
@@ -544,7 +544,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #adm .atabs{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid #ECEAE4}
 #adm .atabs button{flex:1;padding:8px;border-radius:10px;font:700 14px Cairo,sans-serif;color:#77756F;background:none;border:0;cursor:pointer}
 #adm .atabs button.on{background:#FFEBDD;color:#B4531A}
-#adm .asc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(env(safe-area-inset-bottom) + 16px)}
+#adm .asc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(env(safe-area-inset-bottom) + 90px);min-height:0}
 #adm .asw{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 #adm .uc{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 #adm .uc.op{box-shadow:0 0 0 1.5px #F2B48A,0 4px 12px rgba(180,83,26,.12)}
@@ -990,7 +990,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
    if(DELA!==id){DELA=id;users();setTimeout(function(){if(DELA===id){DELA=null;users()}},6000);return}
    DELA=null;if(BUSYA)return;BUSYA=true;x.disabled=true;
    run('aDelUser',id).then(function(r){BUSYA=false;U=r;OPN=null;toast('🗑 تم حذف المستخدم');users()}).catch(function(z){BUSYA=false;x.disabled=false;var er=$a('er_'+id);if(er)er.textContent=z.message})}});
-  B.querySelectorAll('.uh').forEach(function(x){x.onclick=function(ev){if(ev.target.closest('.tg'))return;OPN=OPN===x.dataset.o?null:x.dataset.o;users()}});
+  B.querySelectorAll('.uh').forEach(function(x){x.onclick=function(ev){if(ev.target.closest('.tg'))return;OPN=OPN===x.dataset.o?null:x.dataset.o;users();if(OPN){var c=B.querySelector('.uc.op');if(c)setTimeout(function(){var S=$a('admS'),r=c.getBoundingClientRect(),sr=S.getBoundingClientRect();if(r.bottom>sr.bottom-12)S.scrollTop+=r.bottom-sr.bottom+24},30)}}});
   B.querySelectorAll('.tg[data-u]').forEach(function(x){x.onclick=function(ev){ev.stopPropagation();var id=x.dataset.u,k=x.dataset.k,on=!x.classList.contains('on'),pt={};
    if(k==='active')pt.active=on;else{pt.p={};pt.p[k]=on}save(id,pt,x)}});
   B.querySelectorAll('[data-pin]').forEach(function(x){x.onclick=function(){var id=x.dataset.pin,r=document.getElementById('pr_'+id);
