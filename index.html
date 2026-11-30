@@ -604,6 +604,26 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #pop p b{color:#1D1D1B}
 #pop button{margin-top:16px;width:100%;height:48px;border:0;border-radius:14px;background:#1D1D1B;color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}
 @keyframes pfade{from{opacity:0}to{opacity:1}}@keyframes ppop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+#iosg{position:fixed;inset:0;z-index:120;background:rgba(10,9,8,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px;font-family:Cairo,sans-serif;color:#1D1D1B}
+#iosg.on{display:flex;animation:pfade .2s ease}
+#iosg .gc{width:100%;max-width:380px;max-height:100%;overflow-y:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:ppop .28s cubic-bezier(.2,1.2,.4,1)}
+#iosg .gh{display:flex;gap:10px;align-items:center;margin-bottom:10px}#iosg .gh img{width:46px;height:46px;border-radius:11px;flex:none}
+#iosg .gh b{display:block;font-size:15.5px;line-height:1.35}#iosg .gh small{display:block;font-size:11.5px;color:#77756F}
+#iosg .gw{display:none;background:#FCEBEB;color:#A32D2D;border-radius:11px;padding:8px 10px;font-size:12.5px;line-height:1.6;margin-bottom:8px}
+#iosg .gs{background:#F7F6F3;border-radius:13px;padding:8px 10px;margin-bottom:8px}
+#iosg .gt{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;line-height:1.5;margin-bottom:6px}
+#iosg .gt svg{vertical-align:middle}
+#iosg .gn{flex:none;width:24px;height:24px;border-radius:50%;background:#E8742A;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+#iosg .gi{background:#fff;border-radius:10px;border:1px solid #E5E3DE;overflow:hidden}
+#iosg .gbar{display:flex;justify-content:space-around;align-items:center;height:40px;color:#0A84FF;font-size:18px}
+#iosg .ghl{background:#FFEBDD;border-radius:9px;padding:3px 6px;box-shadow:0 0 0 2px #E8742A;line-height:0}
+#iosg .gr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;font-size:12.5px;border-bottom:1px solid #F0EEE9}#iosg .gr:last-child{border:0}
+#iosg .ghl2{background:#FFEBDD;box-shadow:inset 0 0 0 2px #E8742A}
+#iosg .gtop{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;font-size:12px}
+#iosg .gc1{color:#0A84FF}#iosg .gtop b{font-size:11.5px;text-align:center}
+#iosg .gadd{color:#fff;background:#E8742A;border-radius:8px;padding:2px 10px;font-weight:700;flex:none}
+#iosg button{width:100%;height:46px;border:0;border-radius:13px;background:#1D1D1B;color:#fff;font:700 15px Cairo,sans-serif;margin-top:2px;cursor:pointer}
+@media (max-width:340px){#iosg .gt{font-size:12.5px}#iosg .gh b{font-size:14px}#iosg .gtop b{font-size:10.5px}}
 </style></head><body>
 <div id="lgn" aria-label="تسجيل الدخول"><div class="ls" id="lls"><div class="lin">
 <div class="lphb" id="lph"></div>
@@ -875,7 +895,9 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();if(sa())return;DP=e;B.hidden=false});
  window.addEventListener('appinstalled',function(){DP=null;B.hidden=true});
- B.addEventListener('click',function(){if(!DP)return;DP.prompt();DP.userChoice.then(function(c){if(c&&c.outcome==='accepted'){B.hidden=true;DP=null}}).catch(function(){})});
+ var UA=navigator.userAgent||'',IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+ if(IOS&&!sa())B.hidden=false;
+ B.addEventListener('click',function(){if(!DP&&IOS){iosGuide();return}if(!DP)return;DP.prompt();DP.userChoice.then(function(c){if(c&&c.outcome==='accepted'){B.hidden=true;DP=null}}).catch(function(){})});
 })();
 </script><div id="adm" role="dialog" aria-label="لوحة التحكم"><div class="atop"><button class="abk" id="admX" aria-label="رجوع">→</button><b>لوحة التحكم</b><span class="ash" id="admW">🔒</span></div>
 <div class="atabs"><button class="on" data-t="u">👥 المستخدمين</button><button data-t="r">📊 التقارير</button></div><div class="asc" id="admS"><div class="asw" id="admB"></div></div></div>
@@ -976,4 +998,19 @@ function permPop(me){var p=me.p||{},n=[];
  if(me.admin||p.all)n=['جميع الصلاحيات'];else{if(p.cust)n.push('إضافة عهدة');if(p.exp)n.push('إضافة صرف');if(p.edit)n.push('تعديل وحذف')}
  if(!n.length)POP('🔒','#FFEBDD','تم تحديث صلاحياتك','حسابك صار <b>للعرض والتجربة فقط</b>.<br>تقدر تجرب كل شي، بس الحفظ مقفل.');
  else POP('✅','#E6F4EA','تم تحديث صلاحياتك','صار عندك الحين: <b>'+n.join('، ')+'</b>')}
+</script><div id="iosg" role="dialog" aria-modal="true" aria-label="تثبيت التطبيق على الآيفون"><div class="gc">
+<div class="gh"><img src="icon-c-192.png" alt=""><div><b>ثبّت دفتر العهدة على الآيفون</b><small>3 خطوات بس، مرة وحدة</small></div></div>
+<div class="gw" id="gWarn"></div>
+<div class="gs"><div class="gt"><span class="gn">1</span><span id="g1">اضغط زر <b>المشاركة</b> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> في سفاري</span></div><div class="gi gbar"><span>‹</span><span>›</span><span class="ghl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span>⋯</span></div></div>
+<div class="gs"><div class="gt"><span class="gn">2</span><span>انزل واختر <b>إضافة إلى الشاشة الرئيسية</b></span></div><div class="gi"><div class="gr"><span>نسخ</span><span>⧉</span></div><div class="gr ghl2"><b>إضافة إلى الشاشة الرئيسية</b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1D1D1B" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div></div></div>
+<div class="gs"><div class="gt"><span class="gn">3</span><span>اضغط <b>إضافة</b> فوق</span></div><div class="gi gtop"><span class="gc1">إلغاء</span><b>إضافة إلى الشاشة الرئيسية</b><span class="gadd">إضافة</span></div></div>
+<button type="button" id="gOk">فهمت</button></div></div>
+<script>
+function iosGuide(){var u=navigator.userAgent||'',w=document.getElementById('gWarn');
+ var inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|GSA\//.test(u);
+ if(inApp){w.innerHTML='⚠️ أنت فاتح الرابط من داخل برنامج. افتحه في <b>سفاري</b> أول، وبعدين سوّ الخطوات.';w.style.display='block'}else w.style.display='none';
+ document.getElementById('g1').innerHTML=/CriOS/.test(u)?'اضغط زر <b>المشاركة</b> فوق جنب الرابط في كروم':'اضغط زر <b>المشاركة</b> في سفاري (أو <b>⋯</b> ثم مشاركة)';
+ document.getElementById('iosg').classList.add('on')}
+document.getElementById('gOk').onclick=function(){document.getElementById('iosg').classList.remove('on')};
+document.getElementById('iosg').onclick=function(e){if(e.target===this)this.classList.remove('on')};
 </script></body></html>
