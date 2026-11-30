@@ -519,6 +519,12 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
  .amw .am,.row .am,.row .lf{font-size:10.5px!important}
  .row .c-date{font-size:10px!important}
 }
+#lgn .inst{margin-top:14px;width:100%;height:50px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid #3A3633;color:#F3F0EA;font:600 15px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap}
+#lgn .inst[hidden]{display:none}
+#lgn .inst:active{background:rgba(255,255,255,.09)}
+@media (max-height:740px) and (min-height:501px){#lgn .inst{height:46px;margin-top:10px}}
+@media (max-height:500px) and (orientation:landscape){#lgn .inst{height:42px;margin-top:8px;font-size:14px}}
+@media (max-width:340px){#lgn .inst{font-size:13.5px}}
 </style></head><body>
 <div id="lgn" aria-label="تسجيل الدخول"><div class="ls" id="lls"><div class="lin">
 <div class="lphb" id="lph"></div>
@@ -527,7 +533,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 <div class="fx lf2" id="lf2" style="width:100%">
 <div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="text" class="sec" name="dq_x" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
 <div id="lerr" role="alert"></div>
-<button class="go" id="pk" type="button"><span class="tx">دخول</span><span class="rg"></span><span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div>
+<button class="go" id="pk" type="button"><span class="tx">دخول</span><span class="rg"></span><span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button><button class="inst" id="instB" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8742A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/></svg><span>تثبيت التطبيق على جهازك</span></button></div>
 <div class="lft fx" id="lf3">© شركة المساح الآلي</div>
 </div></div>
 <div id="lglw"></div><div id="lgw"><img class="ly" id="LgA" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="LgB" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="LgC" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="Lor" src="lg/orange.webp" alt="" draggable="false"><i class="ly" id="Lsh"></i><img class="ly" id="LtA" src="lg/auto.webp" alt="" draggable="false"><img class="ly" id="LlP" src="lg/plines.webp" alt="" draggable="false"><img class="ly" id="LtP" src="lg/plast.webp" alt="" draggable="false"><img class="ly" id="LtR" src="lg/ar.webp" alt="" draggable="false"><img class="ly" id="LlR" src="lg/arlines.webp" alt="" draggable="false"></div><div id="lcov"></div></div>
@@ -778,4 +784,12 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
  if(el.scrollHeight<=el.clientHeight+1){e.preventDefault();return}
  if(down&&el.scrollTop<=0)e.preventDefault();
  else if(!down&&el.scrollTop+el.clientHeight>=el.scrollHeight-1)e.preventDefault();},{passive:false});
-})();</script></body></html>
+})();</script><script>
+(function(){var DP=null,B=document.getElementById('instB');
+ function sa(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}}
+ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();if(sa())return;DP=e;B.hidden=false});
+ window.addEventListener('appinstalled',function(){DP=null;B.hidden=true});
+ B.addEventListener('click',function(){if(!DP)return;DP.prompt();DP.userChoice.then(function(c){if(c&&c.outcome==='accepted'){B.hidden=true;DP=null}}).catch(function(){})});
+})();
+</script></body></html>
