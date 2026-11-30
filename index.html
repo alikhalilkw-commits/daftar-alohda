@@ -449,6 +449,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 @media (min-width:700px) and (min-height:900px) and (any-pointer:coarse){#lgn .lin{zoom:1.3}}
 
 #lgn .lf2{margin-top:26px}
+#lgn .fld input.sec{-webkit-text-security:disc;text-security:disc}
 #lgn .ltt{margin-top:22px;display:flex;align-items:center;gap:12px}
 #lgn .ltc{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
 #lgn .ltc svg{width:38px;height:38px;display:block}
@@ -461,11 +462,10 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 <div class="lphb" id="lph"></div>
 <div class="fx" id="lf1" style="display:flex;flex-direction:column;align-items:center;width:100%">
 <div class="ltt"><span class="ltc"><svg viewBox="18 14 68 70" aria-hidden="true"><rect x="24" y="18" width="46" height="62" rx="6" fill="#F3F0EA"/><g fill="#1D1D1B"><circle cx="24" cy="30" r="2.6"/><circle cx="24" cy="44" r="2.6"/><circle cx="24" cy="58" r="2.6"/><circle cx="24" cy="72" r="2.6"/></g><g stroke="#C9C2B8" stroke-width="1.8" stroke-linecap="round"><path d="M32 32h30M32 42h30M32 52h20"/></g><circle cx="68" cy="68" r="15" fill="#E8742A" stroke="#1D1B19" stroke-width="3"/><text x="68" y="73.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif">د.ك</text></svg></span><b>دفتر العهدة</b></div></div>
-<form class="fx lf2" id="lf2" style="width:100%" onsubmit="return false" autocomplete="on">
-<input type="text" name="username" value="daftar313" autocomplete="username" style="display:none" aria-hidden="true">
-<div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
+<div class="fx lf2" id="lf2" style="width:100%">
+<div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="text" class="sec" name="dq_x" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
 <div id="lerr" role="alert"></div>
-<button class="go" id="pk" type="submit">دخول</button></form>
+<button class="go" id="pk" type="button">دخول</button></div>
 <div class="lft fx" id="lf3">© شركة المساح الآلي</div>
 </div></div>
 <div id="lglw"></div><div id="lgw"><img class="ly" id="LgA" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="LgB" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="LgC" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="Lor" src="lg/orange.webp" alt="" draggable="false"><i class="ly" id="Lsh"></i><img class="ly" id="LtA" src="lg/auto.webp" alt="" draggable="false"><img class="ly" id="LlP" src="lg/plines.webp" alt="" draggable="false"><img class="ly" id="LtP" src="lg/plast.webp" alt="" draggable="false"><img class="ly" id="LtR" src="lg/ar.webp" alt="" draggable="false"><img class="ly" id="LlR" src="lg/arlines.webp" alt="" draggable="false"></div><div id="lcov"></div></div>
@@ -690,7 +690,8 @@ function enter(v,viaBio){var b=L('pk');
  .then(function(){b.disabled=false;b.textContent='دخول'})}
 L('pk').onclick=submit;L('lf2').onsubmit=function(){submit();return false};
 L('pn').addEventListener('input',function(){L('lfld').classList.remove('bad');L('lerr').textContent=''});
-L('leye').onclick=function(){var i=L('pn');i.type=i.type==='password'?'text':'password';this.style.opacity=i.type==='text'?1:.55};
+L('leye').onclick=function(){var i=L('pn');i.classList.toggle('sec');this.style.opacity=i.classList.contains('sec')?.55:1};
+L('pn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit()}});
 function bioOn(){return false}function cmStart(){}function cmStop(){}
 L('pn').addEventListener('focus',function(){setTimeout(function(){L('lf2').scrollIntoView({block:'center',behavior:'smooth'})},350)});
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
