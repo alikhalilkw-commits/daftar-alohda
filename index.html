@@ -324,6 +324,33 @@ html,body{overflow-x:hidden;max-width:100%;touch-action:manipulation}
 @media (min-width:700px) and (any-pointer:coarse){
  .t1.r .s,.t1.g .s{white-space:normal;line-height:1.35}.t1.r .s span,.t1.g .s span{display:block;white-space:nowrap}.t1.r .s .sd,.t1.g .s .sd{display:none}
 }
+
+/* ===== خانة الفاتورة: تصوير / اختيار صورة + ماسح ضوئي ===== */
+.ivb{position:relative;border:2px dashed #D9D6CE;border-radius:14px;padding:14px;text-align:center;color:var(--mute);transition:border-color .3s,box-shadow .3s}
+.ivb .ivic{font-size:30px;line-height:1.2}
+.ivb .ivt{margin-top:4px;font-size:15px;font-weight:700;color:#1D1D1B;display:flex;align-items:center;justify-content:center;gap:6px;min-height:24px}
+.ivb .ivs{font-size:12px;color:#8C8984;min-height:18px}
+.ivr{display:flex;gap:8px;margin-top:12px}
+.ivbtn{position:relative;flex:1;min-height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:14px;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:opacity .25s}
+.ivbtn.p{background:#E8731C;color:#fff}.ivbtn.q{background:#fff;border:1.5px solid #E2DED6;color:#1D1D1B}
+.ivbtn:active{transform:scale(.98)}
+.ivbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.ivim{position:relative;border-radius:10px;overflow:hidden;background:#F3F1EC;max-height:230px}
+.ivim img{display:block;width:100%;max-height:230px;object-fit:contain}
+.ivb.scan{border-style:solid;border-color:#F5C9A4;animation:pbgl 1.6s ease-in-out infinite}
+.ivb.scan .ivt{color:#C4580F}
+.ivb.scan .ivr{opacity:.45;pointer-events:none}
+.ivb.scan .ivim::after{content:'';position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(180deg,transparent,rgba(232,115,28,.28) 70%,#FF8B2E 96%,#fff 100%);box-shadow:0 2px 12px #FF8B2E;animation:pbsc 1.8s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes pbsc{to{top:100%}}
+@keyframes pbgl{0%,100%{box-shadow:0 0 0 0 rgba(232,115,28,0)}50%{box-shadow:0 0 0 5px rgba(232,115,28,.18),0 0 24px rgba(232,115,28,.35)}}
+.ivb.ok{border-style:solid;border-color:#7CC49B;animation:pbok 1.2s ease-out}
+.ivb.ok .ivt{color:var(--gr)}
+@keyframes pbok{0%{box-shadow:0 0 0 0 rgba(46,125,79,.45)}100%{box-shadow:0 0 0 14px rgba(46,125,79,0)}}
+.ivb.warn{border-style:solid;border-color:#EBC58A}
+.ivb.warn .ivt{color:#8A5A0B}
+.ivdot{display:inline-flex;gap:3px}.ivdot i{width:5px;height:5px;border-radius:50%;background:#C4580F;animation:pbdo 1s infinite}.ivdot i:nth-child(2){animation-delay:.15s}.ivdot i:nth-child(3){animation-delay:.3s}
+@keyframes pbdo{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ivb.scan,.ivb.scan .ivim::after,.ivb.ok{animation:none}}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><span class="hdv"></span><div class="hc"><div class="h1r"><h1 id="hN">دفتر العهدة</h1><span class="hst" id="hS"></span></div><p id="hM">قسيمة 313 · المطلاع · شركة المساح الآلي</p></div>
@@ -432,7 +459,7 @@ function del(b){var key=b.dataset.s+'|'+b.dataset.g;
 function sheet(html){$('sh').innerHTML=html;$('ov').classList.add('on');document.body.style.overflow='hidden'}
 function closeSheet(){$('ov').classList.remove('on');document.body.style.overflow=''}
 $('ov').onclick=function(e){if(e.target===$('ov')&&!window._lockSheet)closeSheet()};
-function head(ic,bg,fg,t,s){return '<div class="h"><span class="ic" style="background:'+bg+';color:'+fg+'">'+ic+'</span><div><b>'+t+'</b><small>'+s+'</small></div><button class="cl" onclick="closeSheet()" aria-label="سكّر">✕</button></div>'}
+function head(ic,bg,fg,t,s){return '<div class="h"><span class="ic" style="background:'+bg+';color:'+fg+'">'+ic+'</span><div><b>'+t+'</b><small>'+s+'</small></div><button class="cl" onclick="closeSheet()" aria-label="إغلاق">✕</button></div>'}
 function catSel(v){return '<select class="in" id="fc">'+D.cats.map(function(c){return '<option'+(c===v?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select>'}
 var IMG=null;
 function openForm(kind){
@@ -442,39 +469,42 @@ function openForm(kind){
   if(kind==='in'){
     var pv=D.prev,pm='';
     if(pv&&Math.abs(pv.left)>0.0005){var ov=pv.left<0;pm='<div><label>عهدة '+pv.n+' فيها '+(ov?'زيادة ':'باقي ')+f3(Math.abs(pv.left))+' — شو صار فيها؟</label><div class="opt2"><div class="o2 on" data-m="carry"><span class="rb"></span><div><b>'+(ov?'رحّل الزيادة':'رحّل الباقي')+' للعهدة الجديدة</b><small>المتاح = اللي استلمته '+(ov?'−':'+')+' '+f3(Math.abs(pv.left))+'</small></div></div><div class="o2" data-m="settle"><span class="rb"></span><div><b>'+(ov?'الشركة رجّعته لي':'رجّعته للشركة')+'</b><small>تنقفل على صفر، والجديدة تبدأ نظيفة</small></div></div></div></div>'}
-    h=head('🤝','#E6F4EA','#2E7D4F','استلام عهدة جديدة','عهدة '+((D.lastN||0)+1))+'<div class="fb"><div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>ملاحظة</label><input class="in" id="fd" value="عهدة من الشركة"></div><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div>'+pm+'<div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ احفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
+    h=head('🤝','#E6F4EA','#2E7D4F','استلام عهدة جديدة','عهدة '+((D.lastN||0)+1))+'<div class="fb"><div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>ملاحظة</label><input class="in" id="fd" value="عهدة من الشركة"></div><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div>'+pm+'<div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ حفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
   }else{
-    var ph=kind==='photo'?'<div class="ph" id="ph"><div id="phc"><div style="font-size:30px">📷</div>صوّر الفاتورة أو ارفعها<br><small style="color:#9A978F">أقرأها وأعبي الخانات لحالي</small></div><input type="file" accept="image/*" capture="environment" id="pf"></div><div class="nt y" id="rd" style="display:none"></div>':'';
-    h=head(kind==='photo'?'📷':'✍️','#FDE7D6','#993C1D',kind==='photo'?'صرف بفاتورة':'صرف بدون فاتورة',D.all||!D.custodies.length?'يتسجل على آخر عهدة':'يتسجل على عهدة '+D.lastN)+'<div class="fb">'+ph+'<div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>الوصف</label><input class="in" id="fd" placeholder="مثلاً: بنزين للمولد"></div><div class="g2"><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div><div><label>التصنيف</label>'+catSel('أخرى')+'</div></div><div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ احفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
+    var ph=kind==='photo'?'<div class="ivb" id="ph"><div id="phc"><div class="ivic">🧾</div></div><div class="ivt" id="ivpt">صورة الفاتورة</div><div class="ivs" id="ivps">ستتم قراءة الفاتورة وتعبئة الحقول تلقائياً</div><div class="ivr"><label class="ivbtn p">📷 تصوير<input type="file" accept="image/*" capture="environment" id="pfc"></label><label class="ivbtn q">🖼️ اختيار صورة<input type="file" accept="image/*" id="pf"></label></div></div><div id="rd" style="display:none"></div>':'';
+    h=head(kind==='photo'?'📷':'✍️','#FDE7D6','#993C1D',kind==='photo'?'صرف بفاتورة':'صرف بدون فاتورة',D.all||!D.custodies.length?'يُسجّل على آخر عهدة':'يُسجّل على عهدة '+D.lastN)+'<div class="fb">'+ph+'<div><label>المبلغ (د.ك)</label><input class="in" id="fa" inputmode="decimal" placeholder="0.000"></div><div><label>الوصف</label><input class="in" id="fd" placeholder="مثال: وقود المولد"></div><div class="g2"><div><label>التاريخ</label><input class="in" id="ft" type="date" max="'+D.today+'" value="'+D.today+'"></div><div><label>التصنيف</label>'+catSel('أخرى')+'</div></div><div class="nt r" id="er" style="display:none"></div></div><div class="ft"><button class="bt dk" id="sv">✓ حفظ</button><button class="bt gh" onclick="closeSheet()">إلغاء</button></div>';
   }
   sheet(h);
   document.querySelectorAll('.o2').forEach(function(o){o.onclick=function(){document.querySelectorAll('.o2').forEach(function(x){x.classList.remove('on')});o.classList.add('on')}});
-  if($('pf'))$('pf').onchange=function(){var f=this.files[0];if(f)pickImg(f)};
+  ['pf','pfc'].forEach(function(id){if($(id))$(id).onchange=function(){var f=this.files[0];if(f)pickImg(f);this.value=''}});
   var meta={};
   $('sv').onclick=function(){var b=this;err('');
     var o={kind:kind==='in'?'in':'exp',amount:$('fa').value,desc:$('fd').value,date:$('ft').value,cat:$('fc')?$('fc').value:'',img:IMG,ref:meta.ref||'',vendor:meta.vendor||''};
     if(kind==='in'){var m=document.querySelector('.o2.on');o.prevMode=m?m.dataset.m:'carry'}
-    if($('rd')&&$('rd').dataset.busy){err('أنتظر قراءة الفاتورة تخلص…');return}
+    if($('rd')&&$('rd').dataset.busy){err('يرجى الانتظار حتى اكتمال قراءة الفاتورة…');return}
     save(o,b)};
   window._meta=meta;
 }
-function save(o,b){b.disabled=true;b.textContent='جاري الحفظ…';
+function save(o,b){b.disabled=true;b.textContent='جارٍ الحفظ…';
   run('mSave',o).then(function(r){
-    if(r&&r.dup){b.disabled=false;b.textContent='✓ احفظ';err('في '+(o.kind==='in'?'استلام':'صرف')+' مسجل بنفس '+r.by+': «'+r.what+'». لو مو مكرر اضغط احفظ مرة ثانية');b.onclick=function(){o.force=true;save(o,b)};return}
-    closeSheet();toast('✓ انحفظ');load()})
-  .catch(function(e){b.disabled=false;b.textContent='✓ احفظ';err(e.message)})}
+    if(r&&r.dup){b.disabled=false;b.textContent='✓ حفظ';err('يوجد '+(o.kind==='in'?'استلام':'مصروف')+' مسجل بنفس '+r.by+': «'+r.what+'». إن لم يكن مكرراً، اضغط «حفظ» مرة أخرى');b.onclick=function(){o.force=true;save(o,b)};return}
+    closeSheet();toast('✓ تم الحفظ');load()})
+  .catch(function(e){b.disabled=false;b.textContent='✓ حفظ';err(e.message)})}
 function err(t){var e=$('er');if(!e)return;e.style.display=t?'block':'none';e.textContent=t}
-function pickImg(f){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var M=1600,w=im.width,h=im.height,s=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',0.82);IMG=u.split(',')[1];$('phc').innerHTML='<img src="'+u+'">اضغط لتغيير الصورة';readIt()};im.src=rd.result};rd.readAsDataURL(f)}
-function readIt(){var r=$('rd');r.style.display='block';r.className='nt y';r.textContent='⏳ جاري قراءة الفاتورة… ثواني وأعبي الخانات';r.dataset.busy='1';
-  run('mRead',IMG).then(function(i){delete r.dataset.busy;
-    if(i&&i.receipt){var a=parseFloat(String(i.amount).replace(',','.'));if(a>0){$('fa').value=a.toFixed(3);$('fa').classList.add('ai')}
+function pickImg(f){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var M=1600,w=im.width,h=im.height,s=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',0.82);IMG=u.split(',')[1];$('phc').innerHTML='<div class="ivim"><img src="'+u+'" alt="صورة الفاتورة"></div>';readIt()};im.onerror=function(){pstate('warn','تعذّر فتح الصورة','اختر صورة أخرى أو التقط صورة جديدة')};im.src=rd.result};rd.readAsDataURL(f)}
+function pstate(cls,t,sub){var p=$('ph');if(!p)return;p.classList.remove('scan','ok','warn');if(cls){void p.offsetWidth;p.classList.add(cls)}$('ivpt').innerHTML=t;$('ivps').textContent=sub}
+function readIt(){var r=$('rd');r.dataset.busy='1';
+  pstate('scan','جارٍ قراءة الفاتورة <span class="ivdot"><i></i><i></i><i></i></span>','نستخرج المبلغ والتاريخ والوصف');
+  var fail=function(m){delete r.dataset.busy;pstate('warn',m,'أدخل البيانات يدوياً، وستُحفظ الصورة مع المصروف')};
+  run('mRead',IMG).then(function(i){
+    if(i&&i.receipt){delete r.dataset.busy;var a=parseFloat(String(i.amount).replace(',','.'));if(a>0){$('fa').value=a.toFixed(3);$('fa').classList.add('ai')}
       var d=String(i.desc||i.vendor||'').trim();if(d){$('fd').value=d;$('fd').classList.add('ai')}
       if(/^\d{4}-\d{2}-\d{2}$/.test(i.date||'')&&i.date<=D.today){$('ft').value=i.date;$('ft').classList.add('ai')}
       if(D.cats.indexOf(i.category)>=0)$('fc').value=i.category;
       window._meta.ref=String(i.ref||'');window._meta.vendor=String(i.vendor||'');
-      r.className='nt g';r.textContent='✓ قريت الفاتورة — راجع الخانات الخضرا وعدّل لو في شي غلط'}
-    else{r.className='nt y';r.textContent=i&&i.receipt===false?'ما لقيت فيها مبلغ مدفوع — عبّي الخانات بيدك، والصورة تنحفظ مع الصرف':'ما قدرت أقرأها — عبّي الخانات بيدك، والصورة تنحفظ مع الصرف'}})
-  .catch(function(){delete r.dataset.busy;r.className='nt y';r.textContent='ما قدرت أقرأها — عبّي الخانات بيدك، والصورة تنحفظ مع الصرف'})}
+      pstate('ok','✓ تمت قراءة الفاتورة','راجع الحقول المظللة بالأخضر وعدّلها عند الحاجة')}
+    else fail(i&&i.receipt===false?'لم يُعثر على مبلغ مدفوع في الفاتورة':'تعذّرت قراءة الفاتورة')})
+  .catch(function(){fail('تعذّرت قراءة الفاتورة')})}
 function openEdit(src,sig){
   sheet(head('✏️','#E6F1FB','#185FA5','تعديل حركة','جاري التحميل…')+'<div class="empty">جاري التحميل…</div>');
   run('mEditData',src,sig).then(function(d){var ex=d.kind==='exp';
