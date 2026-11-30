@@ -951,10 +951,10 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
 function VO(){var m=window.D&&D.me;if(!m||!m.p)return false;var p=m.p;return !(m.admin||p.all||p.cust||p.exp||p.edit)}
 /* تحقق دوري: لو تغيّر الرقم السري أو انوقف الحساب يطلع من الجهاز فوراً، والصلاحيات تتحدث */
 (function(){var last=0,busy=false;
- function ping(){if(!PIN||busy||document.hidden)return;if(Date.now()-last<8000)return;last=Date.now();busy=true;
+ function ping(){if(!PIN||busy||document.hidden)return;if(Date.now()-last<1800)return;last=Date.now();busy=true;
   run('mPing').then(function(me){busy=false;if(me&&window.D){var a=JSON.stringify(D.me||{}),b=JSON.stringify(me);D.me=me;if(a!==b)draw()}})
   .catch(function(){busy=false})}
- setInterval(ping,10000);
+ setInterval(ping,2000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden){last=0;ping()}});
  window.addEventListener('focus',function(){last=0;ping()});
 })();
