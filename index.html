@@ -449,12 +449,18 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 @media (min-width:700px) and (min-height:900px) and (any-pointer:coarse){#lgn .lin{zoom:1.3}}
 
 #lgn .lf2{margin-top:26px}
+#lgn .ltt{margin-top:22px;display:flex;align-items:center;gap:12px}
+#lgn .ltc{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
+#lgn .ltc svg{width:38px;height:38px;display:block}
+#lgn .ltt b{font-size:27px;font-weight:800;letter-spacing:-.2px}
+@media (max-height:740px) and (min-height:501px){#lgn .ltt{margin-top:14px}#lgn .ltt b{font-size:24px}#lgn .ltc{width:46px;height:46px}#lgn .ltc svg{width:34px;height:34px}}
+@media (max-height:500px) and (orientation:landscape){#lgn .ltt{margin-top:0}}
 @media (max-height:500px) and (orientation:landscape){#lgn .lf2{margin-top:10px}}
 </style></head><body>
 <div id="lgn" aria-label="تسجيل الدخول"><div class="ls" id="lls"><div class="lin">
 <div class="lphb" id="lph"></div>
 <div class="fx" id="lf1" style="display:flex;flex-direction:column;align-items:center;width:100%">
-<div class="hi" id="lhi">مرحباً 👋</div><div class="sub">دفتر العهدة · قسيمة 313 المطلاع</div></div>
+<div class="ltt"><span class="ltc"><svg viewBox="18 14 68 70" aria-hidden="true"><rect x="24" y="18" width="46" height="62" rx="6" fill="#F3F0EA"/><g fill="#1D1D1B"><circle cx="24" cy="30" r="2.6"/><circle cx="24" cy="44" r="2.6"/><circle cx="24" cy="58" r="2.6"/><circle cx="24" cy="72" r="2.6"/></g><g stroke="#C9C2B8" stroke-width="1.8" stroke-linecap="round"><path d="M32 32h30M32 42h30M32 52h20"/></g><circle cx="68" cy="68" r="15" fill="#E8742A" stroke="#1D1B19" stroke-width="3"/><text x="68" y="73.5" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif">د.ك</text></svg></span><b>دفتر العهدة</b></div></div>
 <form class="fx lf2" id="lf2" style="width:100%" onsubmit="return false" autocomplete="on">
 <input type="text" name="username" value="daftar313" autocomplete="username" style="display:none" aria-hidden="true">
 <div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
@@ -640,7 +646,7 @@ window.LGN=(function(){
 var L=function(i){return document.getElementById(i)},root=L('lgn'),running=false,mode='',state='',pend=null;
 function cl(x){return x<0?0:x>1?1:x}function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 function P(t,a,d){return (t-a)/d}
-function greet(){var h=new Date().getHours();L('lhi').textContent=(h>=4&&h<12?'صباح الخير':'مساء الخير')+' 👋'}
+function greet(){}
 function geo(){var H=root.clientHeight,W=root.clientWidth,ph=L('lph').getBoundingClientRect(),big=Math.min(270,W*.68);return {H:H,big:big,bigH:big*1300/1040,ph:ph}}
 var G;
 var X0=280,VW=1040,Y0=95,VH=1300;
