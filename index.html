@@ -399,6 +399,9 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 
 @media (max-width:380px){.top h1{font-size:13px!important;white-space:nowrap}.top .ring{width:38px!important;height:38px!important}.top .hc{min-width:0}.top{gap:6px!important}}
 @media (max-width:360px){.top h1{font-size:12px!important}.top .hchg{padding:6px 6px!important;font-size:10.5px!important}.top .ring{width:34px!important;height:34px!important}}
+@media (max-width:699px){.top h1.lng{font-size:13px!important}}
+@media (max-width:380px){.top h1.lng{font-size:12px!important}}
+@media (max-width:360px){.top h1.lng{font-size:12px!important;white-space:normal!important;line-height:1.15;max-width:58px}}
 /* قائمة العهد: إطار بسيط وظل خفيف (30/11) */
 #sel .dd{border-width:0!important;box-shadow:none!important;border-radius:16px!important}
 #sel .open .dd{border:1px solid #E9DCCB!important;border-radius:16px!important;box-shadow:0 8px 22px rgba(70,45,20,.09),0 1px 3px rgba(0,0,0,.05)!important;margin:8px 0 4px!important}
@@ -527,12 +530,12 @@ function draw(){
   var d=D,t=d.tiles,open=OPEN?' open':'';
   var name,st,stc,dc,meta;
   if(!d.custodies.length){name='لا توجد عهدة بعد';st='';meta='ابدأ بتسجيل «استلام عهدة»'}
-  else if(d.all){name='جميع العهد';st='الإجمالي';stc='#534AB7';dc='#7A4FD0';meta='من '+d.first+' · عدد العهد: '+d.custodies.length+' · حركات الصرف: '+d.nExp}
+  else if(d.all){name='إجمالي العهد';st='الإجمالي';stc='#534AB7';dc='#7A4FD0';meta='من '+d.first+' · عدد العهد: '+d.custodies.length+' · حركات الصرف: '+d.nExp}
   else{var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var op=d.n===d.lastN;name='عهدة '+d.n;st=op?'مفتوحة':'مغلقة';stc=op?'#2E7D4F':'#77756F';dc=op?'#2E9E5B':'#9A978F';meta='استلام '+(c.date||'')+' · '+f3(c.got)+' د.ك'}
   var h='<div class="'+open+'"><div class="bar" id="barB"><div class="t"><div class="l">العهدة المعروضة</div><div><span class="nm">'+esc(name)+'</span>'+(st?'<span class="st" style="color:'+stc+'"><span class="dot" style="background:'+dc+'"></span>'+st+'</span>':'')+'</div><div class="mt">'+esc(meta)+'</div></div><span class="chg">'+(OPEN?'إغلاق':'تغيير العهدة')+' <i>▾</i></span></div><div class="dd">';
   h+=item('last','🕒 آخر عهدة','العهدة المفتوحة حالياً','',null);
   var tg=0,ts=0;d.custodies.forEach(function(c){tg+=c.got;ts+=c.spent});
-  h+=item('all','📚 جميع العهد','الإجمالي منذ أول عهدة','',{got:d.tiles&&d.all?t.got:null});
+  h+=item('all','📚 إجمالي العهد','الإجمالي منذ أول عهدة','',{got:d.tiles&&d.all?t.got:null});
   d.custodies.forEach(function(c){var op=c.n===d.lastN,ov=c.left<0,p=c.got>0?Math.min(100,Math.round(c.spent/c.got*100)):100;
     h+='<div class="it'+(String(SEL)===String(c.n)||(SEL==='last'&&false)?' on':'')+'" data-k="'+c.n+'"><span class="rb"></span><div class="x"><b>عهدة '+c.n+'<span class="bd '+(op?'o':'c')+'">'+(op?'مفتوحة':'مغلقة')+'</span></b><small>استلام '+c.date+'</small><div class="pb"><i style="width:'+p+'%;background:'+(ov?'#D64545':op?'#2E9E5B':'#9A978F')+'"></i></div></div><div class="nums">المستلم '+f3(c.got)+'<br>المصروف '+f3(c.spent)+'<br><b style="color:'+(ov?'#C0392B':'#17804F')+'">'+(ov?'العجز ':'المتبقي ')+f3(Math.abs(c.left))+'</b></div></div>'});
   h+='</div></div>';
@@ -540,9 +543,9 @@ function draw(){
   $('barB').onclick=function(){OPEN=!OPEN;draw()};
   document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd)D=JSON.parse(cd)}catch(e){}if(!D)$('list').innerHTML='<div class="empty">جارٍ التحميل…</div>';draw0();load()}});
   var ov=t.left<0;
-  $('tiles').innerHTML='<div class="tl"><div class="k">🤝 المستلم'+(d.all?' (جميع العهد)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 المصروف</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ العجز':'💰 المتبقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
+  $('tiles').innerHTML='<div class="tl"><div class="k">🤝 المستلم'+(d.all?' (الإجمالي)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 المصروف</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ العجز':'💰 المتبقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
-  $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ جميع الحركات مرفقة بفواتير</span>')+'</div>';
+  $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ الحركات مرفقة بفواتير بالكامل</span>')+'</div>';
   var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span></span></div>';
   if(!d.rows.length)L+='<div class="empty">لا توجد حركات في '+esc(name)+'</div>';
   d.rows.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
@@ -564,9 +567,9 @@ function item(k,t,s){var on=String(SEL)===k;return '<div class="it'+(on?' on':''
 function draw0(){if(D)draw()}
 
 function tiles2(d,ni,pct){var t=d.tiles,ov=t.left<0,V=window.TV||1;
- var cc=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var gotSub=d.all?('<span>جميع العهد</span><i class="sd"> · </i><span>من '+(d.first||'')+'</span>'):('<span>عهدة '+d.n+'</span><i class="sd"> · </i><span>استلام '+(cc.date||'')+'</span>');
+ var cc=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var gotSub=d.all?('<span>إجمالي العهد</span><i class="sd"> · </i><span>من '+(d.first||'')+'</span>'):('<span>عهدة '+d.n+'</span><i class="sd"> · </i><span>استلام '+(cc.date||'')+'</span>');
  var dc=0,nd=0;d.rows.forEach(function(r){if(r.kind!=='in'){if(r.link)dc+=+r.amt;else nd+=+r.amt}});
- var spSub=nd>0.0005?'<span class="ok">موثّق '+f3(dc)+'</span><i class="sd"> · </i><span class="w">غير موثّق '+f3(nd)+'</span>':'<span class="ok">✓ جميعها موثّقة</span>';
+ var spSub=nd>0.0005?'<span class="ok">موثّق '+f3(dc)+'</span><i class="sd"> · </i><span class="w">غير موثّق '+f3(nd)+'</span>':'<span class="ok">✓ موثّقة بالكامل</span>';
  var lfSub=d.all?'العهدة الحالية':(ov?'المصروف تجاوز المتاح':'المتبقي '+Math.max(0,100-pct)+'% من المتاح');
  var lfK=ov?'عجز العهدة':'الرصيد المتبقي';
  var items=[{c:'g',ic:'🤝',k:'رصيد العهدة',v:f3(t.got),s:gotSub},{c:'r',ic:'🧾',k:'إجمالي المصروفات',v:f3(t.spent),s:spSub},{c:ov?'x':'b',ic:ov?'⚠️':'💰',k:lfK,v:f3(Math.abs(t.left)),s:lfSub}];
@@ -578,9 +581,9 @@ function tiles2(d,ni,pct){var t=d.tiles,ov=t.left<0,V=window.TV||1;
 var _draw=draw;draw=function(){_draw();try{hdr()}catch(e){console.log(e)}};
 function hdr(){var d=D,t=d.tiles;if(!d)return;
   var name,st='',col='#9A978F',meta;
-  if(d.all){name='جميع العهد';st='الإجمالي';col='#9C8CF0';meta='من '+d.first+' · '+d.custodies.length+' عهد'}
+  if(d.all){name='إجمالي العهد';st='الإجمالي';col='#9C8CF0';meta='من '+d.first+' · '+d.custodies.length+' عهد'}
   else{var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};var op=d.n===d.lastN;name='عهدة '+d.n;st=op?'مفتوحة':'مغلقة';col=op?'#3DD68C':'#9A978F';var nar=innerWidth<700;meta=nar?('استلام '+String(c.date||'').slice(0,5)):('استلام '+(c.date||'')+' · '+f3(c.got)+' د.ك')}
-  $('hN').textContent=name;$('hS').innerHTML='<i style="background:'+col+'"></i><span style="color:'+col+'">'+st+'</span>';$('hM').innerHTML=(innerWidth<700&&st?'<span class="hst2" style="color:'+col+'"><i style="background:'+col+'"></i>'+st+'</span>':esc(meta));
+  $('hN').textContent=name;$('hN').classList.toggle('lng',name.length>9);$('hS').innerHTML='<i style="background:'+col+'"></i><span style="color:'+col+'">'+st+'</span>';$('hM').innerHTML=(innerWidth<700&&st?'<span class="hst2" style="color:'+col+'"><i style="background:'+col+'"></i>'+st+'</span>':esc(meta));
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0);
   $('rp').textContent=(pct>999?'999+':pct)+'%';$('rp').style.fontSize=pct>=100?'.82em':'';$('ra').style.strokeDashoffset=113.1*(1-Math.min(100,pct)/100);$('ring').classList.toggle('over',pct>100);
   var ni=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
