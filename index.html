@@ -6,8 +6,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="دفتر العهدة">
 <meta name="theme-color" content="#1D1D1B">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-c-192.png">
+<link rel="apple-touch-icon" href="icon-c-180.png">
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -696,7 +696,7 @@ L('pn').addEventListener('focus',function(){setTimeout(function(){L('lf2').scrol
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function firstToday(){var k='daftarIntroDay',v=null;try{v=localStorage.getItem(k);localStorage.setItem(k,today())}catch(e){}return v!==today()}
 return {
- start:function(hasPin){var q=!firstToday();if(ALWAYS_LOGIN||(hasPin&&bioOn())){play('login',q,finishLogin);return}if(hasPin)play('enter',q,function(){if(pend!==null||!PIN){var b=pend==='bad';pend=null;toLogin(b)}else hide()});else play('login',q,finishLogin)},
+ start:function(hasPin){var q=false;if(ALWAYS_LOGIN||(hasPin&&bioOn())){play('login',q,finishLogin);return}if(hasPin)play('enter',q,function(){if(pend!==null||!PIN){var b=pend==='bad';pend=null;toLogin(b)}else hide()});else play('login',q,finishLogin)},
  show:function(bad){if(running){pend=bad?'bad':'ok';return}if(state==='login'){if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى');return}
    greet();root.style.display='block';root.classList.remove('out');finishLogin();if(bad)err('الرقم السري غير صحيح، حاول مرة أخرى')},
  _render:function(t,end){G=geo();render(t,end)}
