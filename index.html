@@ -449,6 +449,18 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 @media (min-width:700px) and (min-height:900px) and (any-pointer:coarse){#lgn .lin{zoom:1.3}}
 
 #lgn .lf2{margin-top:26px}
+#lgn .go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-left:auto;margin-right:auto;transition:width .45s cubic-bezier(.6,0,.3,1),border-radius .45s,background .35s,box-shadow .35s}
+#lgn .go:disabled{opacity:1}
+#lgn .go .rg{position:absolute;inset:8px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;opacity:0;animation:lgsp .8s linear infinite;pointer-events:none}
+#lgn .go .ck{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#lgn .go .tx{transition:opacity .2s}
+#lgn .go.v,#lgn .go.ok{width:56px;border-radius:28px}
+#lgn .go.v .tx,#lgn .go.ok .tx{opacity:0}
+#lgn .go.v .rg{opacity:1;transition:opacity .2s .3s}
+#lgn .go.ok{background:#2FB36B;box-shadow:0 8px 22px rgba(47,179,107,.35)}
+#lgn .go.ok .ck{opacity:1;transform:none}
+@keyframes lgsp{to{transform:rotate(360deg)}}
+@media (max-height:740px) and (min-height:501px){#lgn .go.v,#lgn .go.ok{width:52px;border-radius:26px}}
 #lgn .fld input.sec{-webkit-text-security:disc;text-security:disc}
 #lgn .ltt{margin-top:22px;display:flex;align-items:center;gap:12px}
 #lgn .ltc{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
@@ -465,7 +477,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 <div class="fx lf2" id="lf2" style="width:100%">
 <div class="fld" id="lfld"><span class="lk">🔒</span><input id="pn" type="text" class="sec" name="dq_x" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="أدخل الرقم السري" maxlength="12" aria-label="الرقم السري"><button class="eye" id="leye" type="button" aria-label="إظهار الرقم">👁</button></div>
 <div id="lerr" role="alert"></div>
-<button class="go" id="pk" type="button">دخول</button></div>
+<button class="go" id="pk" type="button"><span class="tx">دخول</span><span class="rg"></span><span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div>
 <div class="lft fx" id="lf3">© شركة المساح الآلي</div>
 </div></div>
 <div id="lglw"></div><div id="lgw"><img class="ly" id="LgA" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="LgB" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="LgC" src="lg/gray.webp" alt="" draggable="false"><img class="ly" id="Lor" src="lg/orange.webp" alt="" draggable="false"><i class="ly" id="Lsh"></i><img class="ly" id="LtA" src="lg/auto.webp" alt="" draggable="false"><img class="ly" id="LlP" src="lg/plines.webp" alt="" draggable="false"><img class="ly" id="LtP" src="lg/plast.webp" alt="" draggable="false"><img class="ly" id="LtR" src="lg/ar.webp" alt="" draggable="false"><img class="ly" id="LlR" src="lg/arlines.webp" alt="" draggable="false"></div><div id="lcov"></div></div>
@@ -681,13 +693,16 @@ function toLogin(bad){G=geo();var t0=null;running=true;function f(ts){if(t0===nu
 function hide(){try{cmStop()}catch(e){}root.classList.add('out');setTimeout(function(){if(root.classList.contains('out'))root.style.display='none'},500);state=''}
 function err(msg){var f=L('lfld');f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');L('lerr').textContent=msg;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function submit(){var v=L('pn').value.trim();if(!v){err('أدخل الرقم السري');L('pn').focus();return}enter(v,false)}
-function enter(v,viaBio){var b=L('pk');
- b.disabled=true;b.textContent='جارٍ التحقق…';L('lerr').textContent='';PIN=v;
+function enter(v,viaBio){var b=L('pk');if(b.classList.contains('v'))return;
+ b.disabled=true;b.classList.remove('ok');b.classList.add('v');L('lerr').textContent='';PIN=v;L('pn').blur();var t0=Date.now();
+ function after(ms,f){setTimeout(f,Math.max(0,ms-(Date.now()-t0)))}
  run('mData',SEL).then(function(d){try{localStorage.setItem('daftarPin',PIN)}catch(e){}D=d;try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();
-   $('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});L('pn').value='';L('pn').blur();hide()})
- .catch(function(e){PIN='';try{localStorage.removeItem('daftarPin')}catch(x){}L('pn').value='';
-   err(/الرقم السري/.test(e.message)?'الرقم السري غير صحيح، حاول مرة أخرى':('تعذّر الاتصال: '+e.message))})
- .then(function(){b.disabled=false;b.textContent='دخول'})}
+   $('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+   after(900,function(){b.classList.remove('v');b.classList.add('ok');L('pn').value='';
+     setTimeout(function(){hide();setTimeout(function(){b.classList.remove('ok');b.disabled=false},600)},750)})})
+ .catch(function(e){PIN='';try{localStorage.removeItem('daftarPin')}catch(x){}
+   after(600,function(){b.classList.remove('v');b.disabled=false;L('pn').value='';
+     err(/الرقم السري/.test(e.message)?'الرقم السري غير صحيح، حاول مرة أخرى':('تعذّر الاتصال: '+e.message))})})}
 L('pk').onclick=submit;L('lf2').onsubmit=function(){submit();return false};
 L('pn').addEventListener('input',function(){L('lfld').classList.remove('bad');L('lerr').textContent=''});
 L('leye').onclick=function(){var i=L('pn');i.classList.toggle('sec');this.style.opacity=i.classList.contains('sec')?.55:1};
