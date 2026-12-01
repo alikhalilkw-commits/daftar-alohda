@@ -667,6 +667,39 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 }
 @media (max-width:380px){.hd,.row{grid-template-columns:32px 42px minmax(0,1fr) 56px 62px!important}}
 @media (max-width:340px){.hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 52px 56px!important;gap:4px!important}}
+
+/* ===== عمود الفاتورة ===== */
+.c-inv{display:flex;align-items:center;justify-content:center}
+.hd .c-inv .ivi{display:none;font-style:normal}.hd .c-inv .ivt{font-style:normal}
+.ivb{width:34px;height:34px;border-radius:10px;border:1px solid #BFE3CC;background:#EAF7EF;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+.ivb:active{transform:scale(.94)}
+.ivn{color:#C9C5BB;font-weight:700}
+@media (min-width:700px){.hd,.row{grid-template-columns:96px 128px minmax(0,1fr) 96px 110px 64px 84px!important}}
+@media (min-width:700px) and (max-width:1023px){.hd,.row{grid-template-columns:82px 96px minmax(0,1fr) 84px 96px 46px 76px!important;gap:6px!important}.hd .c-inv .ivt{display:none}.hd .c-inv .ivi{display:inline}.ivb{width:30px;height:30px}}
+@media (max-width:699px){
+ .hd,.row{grid-template-columns:38px 46px minmax(0,1fr) 58px 62px 30px!important}
+ .hd .c-inv .ivt{display:none}.hd .c-inv .ivi{display:inline}
+ .ivb{width:28px;height:28px;border-radius:8px;font-size:14px}
+}
+@media (max-width:380px){.hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 54px 58px 28px!important}.ivb{width:26px;height:26px}}
+@media (max-width:340px){.hd,.row{grid-template-columns:28px 38px minmax(0,1fr) 50px 54px 26px!important;gap:3px!important}.ivb{width:24px;height:24px;font-size:12px}}
+/* ===== عارض الفاتورة ===== */
+#ivw{position:fixed;inset:0;z-index:90;background:rgba(20,19,18,.72);display:none;align-items:center;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#ivw.on{display:flex}
+#ivw .ivc{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#ivw .ivh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #EEEBE4}
+#ivw .ivh .ic{width:36px;height:36px;border-radius:10px;background:#EAF7EF;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+#ivw .ivh .tx{flex:1;min-width:0}
+#ivw .ivh b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ivw .ivh small{display:block;font-size:12px;color:#77756F}
+#ivw .ivx{width:34px;height:34px;border-radius:50%;border:0;background:#F2F1EE;font-size:16px;cursor:pointer;flex:none}
+#ivw .ivm{flex:1;min-height:200px;background:#F7F6F2;display:flex;align-items:center;justify-content:center;overflow:auto}
+#ivw .ivm img{display:block;max-width:100%;max-height:70vh;max-height:70dvh;object-fit:contain}
+#ivw .ivm .ld{color:#77756F;font-size:13px;padding:40px 10px;text-align:center}
+#ivw .ivf{display:flex;gap:8px;padding:10px 14px 12px}
+#ivw .ivf a,#ivw .ivf button{flex:1;height:42px;border-radius:12px;font:700 13.5px Cairo,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#ivw .ivf a{background:#1D1D1B;color:#fff;border:0}
+#ivw .ivf button{background:#fff;color:#1D1D1B;border:1px solid #E4E1DA}
 </style></head><body>
 <div id="lgn" aria-label="تسجيل الدخول"><div class="ls" id="lls"><div class="lin">
 <div class="lphb" id="lph"></div>
@@ -741,7 +774,7 @@ function draw(){
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 المستلم'+(d.all?' (الإجمالي)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 المصروف</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ العجز':'💰 المتبقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
   $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ الحركات مرفقة بفواتير بالكامل</span>')+'</div>';
-  var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span></span></div>';
+  var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span class="c-inv"><i class="ivt">الفاتورة</i><i class="ivi">🧾</i></span><span></span></div>';
   if(!d.rows.length)L+='<div class="empty">لا توجد حركات في '+esc(name)+'</div>';
   d.rows.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
     var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' تمت تسويتها':' · رصيد مُرحّل <bdi dir="ltr">'+(r.carry>=0?'+':'')+f3(r.carry)+'</bdi>'):''):(IC[r.cat]||'📦')+' '+esc(r.desc);
@@ -749,6 +782,7 @@ function draw(){
     '<div class="x"><div class="ds">'+ds+'</div><div class="mt2 d">'+r.date+' · <span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span>'+(rec?'':(r.link?' · <a href="'+esc(r.link)+'" target="_blank" style="color:#17804F">📄 الفاتورة</a>':' · <span style="color:#B07300">⚠️ بدون فاتورة</span>'))+'</div>'+
     (rec?'':'<div class="mt2" style="display:none"></div>')+'</div>'+
     '<span class="amw"><span class="am" style="'+(rec?'color:#17804F':'')+'">'+(rec?'+':'')+f3(r.amt)+'</span><span class="lf" style="color:'+(r.left<0?'#C0392B':'#17804F')+'"><i class="lfl">'+(r.left<0?'العجز ':'المتبقي ')+'</i>'+f3(r.left)+'</span></span>'+
+    '<span class="c-inv">'+(rec?'':(r.link?'<button class="ivb" data-iv="'+r.src+'" aria-label="عرض الفاتورة">📄</button>':'<span class="ivn" title="بدون فاتورة">—</span>'))+'</span>'+
     '<span class="acts2"><button class="ib ed" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="تعديل">✏️</button><button class="ib dl" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="حذف">🗑</button></span></div>'});
   
   var LE=$('list'),nR=d.rows.length,atB=LE.scrollHeight-LE.scrollTop-LE.clientHeight<40,goB=window._nR==null||nR>window._nR||atB,keep=LE.scrollTop;
@@ -1065,7 +1099,7 @@ function VO(){var m=window.D&&D.me;if(!m||!m.p)return false;var p=m.p;return !(m
  document.addEventListener('visibilitychange',function(){if(!document.hidden){last=0;ping()}});
  window.addEventListener('focus',function(){last=0;ping()});
 })();
-</script><div id="pop" role="alertdialog" aria-modal="true"><div class="pcard"><div class="pi" id="popI"></div><b id="popT"></b><p id="popM"></p><button id="popB" type="button">تمام</button></div></div>
+</script><div id="ivw" role="dialog" aria-modal="true"><div class="ivc"><div class="ivh"><span class="ic">📄</span><div class="tx"><b id="ivT"></b><small id="ivS"></small></div><button class="ivx" id="ivX" aria-label="إغلاق">✕</button></div><div class="ivm" id="ivM"></div><div class="ivf"><a id="ivO" target="_blank" rel="noopener">فتح بالحجم الكامل</a><button id="ivC" type="button">إغلاق</button></div></div></div><div id="pop" role="alertdialog" aria-modal="true"><div class="pcard"><div class="pi" id="popI"></div><b id="popT"></b><p id="popM"></p><button id="popB" type="button">تمام</button></div></div>
 <script>
 function POP(ic,bg,t,m){var P=document.getElementById('pop');document.getElementById('popI').textContent=ic;document.getElementById('popI').style.background=bg;
  document.getElementById('popT').textContent=t;document.getElementById('popM').innerHTML=m;P.classList.add('on');setTimeout(function(){document.getElementById('popB').focus()},50)}
@@ -1124,4 +1158,35 @@ window.swInit=function(){OPEN=null;window._swOpen=false;if(!MQ.matches)return;
 document.addEventListener('touchstart',function(e){if(OPEN&&!OPEN.contains(e.target))close(OPEN)},{passive:true,capture:true});
 document.addEventListener('mousedown',function(e){if(OPEN&&!OPEN.contains(e.target))close(OPEN)},true);
 document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
-})();</script></body></html>
+})();
+/* عارض الفاتورة + تجهيز مسبق للفواتير في الجهاز */
+(function(){var W=document.getElementById('ivw'),MEM={},Q=[],RUN=0,PEND={};
+ function fid(l){var m=String(l||'').match(/[-\w]{25,}/);return m?m[0]:''}
+ var DB=null;function db(){if(DB)return DB;DB=new Promise(function(res,rej){try{var r=indexedDB.open('daftarInv',1);r.onupgradeneeded=function(){r.result.createObjectStore('i')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}});DB.catch(function(){});return DB}
+ function tx(m,f){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction('i',m),st=t.objectStore('i'),q=f(st);t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)}})})}
+ function iget(k){return tx('readonly',function(s){return s.get(k)}).catch(function(){return null})}
+ function iput(k,v){return tx('readwrite',function(s){return s.put(v,k)}).catch(function(){})}
+ function ikeys(){return tx('readonly',function(s){return s.getAllKeys()}).catch(function(){return []})}
+ function idel(k){return tx('readwrite',function(s){return s.delete(k)}).catch(function(){})}
+ window.clearInv=function(){MEM={};Q=[];tx('readwrite',function(s){return s.clear()}).catch(function(){})};
+ function shrink(u){return new Promise(function(res){var im=new Image();im.onload=function(){var M=1400,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));if(k>=1&&u.length<420000){res(u);return}var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',0.82))}catch(e){res(u)}};im.onerror=function(){res(u)};im.src=u})}
+ function fetchInv(src,key){if(PEND[key])return PEND[key];PEND[key]=run('mImg',src).then(function(d){return shrink('data:'+d.mime+';base64,'+d.b64)}).then(function(u){MEM[key]=u;iput(key,u);delete PEND[key];return u},function(e){delete PEND[key];throw e});return PEND[key]}
+ function getInv(src,key){if(MEM[key])return Promise.resolve(MEM[key]);return iget(key).then(function(u){if(u){MEM[key]=u;return u}return fetchInv(src,key)})}
+ function pump(){while(RUN<2&&Q.length){var t=Q.shift();RUN++;getInv(t.src,t.key).catch(function(){}).then(function(){RUN--;pump()})}}
+ window.preInv=function(){if(!D||!D.rows||!PIN)return;var keep={};Q=[];D.rows.forEach(function(r){var k=fid(r.link);if(!k||r.kind==='in')return;keep[k]=1;if(!MEM[k])Q.push({src:r.src,key:k})});
+  setTimeout(pump,800);
+  if(D.all)ikeys().then(function(ks){(ks||[]).forEach(function(k){if(!keep[k]){idel(k);delete MEM[k]}})})};
+ function close(){W.classList.remove('on')}
+ document.getElementById('ivX').onclick=close;document.getElementById('ivC').onclick=close;W.addEventListener('click',function(e){if(e.target===W)close()});
+ window.showInv=function(src){var r=(D&&D.rows||[]).filter(function(x){return String(x.src)===String(src)})[0];if(!r)return;var key=fid(r.link),M=document.getElementById('ivM');
+  document.getElementById('ivT').textContent=r.desc||'فاتورة';document.getElementById('ivS').textContent=r.date+' · '+f3(r.amt)+' د.ك · عهدة '+r.n;
+  document.getElementById('ivO').href=r.link;W._k=key;
+  var put=function(u){if(W._k===key)M.innerHTML='<img alt="صورة الفاتورة" src="'+u+'">'};
+  if(MEM[key]){put(MEM[key]);W.classList.add('on');return}
+  M.innerHTML='<div class="ld">جارٍ تحميل الفاتورة…</div>';W.classList.add('on');
+  getInv(src,key).then(put).catch(function(){if(W._k===key)M.innerHTML='<div class="ld">تعذّر عرض الفاتورة هنا<br>اضغط «فتح بالحجم الكامل»</div>'})};
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ivb');if(!b)return;e.preventDefault();e.stopPropagation();showInv(b.dataset.iv)},true);
+ var _d=window.draw;if(_d)window.draw=function(){var x=_d.apply(this,arguments);try{preInv()}catch(e){}return x};
+ var _a=window.askPin;if(_a)window.askPin=function(){try{clearInv()}catch(e){}return _a.apply(this,arguments)};
+})();
+</script></body></html>
