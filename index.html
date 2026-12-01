@@ -684,19 +684,22 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 @media (max-width:380px){.hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 52px 56px 40px!important}.hd .c-inv{font-size:10px}.ivb{width:26px;height:26px}}
 @media (max-width:340px){.hd,.row{grid-template-columns:28px 38px minmax(0,1fr) 48px 52px 38px!important;gap:3px!important}.hd .c-inv{font-size:9.5px}.ivb{width:24px;height:24px;font-size:12px}}
 /* ===== عارض الفاتورة ===== */
-#ivw{position:fixed;inset:0;z-index:90;background:rgba(20,19,18,.75);display:none;align-items:center;justify-content:center;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#ivw{position:fixed;inset:0;z-index:90;background:rgba(10,9,8,.82);display:none;align-items:center;justify-content:center;padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #ivw.on{display:flex}
-#ivw .ivc{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.4)}
-#ivw .ivh{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid #EEEBE4;flex:none}
-#ivw .ivh .ic{width:38px;height:38px;border-radius:11px;background:#EAF7EF;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
-#ivw .ivh .tx{flex:1;min-width:0}
-#ivw .ivh b{display:block;font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ivw .ivh small{display:block;font-size:12px;color:#77756F;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ivw .ivx{width:38px;height:38px;border-radius:50%;border:0;background:#F2F1EE;color:#1D1D1B;font-size:17px;font-weight:700;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+#ivw .ivc{background:#0E0D0C;border:1.5px solid #E8742A;border-radius:22px;width:100%;max-width:560px;height:100%;max-height:920px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.55)}
+#ivw .ivh{display:flex;align-items:center;gap:10px;padding:12px 12px 8px;flex:none}
+#ivw .ivl{margin-inline-start:auto;color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
+#ivw .ivx{width:40px;height:40px;border-radius:50%;border:0;background:#E8742A;color:#fff;font-size:18px;font-weight:800;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(232,116,42,.45)}
 #ivw .ivx:active{transform:scale(.94)}
-#ivw .ivm{flex:1;min-height:220px;background:#F7F6F2;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px}
-#ivw .ivm img{display:block;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-#ivw .ivm .ld{color:#77756F;font-size:13px;padding:40px 10px;text-align:center}
+#ivw .ivm{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px 12px 10px}
+#ivw .ivm img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+#ivw .ivm .ld{color:rgba(255,255,255,.7);font-size:13px;padding:40px 10px;text-align:center}
+#ivw .ivi{margin:0 10px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:11px 14px;color:#fff;flex:none}
+#ivw .ivi .r1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#ivw .ivi #ivT{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ivw .ivi .am{font-size:20px;color:#FFB27A;white-space:nowrap;flex:none}
+#ivw .ivi .am small{font-size:12px;margin-inline-start:3px}
+#ivw .ivi #ivS{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
 </style></head><body>
@@ -1098,7 +1101,7 @@ function VO(){var m=window.D&&D.me;if(!m||!m.p)return false;var p=m.p;return !(m
  document.addEventListener('visibilitychange',function(){if(!document.hidden){last=0;ping()}});
  window.addEventListener('focus',function(){last=0;ping()});
 })();
-</script><div id="ivw" role="dialog" aria-modal="true"><div class="ivc"><div class="ivh"><span class="ic">📄</span><div class="tx"><b id="ivT"></b><small id="ivS"></small></div><button class="ivx" id="ivX" aria-label="إغلاق">✕</button></div><div class="ivm" id="ivM"></div></div></div><div id="pop" role="alertdialog" aria-modal="true"><div class="pcard"><div class="pi" id="popI"></div><b id="popT"></b><p id="popM"></p><button id="popB" type="button">تمام</button></div></div>
+</script><div id="ivw" role="dialog" aria-modal="true"><div class="ivc"><div class="ivh"><button class="ivx" id="ivX" aria-label="إغلاق">✕</button><span class="ivl">📄 الفاتورة</span></div><div class="ivm" id="ivM"></div><div class="ivi"><div class="r1"><b id="ivT"></b><b class="am" id="ivA"></b></div><small id="ivS"></small></div></div></div><div id="pop" role="alertdialog" aria-modal="true"><div class="pcard"><div class="pi" id="popI"></div><b id="popT"></b><p id="popM"></p><button id="popB" type="button">تمام</button></div></div>
 <script>
 function POP(ic,bg,t,m){var P=document.getElementById('pop');document.getElementById('popI').textContent=ic;document.getElementById('popI').style.background=bg;
  document.getElementById('popT').textContent=t;document.getElementById('popM').innerHTML=m;P.classList.add('on');setTimeout(function(){document.getElementById('popB').focus()},50)}
@@ -1178,7 +1181,7 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
  function close(){W.classList.remove('on')}
  document.getElementById('ivX').onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});W.addEventListener('click',function(e){if(e.target===W)close()});
  window.showInv=function(src){var r=(D&&D.rows||[]).filter(function(x){return String(x.src)===String(src)})[0];if(!r)return;var key=fid(r.link),M=document.getElementById('ivM');
-  document.getElementById('ivT').textContent=r.desc||'فاتورة';document.getElementById('ivS').textContent=r.date+' · '+f3(r.amt)+' د.ك · عهدة '+r.n;
+  document.getElementById('ivT').textContent=((window.IC&&IC[r.cat])||'📦')+' '+(r.desc||'فاتورة');document.getElementById('ivA').innerHTML=f3(r.amt)+'<small>د.ك</small>';document.getElementById('ivS').textContent=r.date+' · عهدة '+r.n+(r.cat?' · '+r.cat:'');
   W._k=key;
   var put=function(u){if(W._k===key){M.innerHTML='<img alt="صورة الفاتورة" src="'+u+'">'}};
   if(MEM[key]){put(MEM[key]);W.classList.add('on');return}
