@@ -681,18 +681,18 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 /* ===== عمود الفاتورة ===== */
 .c-inv{display:flex;align-items:center;justify-content:center}
 .hd .c-inv .ivi{display:none;font-style:normal}.hd .c-inv .ivt{font-style:normal}
-.ivb{width:34px;height:34px;border-radius:10px;border:1px solid #BFE3CC;background:#EAF7EF;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
-.ivb:active{transform:scale(.94)}
+.invbtn{width:34px;height:34px;border-radius:10px;border:1px solid #BFE3CC;background:#EAF7EF;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+.invbtn:active{transform:scale(.94)}
 .ivn{color:#C9C5BB;font-weight:700}
 @media (min-width:700px){.hd,.row{grid-template-columns:96px 128px minmax(0,1fr) 96px 110px 64px 84px!important}}
-@media (min-width:700px) and (max-width:1023px){.hd,.row{grid-template-columns:82px 96px minmax(0,1fr) 84px 96px 46px 76px!important;gap:6px!important}.ivb{width:30px;height:30px}}
+@media (min-width:700px) and (max-width:1023px){.hd,.row{grid-template-columns:82px 96px minmax(0,1fr) 84px 96px 46px 76px!important;gap:6px!important}.invbtn{width:30px;height:30px}}
 @media (max-width:699px),(any-pointer:coarse){
  .hd,.row{grid-template-columns:38px 46px minmax(0,1fr) 56px 60px 42px!important}
  .hd .c-inv{font-size:10.5px}
- .ivb{width:28px;height:28px;border-radius:8px;font-size:14px}
+ .invbtn{width:28px;height:28px;border-radius:8px;font-size:14px}
 }
-@media (max-width:380px){.hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 52px 56px 36px!important}.hd .c-inv{font-size:9.5px;letter-spacing:-.2px}.ivb{width:26px;height:26px}}
-@media (max-width:340px){.hd,.row{grid-template-columns:28px 38px minmax(0,1fr) 48px 52px 34px!important;gap:3px!important}.hd .c-inv{font-size:9px;letter-spacing:-.3px}.ivb{width:24px;height:24px;font-size:12px}}
+@media (max-width:380px){.hd,.row{grid-template-columns:30px 40px minmax(0,1fr) 52px 56px 36px!important}.hd .c-inv{font-size:9.5px;letter-spacing:-.2px}.invbtn{width:26px;height:26px}}
+@media (max-width:340px){.hd,.row{grid-template-columns:28px 38px minmax(0,1fr) 48px 52px 34px!important;gap:3px!important}.hd .c-inv{font-size:9px;letter-spacing:-.3px}.invbtn{width:24px;height:24px;font-size:12px}}
 /* ===== عارض الفاتورة ===== */
 #ivw{position:fixed;inset:0;z-index:90;background:rgba(10,9,8,.82);display:none;align-items:center;justify-content:center;padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 #ivw.on{display:flex}
@@ -794,7 +794,7 @@ function draw(){
     '<div class="x"><div class="ds">'+ds+'</div><div class="mt2 d">'+r.date+' · <span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span>'+(rec?'':(r.link?' · <a href="'+esc(r.link)+'" target="_blank" style="color:#17804F">📄 الفاتورة</a>':' · <span style="color:#B07300">⚠️ بدون فاتورة</span>'))+'</div>'+
     (rec?'':'<div class="mt2" style="display:none"></div>')+'</div>'+
     '<span class="amw"><span class="am" style="'+(rec?'color:#17804F':'')+'">'+(rec?'+':'')+f3(r.amt)+'</span><span class="lf" style="color:'+(r.left<0?'#C0392B':'#17804F')+'"><i class="lfl">'+(r.left<0?'العجز ':'المتبقي ')+'</i>'+f3(r.left)+'</span></span>'+
-    '<span class="c-inv">'+(rec?'':(r.link?'<button class="ivb" data-iv="'+r.src+'" aria-label="عرض الفاتورة">📄</button>':'<span class="ivn" title="بدون فاتورة">—</span>'))+'</span>'+
+    '<span class="c-inv">'+(rec?'':(r.link?'<button class="invbtn" data-iv="'+r.src+'" aria-label="عرض الفاتورة">📄</button>':'<span class="ivn" title="بدون فاتورة">—</span>'))+'</span>'+
     '<span class="acts2"><button class="ib ed" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="تعديل">✏️</button><button class="ib dl" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="حذف">🗑</button></span></div>'});
   
   var LE=$('list'),nR=d.rows.length,atB=LE.scrollHeight-LE.scrollTop-LE.clientHeight<40,goB=window._nR==null||nR>window._nR||atB,keep=LE.scrollTop;
@@ -1212,7 +1212,7 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
   if(MEM[key]){put(MEM[key]);W.classList.add('on');return}
   M.innerHTML='<div class="ld">جارٍ تحميل الفاتورة…</div>';W.classList.add('on');
   getInv(src,key).then(put).catch(function(){if(W._k===key)M.innerHTML='<div class="ld">تعذّر تحميل الفاتورة، يرجى المحاولة مرة أخرى</div>'})};
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ivb');if(!b)return;e.preventDefault();e.stopPropagation();showInv(b.dataset.iv)},true);
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.invbtn');if(!b)return;e.preventDefault();e.stopPropagation();showInv(b.dataset.iv)},true);
  var _d=window.draw;if(_d)window.draw=function(){var x=_d.apply(this,arguments);try{preInv()}catch(e){}return x};
  var _a=window.askPin;if(_a)window.askPin=function(){try{clearInv()}catch(e){}return _a.apply(this,arguments)};
 })();
