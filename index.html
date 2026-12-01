@@ -711,8 +711,10 @@ function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 var EXEC='https://script.google.com/macros/s/AKfycbzQhLHT0NezsNG0xNzXLp_V0peD1mcMei2A3DKjixPqIiHcA8okIfOjtSyGpOOiujQ5Pw/exec';
 function run(fn){var a=[PIN].concat([].slice.call(arguments,1));var ac=window.AbortController?new AbortController():null;if(ac)setTimeout(function(){ac.abort()},25000);return fetch(EXEC,{signal:ac?ac.signal:undefined,method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({mfn:fn,args:a,dev:(window.DEVS||""),ev:(fn==='mData'&&window._EV)?window._EV:''})}).then(function(r){return r.text()}).then(function(t){var j;try{j=JSON.parse(t)}catch(e){throw new Error('تعذّر الاتصال بالنظام، حاول مرة أخرى')}if(j.err){if(/PIN_BAD/.test(j.err)){try{var lg=document.getElementById('lgn');if(lg&&(lg.style.display==='none'||lg.classList.contains('out')))window._LMSG='تم تسجيل خروجك: الرقم السري تغيّر أو الحساب موقوف'}catch(x){}askPin(true);throw new Error('الرقم السري غير صحيح')}if(/VIEW_ONLY/.test(j.err)){try{POP('🔒','#FFEBDD','حسابك للعرض والتجربة فقط','تقدر تجرب كل شي في البرنامج، بس الحفظ مقفل لحسابك.<br>لتفعيل الصلاحية تواصل مع مهندس علي.')}catch(x){}}if(/VIEW_ONLY/.test(j.err))throw new Error('هذا الحساب للعرض والتجربة فقط، ما ينحفظ أي تغيير');throw new Error(j.err)}return j.res},function(){throw new Error('لا يوجد اتصال بالإنترنت، حاول مرة أخرى')})}
 function askPin(bad){window._lockSheet=false;try{localStorage.removeItem('daftarPin')}catch(e){}PIN='';if(window.LGN)LGN.show(bad)}
+function badSel(d){if(!d||d.all||!d.custodies||!d.custodies.length)return false;return !d.custodies.some(function(c){return +c.n===+d.n})}
+function resetSel(){SEL='last';try{localStorage.setItem('daftarSel','last')}catch(e){}}
 function load(quiet){if(!PIN){askPin(false);return}if(BUSY)return;BUSY=true;$('rf').classList.add('spin');
-  run('mData',SEL).then(function(d){D=d;try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})
+  run('mData',SEL).then(function(d){if(badSel(d)){resetSel();setTimeout(function(){load(quiet)},60);return}D=d;try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();$('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})
   .catch(function(e){if(!quiet)toast('تعذّر التحميل: '+e.message);if(!D)$('list').innerHTML='<div class="empty">تعذّر تحميل البيانات<br><button class="bt dk" style="width:auto;padding:0 22px;margin-top:10px" onclick="load()">↻ إعادة المحاولة</button></div>'})
   .then(function(){BUSY=false;$('rf').classList.remove('spin')})}
 function chipCol(n){return n%2?['#FFEBDD','#B4531A']:['#E4EDFA','#2F5DA8']}
@@ -900,7 +902,7 @@ function enter(v,viaBio){var b=L('pk');if(b.classList.contains('v'))return;
  b.disabled=true;b.classList.remove('ok');b.classList.add('v');L('lerr').textContent='';PIN=v;L('pn').blur();var t0=Date.now();
  function after(ms,f){setTimeout(f,Math.max(0,ms-(Date.now()-t0)))}
  window._EV='login';var pr=run('mData',SEL);window._EV='';
- pr.then(function(d){try{localStorage.setItem('daftarPin',PIN)}catch(e){}D=d;
+ pr.then(function(d){try{localStorage.setItem('daftarPin',PIN)}catch(e){}if(badSel(d)){resetSel();setTimeout(function(){load(true)},400)}D=d;
    if(d&&d.me&&d.me.name){var w=L('lwel');w.querySelector('b').textContent=d.me.name;if(L('instB'))L('instB').style.display='none';w.classList.add('on')}try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();
    $('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
    after(1000,function(){b.classList.remove('v');b.classList.add('ok');L('pn').value='';
