@@ -545,6 +545,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #adm .atabs button{flex:1;padding:8px;border-radius:10px;font:700 14px Cairo,sans-serif;color:#77756F;background:none;border:0;cursor:pointer}
 #adm .atabs button.on{background:#FFEBDD;color:#B4531A}
 #adm .asc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(env(safe-area-inset-bottom) + 90px);min-height:0}
+#adm.rep .asc{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 #adm .asw{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 #adm .uc{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 #adm .uc.op{box-shadow:0 0 0 1.5px #F2B48A,0 4px 12px rgba(180,83,26,.12)}
@@ -582,6 +583,16 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #adm .st div{background:#fff;border-radius:11px;padding:7px 4px;text-align:center;min-width:0}
 #adm .st b{display:block;font-size:19px;line-height:1.2}#adm .st small{font-size:10.5px;color:#77756F;display:block;line-height:1.3}
 #adm .st .r b{color:#C0392B}
+#adm .lgh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:12px;color:#77756F;font-weight:600}
+#adm .lgh b{background:#1D1D1B;color:#fff;border-radius:20px;padding:1px 10px;font-size:11.5px;white-space:nowrap}
+#adm .lgw{position:relative}
+#adm .lgbox{border:1px solid #E4E1DA;border-radius:14px;background:#FAF9F6;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+#adm .lgbox .day{position:sticky;top:-8px;z-index:3;background:#FAF9F6;padding:4px 2px;margin:0}
+#adm .lgw:after{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:26px;border-radius:0 0 13px 13px;background:linear-gradient(rgba(250,249,246,0),rgba(120,110,95,.18));pointer-events:none;opacity:0;transition:opacity .2s}
+#adm .lgw.more:after{opacity:1}
+#adm .lgh .r{display:flex;align-items:center;gap:6px}
+#adm .lgtop{border:0;border-radius:20px;background:#FFEBDD;color:#B4531A;font:700 11.5px Cairo,sans-serif;padding:1px 10px;cursor:pointer;visibility:hidden;white-space:nowrap}
+#adm .lgtop.on{visibility:visible}
 #adm .day{font-size:12px;color:#77756F;font-weight:600;margin-top:4px}
 #adm .ev{display:flex;gap:8px}
 #adm .evt{width:40px;flex:none;font-size:12px;font-weight:700;color:#77756F;padding-top:10px;direction:ltr;text-align:center}
@@ -1013,17 +1024,27 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
   var h='<div class="chips">'+names.map(function(n){return '<button data-fu="'+n[0]+'"'+(FU===n[0]?' class="on"':'')+'>'+e(n[1])+'</button>'}).join('')+'</div>';
   h+='<div class="chips d">'+[['today','اليوم'],['yest','أمس'],['week','آخر 7 أيام'],['all','الكل']].map(function(n){return '<button data-fd="'+n[0]+'"'+(FD===n[0]?' class="on"':'')+'>'+n[1]+'</button>'}).join('')+'</div>';
   h+='<div class="st"><div><b>'+nl+'</b><small>دخول</small></div><div><b>'+na+'</b><small>عمليات</small></div><div class="r"><b>'+nb+'</b><small>محاولات مرفوضة</small></div><div><b>'+Object.keys(dv).length+'</b><small>أجهزة</small></div></div>';
+  var FL={today:'اليوم',yest:'أمس',week:'آخر 7 أيام',all:'كل الفترات'}[FD];
+  h+='<div class="lgh"><span>'+FL+(FU!=='all'?' · '+e(((U||[]).filter(function(u){return u.id===FU})[0]||{}).name||''):'')+'</span><span class="r"><button class="lgtop" id="admLgT">⬆ للأعلى</button><b>'+R.length+' حركة</b></span></div>';
+  h+='<div class="lgw" id="admLgW"><div class="lgbox" id="admLgB">';
   if(!R.length)h+='<div class="empty">لا توجد حركات في هذي الفترة</div>';
   var lastD='';R.forEach(function(r){if(r.d!==lastD){lastD=r.d;var p=r.d.split('-');h+='<div class="day">'+(r.d===td?'اليوم · ':r.d===yd?'أمس · ':'')+p[2]+'/'+p[1]+'/'+p[0]+'</div>'}
    var bl=/مرفوضة/.test(r.act),cls=bl?'blk':r.act==='دخول'?'':r.act==='لوحة التحكم'?'cp':'x';
    var ic=bl?'⛔':r.act==='دخول'?'🔑':r.act==='حذف'?'🗑':r.act==='تعديل'?'✏️':r.act==='استلام عهدة'?'🤝':r.act==='لوحة التحكم'?'⚙️':'🧾';
    var c=col(r.id);
    h+='<div class="ev '+cls+'"><div class="evt">'+e(r.t)+'</div><div class="evb"><div class="evh"><span>'+ic+'</span><b>'+e(r.act)+'</b><span class="who" style="color:'+c+';background:'+c+'1a">'+e(r.name)+'</span></div>'+(r.det?'<div class="det">'+e(r.det)+'</div>':'')+(r.dev?'<div class="meta">📱 '+e(r.dev)+'</div>':'')+'</div></div>'});
-  B.innerHTML=h;
+  h+='</div></div>';
+  B.innerHTML=h;fitLog();
   B.querySelectorAll('[data-fu]').forEach(function(x){x.onclick=function(){FU=x.dataset.fu;rep()}});
   B.querySelectorAll('[data-fd]').forEach(function(x){x.onclick=function(){FD=x.dataset.fd;rep()}});
  }
- function show(){document.querySelectorAll('#adm .atabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===TAB)});if(TAB==='u')users();else rep()}
+ function fitLog(){var S=$a('admS'),b=$a('admLgB'),w=$a('admLgW');if(!S||!b||TAB!=='r')return;S.scrollTop=0;
+  var cs=getComputedStyle(S),pb=parseFloat(cs.paddingBottom)||0;b.style.height='';var hh=S.getBoundingClientRect().bottom-b.getBoundingClientRect().top-pb-1;
+  b.style.height=Math.max(220,Math.floor(hh))+'px';
+  var upd=function(){w.classList.toggle('more',b.scrollTop+b.clientHeight<b.scrollHeight-4);$a('admLgT').classList.toggle('on',b.scrollTop>b.clientHeight*0.8)};
+  b.onscroll=upd;upd();$a('admLgT').onclick=function(){b.scrollTo({top:0,behavior:'smooth'})}}
+ window.addEventListener('resize',function(){if(A.classList.contains('on')&&TAB==='r')fitLog()});
+ function show(){A.classList.toggle('rep',TAB==='r');document.querySelectorAll('#adm .atabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===TAB)});if(TAB==='u')users();else rep()}
  function fetchAll(){
   run('aUsers').then(function(r){U=r;if(TAB==='u'||TAB==='r')show()}).catch(function(x){B.innerHTML='<div class="empty">⚠️ '+e(x.message)+'</div>'});
   run('aLog').then(function(r){LG=r;if(TAB==='r')show()}).catch(function(x){if(TAB==='r')B.innerHTML='<div class="empty">⚠️ '+e(x.message)+'</div>'})}
