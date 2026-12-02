@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1810">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1820">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -775,14 +775,14 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 .cfb .k img{height:18px;width:24px;object-fit:contain;pointer-events:none}
 .cfb .k b{font-size:10px;font-weight:700;color:#3F3E3A;white-space:nowrap;line-height:1.15}
 .cfb .k i{position:absolute;top:-6px;left:-6px;font-style:normal;min-width:15px;height:15px;border-radius:8px;border:1.5px solid #F2F1EE;box-sizing:border-box;background:#F1EEE8;color:#77756F;font-size:8.5px;font-weight:800;display:grid;place-items:center;padding:0 3px;line-height:1}
-.cfb .k.z:not(.on){opacity:.5}.cfb .k.z:not(.on) img{filter:grayscale(1)}
 .cfb .k.on{border-color:#E8742A;background:#FFF6EF;box-shadow:0 0 0 2px rgba(232,116,42,.12)}.cfb .k.on b{color:#B4531A}.cfb .k.on i{background:#E8742A;color:#fff}
-.ctot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1D1D1B;color:#fff;border-radius:0 0 14px 14px;padding:10px 14px;margin-top:-1px;font-size:13px;font-weight:700;flex:none}
-.ctot[hidden]{display:none}.ctot .ctl{display:flex;align-items:center;gap:8px;min-width:0}.ctot .ctl>span{line-height:1.3;min-width:0}.ctot .ctl small{display:block;color:#B9B5AE;font-weight:600;font-size:11px}
-.ctot .ci{height:22px;width:28px;margin:0;vertical-align:middle;flex:none}
-.ctot b{font-size:16px;color:#FFB27A;direction:ltr;white-space:nowrap;flex:none}.ctot b small{font-size:11px;color:#FFB27A;font-weight:700}
+.ctot{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1D1D1B;color:#fff;border-radius:0 0 12px 12px;padding:5px 12px;margin-top:-1px;font-size:12px;font-weight:700;flex:none}
+.ctot[hidden]{display:none}.ctot .ctl{display:flex;align-items:center;gap:8px;min-width:0}.ctot .ctl>span{line-height:1.25;min-width:0}.ctot .ctl small{color:#B9B5AE;font-weight:600;font-size:10.5px;margin-inline-start:6px}
+.ctot .ci{height:17px;width:22px;margin:0;vertical-align:middle;flex:none}
+.ctot b{font-size:14px;color:#FFB27A;direction:ltr;white-space:nowrap;flex:none}.ctot b small{font-size:11px;color:#FFB27A;font-weight:700}
+.ctot *{line-height:1.2!important}.ctot img.ci{height:17px!important;width:22px!important}.ctot .ctl small,.ctot b small{font-size:10.5px!important}
 .pad>.list.hastot{border-bottom-left-radius:0;border-bottom-right-radius:0}
-@media(max-width:360px){.ctot{font-size:12px;padding:9px 11px}.ctot b{font-size:14.5px}}
+@media(max-width:360px){.ctot{font-size:11px;padding:5px 10px}.ctot b{font-size:13px}.ctot .ctl small{font-size:10px}}
 #pdfR .ci{height:18px;width:24px;vertical-align:-4px}
 #pdfR .fl{font-size:13px;color:#B4531A!important;font-weight:700}#pdfR .fl b{color:#1D1D1B}
 </style></head><body>
@@ -876,7 +876,7 @@ function draw(){
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
   $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ الحركات مرفقة بفواتير بالكامل</span>')+'</div>';
   var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span class="c-inv"><i class="ivt">الفاتورة</i></span><span></span></div>';
-  cfb();var VRS=VR(d);(function(){var t=$('ctot');if(!t)return;var n=0,sm=0;VRS.forEach(function(r){if(r.kind!=='in'){n++;sm+=+r.amt||0}});t.innerHTML='<span class="ctl">'+'<img class="ci" src="cat/o-'+(FLT?(CK[FLT]||'box'):'all')+'.png" alt="">'+'<span>'+(FLT?'إجمالي '+(/^مصروفات/.test(FLT)?'':'مصروفات ')+esc(FLT):'إجمالي المصروفات')+'<small>'+n+' حركة</small></span></span><b>'+f3(sm)+' <small>د.ك</small></b>';t.hidden=false;$('list').classList.add('hastot')})();
+  cfb();var VRS=VR(d);(function(){var t=$('ctot');if(!t)return;var n=0,sm=0;VRS.forEach(function(r){if(r.kind!=='in'){n++;sm+=+r.amt||0}});t.innerHTML='<span class="ctl">'+'<img class="ci" src="cat/o-'+(FLT?(CK[FLT]||'box'):'all')+'.png" alt="">'+'<span>'+(FLT?'إجمالي '+(/^مصروفات/.test(FLT)?'':'مصروفات ')+esc(FLT):'إجمالي المصروفات')+'<small>'+n+' حركة</small></span></span><b>'+f3(sm)+' <small>د.ك</small></b>';t.hidden=!FLT;$('list').classList.toggle('hastot',!!FLT)})();
   if(!VRS.length)L+='<div class="empty">'+(FLT?'لا توجد حركات في تصنيف «'+esc(FLT)+'»':'لا توجد حركات في '+esc(name))+'</div>';
   VRS.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
     var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' تمت تسويتها':' · رصيد مُرحّل <bdi dir="ltr">'+(r.carry>=0?'+':'')+f3(r.carry)+'</bdi>'):''):CI(r.cat)+esc(r.desc);
