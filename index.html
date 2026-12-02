@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1820">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1945">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -570,6 +570,22 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #adm .atabs{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid #ECEAE4}
 #adm .atabs button{flex:1;padding:8px;border-radius:10px;font:700 14px Cairo,sans-serif;color:#77756F;background:none;border:0;cursor:pointer}
 #adm .atabs button.on{background:#FFEBDD;color:#B4531A}
+#adm .atabs button{white-space:nowrap;padding:8px 4px;font-size:13px;min-width:0}
+@media(max-width:360px){#adm .atabs{gap:4px;padding:8px}#adm .atabs button{font-size:12px;padding:7px 2px}}
+#adm .nwrap{padding:12px;display:flex;flex-direction:column;gap:12px}
+#adm .ncard{background:#fff;border:1px solid #ECE9E2;border-radius:16px;padding:14px}
+#adm .ncard h4{margin:0 0 4px;font-size:14px}#adm .ncard p{margin:0 0 12px;font-size:12.5px;color:#77756F;line-height:1.7}
+#adm .nbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:12px;background:#E8742A;color:#fff;font:800 14px Cairo,sans-serif;border:0;cursor:pointer}
+#adm .nbtn:disabled,#adm .ntst:disabled{opacity:.6}
+#adm .nwarn{background:#FFF6EF;border:1px solid #F6D2B6;color:#7A4A26;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+#adm .nmsg{margin-top:10px;font-size:12.5px;line-height:1.6;color:#3F3E3A}
+#adm .nem{font-size:12.5px;color:#9A978F;padding:6px 0}
+#adm .ndv{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #F1EEE8;font-size:13px}
+#adm .ndv .l{display:flex;gap:8px;align-items:center;font-weight:700;min-width:0}#adm .ndv small{display:block;color:#9A978F;font-weight:600;font-size:11px}
+#adm .ndv .r{display:flex;align-items:center;gap:8px;flex:none}#adm .ndv i.on{font-style:normal;background:#EAF7EF;color:#1E7B46;border:1px solid #BFE3CC;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800}
+#adm .ndv .nx{width:28px;height:28px;border-radius:8px;border:1px solid #F3D0CC;background:#FDF1EF;color:#C0392B;font-size:12px;cursor:pointer}
+#adm .ntst{display:block;width:100%;margin-top:8px;background:none;border:0;color:#B4531A;font:800 13px Cairo,sans-serif;padding:8px;cursor:pointer}
+
 #adm .asc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(env(safe-area-inset-bottom) + 90px);min-height:0}
 #adm.rep .asc{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 #adm .asw{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -1082,7 +1098,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
  B.addEventListener('click',function(){if(!DP&&IOS){iosGuide();return}if(!DP)return;DP.prompt();DP.userChoice.then(function(c){if(c&&c.outcome==='accepted'){B.hidden=true;DP=null}}).catch(function(){})});
 })();
 </script><div id="adm" role="dialog" aria-label="لوحة التحكم"><div class="atop"><button class="abk" id="admX" aria-label="رجوع">→</button><b>لوحة التحكم</b><span class="ash" id="admW">🔒</span></div>
-<div class="atabs"><button class="on" data-t="u">👥 المستخدمون</button><button data-t="r">📊 التقارير</button></div><div class="asc" id="admS"><div class="asw" id="admB"></div></div></div>
+<div class="atabs"><button class="on" data-t="u">👥 المستخدمون</button><button data-t="r">📊 التقارير</button><button data-t="n">🔔 التنبيهات</button></div><div class="asc" id="admS"><div class="asw" id="admB"></div></div></div>
 <script>
 (function(){
  /* نوع الجهاز */
@@ -1222,15 +1238,51 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
   var upd=function(){w.classList.toggle('more',b.scrollTop+b.clientHeight<b.scrollHeight-4);$a('admLgT').classList.toggle('on',b.scrollTop>b.clientHeight*0.8)};
   b.onscroll=upd;upd();$a('admLgT').onclick=function(){b.scrollTo({top:0,behavior:'smooth'})}}
  window.addEventListener('resize',function(){if(A.classList.contains('on')&&TAB==='r')fitLog()});
- function show(){A.classList.toggle('rep',TAB==='r');document.querySelectorAll('#adm .atabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===TAB)});if(TAB==='u')users();else rep()}
+ function show(){A.classList.toggle('rep',TAB==='r');document.querySelectorAll('#adm .atabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===TAB)});if(TAB==='u')users();else if(TAB==='n')ntf();else rep()}
+ /* ===== تنبيهات الجوال (لمدير النظام فقط) ===== */
+ var FBC={apiKey:"AIzaSyB6-FWU49wwSnEZ9slkBpyZO12cGb0pvJ0",authDomain:"daftar-alohda.firebaseapp.com",projectId:"daftar-alohda",storageBucket:"daftar-alohda.firebasestorage.app",messagingSenderId:"813867902478",appId:"1:813867902478:web:225829573f99eccc49fe5f"};
+ var VAPID="BDcPDyHz3FG9y2WFMkLEpvQcShQz8EReh3NOkSLA1ktSOvxKgnXXeL4zVDPWmJtf4b_-SyWNxftSfhyDo1bJyxU";
+ var PL=null,PBUSY='',PMSG='';
+ function ldS(src){return new Promise(function(ok,no){if(document.querySelector('script[src="'+src+'"]'))return ok();var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){no(new Error('تعذّر تحميل خدمة التنبيهات'))};document.head.appendChild(s)})}
+ function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)}
+ function isSA(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(x){return false}}
+ function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:'}
+ function ntf(){
+  var h='<div class="ncard"><h4>🔔 تنبيهات الجوال</h4><p>يصلك إشعار فوري على هذا الجهاز بكل ما يظهر في سجل الدخول وسجل العمليات من المستخدمين الآخرين. التنبيهات لحسابك فقط.</p>';
+  if(isIOS()&&!isSA())h+='<div class="nwarn">📲 على الآيفون تعمل التنبيهات من التطبيق المثبّت فقط. افتح الدفتر من أيقونته على الشاشة الرئيسية ثم فعّل التنبيهات من هنا.</div>';
+  else if(!pushOK())h+='<div class="nwarn">هذا المتصفح لا يدعم التنبيهات. استخدم كروم أو التطبيق المثبّت على الشاشة الرئيسية.</div>';
+  else if(window.Notification&&Notification.permission==='denied')h+='<div class="nwarn">التنبيهات مرفوضة لهذا التطبيق من إعدادات الجهاز. فعّلها من الإعدادات ثم أعد المحاولة.</div>';
+  else h+='<button class="nbtn" id="nOn"'+(PBUSY?' disabled':'')+'>'+(PBUSY==='on'?'جارٍ التفعيل…':'🔔 تفعيل التنبيهات على هذا الجهاز')+'</button>';
+  if(PMSG)h+='<div class="nmsg">'+PMSG+'</div>';
+  h+='</div><div class="ncard"><h4>📱 الأجهزة المفعّلة</h4>';
+  if(!PL)h+='<div class="nem">جارٍ التحميل…</div>';
+  else if(!PL.length)h+='<div class="nem">لا توجد أجهزة مفعّلة بعد.</div>';
+  else{PL.forEach(function(d){h+='<div class="ndv"><span class="l">📱<span>'+e(d.dev)+'<small>فُعّل '+e(d.at)+'</small></span></span><span class="r"><i class="on">مفعّل</i><button class="nx" data-id="'+e(d.id)+'" aria-label="إيقاف">✕</button></span></div>'});
+   h+='<button class="ntst" id="nTst"'+(PBUSY?' disabled':'')+'>'+(PBUSY==='t'?'جارٍ الإرسال…':'إرسال إشعار تجريبي')+'</button>'}
+  h+='</div>';B.innerHTML='<div class="nwrap">'+h+'</div>';
+  var on=$a('nOn');if(on)on.onclick=enablePush;var t=$a('nTst');if(t)t.onclick=function(){PBUSY='t';PMSG='';ntf();run('aPushTest').then(function(r){PBUSY='';PMSG=r&&r.sent?'✅ تم إرسال إشعار تجريبي إلى '+r.sent+' جهاز.':'⚠️ لم يصل الإشعار'+(r&&r.errs&&r.errs.length?': '+e(r.errs[0]).slice(0,120):'');ntf()}).catch(function(x){PBUSY='';PMSG='⚠️ '+e(x.message);ntf()})};
+  B.querySelectorAll('.nx').forEach(function(b){b.onclick=function(){run('aPushDel',b.dataset.id).then(function(r){PL=r;PMSG='';ntf()}).catch(function(x){PMSG='⚠️ '+e(x.message);ntf()})}})}
+ function enablePush(){PBUSY='on';PMSG='';ntf();
+  var reg;Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('لم يتم السماح بالإشعارات على هذا الجهاز');
+   return navigator.serviceWorker.register('sw.js')}).then(function(r){reg=r;return navigator.serviceWorker.ready})
+  .then(function(){return ldS('lib/firebase-app-compat.js')}).then(function(){return ldS('lib/firebase-messaging-compat.js')})
+  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg})})
+  .then(function(tok){if(!tok)throw new Error('تعذّر الحصول على رمز الجهاز');return run('aPushReg',tok,window.DEVS||'')})
+  .then(function(r){PL=r;PBUSY='';PMSG='✅ تم تفعيل التنبيهات على هذا الجهاز. اضغط «إرسال إشعار تجريبي» للتأكد.';ntf()})
+  .catch(function(x){PBUSY='';PMSG='⚠️ '+e(x&&x.message||x);ntf()})}
  function fetchAll(){
   run('aUsers').then(function(r){U=r;if(TAB==='u'||TAB==='r')show()}).catch(function(x){B.innerHTML='<div class="empty">⚠️ '+e(x.message)+'</div>'});
+  run('aPushList').then(function(r){PL=r;if(TAB==='n')show()}).catch(function(){PL=[]});
   run('aLog').then(function(r){LG=r;if(TAB==='r')show()}).catch(function(x){if(TAB==='r')B.innerHTML='<div class="empty">⚠️ '+e(x.message)+'</div>'})}
  document.querySelectorAll('#adm .atabs button').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;if(TAB==='r'&&LG)run('aLog').then(function(r){LG=r;show()}).catch(function(){});show()}});
  document.getElementById('admX').onclick=function(){A.classList.remove('on');document.body.style.overflow=''};
- window.ADM={open:function(){if(!(window.D&&D.me&&D.me.admin))return;document.getElementById('admW').textContent='🔒 '+D.me.name;U=null;LG=null;OPN=null;NEW=null;DELA=null;TAB='u';A.classList.add('on');document.body.style.overflow='hidden';show();fetchAll()}};
+ window.ADM={open:function(t){if(!(window.D&&D.me&&D.me.admin))return;document.getElementById('admW').textContent='🔒 '+D.me.name;U=null;LG=null;PL=null;PMSG='';OPN=null;NEW=null;DELA=null;TAB=t||'u';A.classList.add('on');document.body.style.overflow='hidden';show();fetchAll()}};
 })();
 </script><script>
+(function(){var want=/[?&]adm=log/.test(location.search);
+ function go(){if(window.D&&D.me&&D.me.admin&&window.ADM){ADM.open('r');try{history.replaceState(null,'',location.pathname)}catch(x){}return true}return false}
+ if(want){var n=0,iv=setInterval(function(){if(go()||++n>60)clearInterval(iv)},500)}
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.t==='adm-log')go()})})();
 function VO(){var m=window.D&&D.me;if(!m||!m.p)return false;var p=m.p;return !(m.admin||p.all||p.cust||p.exp||p.edit)}
 /* تحقق دوري: لو تغيّر الرقم السري أو انوقف الحساب يطلع من الجهاز فوراً، والصلاحيات تتحدث */
 (function(){var last=0,busy=false;
