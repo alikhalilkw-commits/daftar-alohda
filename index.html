@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1755">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1810">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -777,6 +777,12 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 .cfb .k i{position:absolute;top:-6px;left:-6px;font-style:normal;min-width:15px;height:15px;border-radius:8px;border:1.5px solid #F2F1EE;box-sizing:border-box;background:#F1EEE8;color:#77756F;font-size:8.5px;font-weight:800;display:grid;place-items:center;padding:0 3px;line-height:1}
 .cfb .k.z:not(.on){opacity:.5}.cfb .k.z:not(.on) img{filter:grayscale(1)}
 .cfb .k.on{border-color:#E8742A;background:#FFF6EF;box-shadow:0 0 0 2px rgba(232,116,42,.12)}.cfb .k.on b{color:#B4531A}.cfb .k.on i{background:#E8742A;color:#fff}
+.ctot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1D1D1B;color:#fff;border-radius:0 0 14px 14px;padding:10px 14px;margin-top:-1px;font-size:13px;font-weight:700;flex:none}
+.ctot[hidden]{display:none}.ctot .ctl{display:flex;align-items:center;gap:8px;min-width:0}.ctot .ctl>span{line-height:1.3;min-width:0}.ctot .ctl small{display:block;color:#B9B5AE;font-weight:600;font-size:11px}
+.ctot .ci{height:22px;width:28px;margin:0;vertical-align:middle;flex:none}
+.ctot b{font-size:16px;color:#FFB27A;direction:ltr;white-space:nowrap;flex:none}.ctot b small{font-size:11px;color:#FFB27A;font-weight:700}
+.pad>.list.hastot{border-bottom-left-radius:0;border-bottom-right-radius:0}
+@media(max-width:360px){.ctot{font-size:12px;padding:9px 11px}.ctot b{font-size:14.5px}}
 #pdfR .ci{height:18px;width:24px;vertical-align:-4px}
 #pdfR .fl{font-size:13px;color:#B4531A!important;font-weight:700}#pdfR .fl b{color:#1D1D1B}
 </style></head><body>
@@ -805,9 +811,10 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
     <button class="ac" data-f="exp"><span class="e">✍️</span>صرف بدون فاتورة</button>
     <button class="ac" data-f="in"><span class="e">🤝</span>استلام عهدة</button>
   </div>
-  <div class="sec"><span id="secT">الحركات</span><span id="upd"></span></div>
+  <div class="sec"><span id="secT">المصروفات</span><span id="upd"></span></div>
   <div class="cfb" id="cfb" hidden></div>
   <div class="list" id="list"><div class="empty">جارٍ التحميل…</div></div>
+  <div class="ctot" id="ctot" hidden></div>
 </div>
 </div>
 <div class="ov" id="ov"><div class="sh" id="sh"></div></div>
@@ -869,7 +876,7 @@ function draw(){
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
   $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ الحركات مرفقة بفواتير بالكامل</span>')+'</div>';
   var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span class="c-inv"><i class="ivt">الفاتورة</i></span><span></span></div>';
-  cfb();var VRS=VR(d);
+  cfb();var VRS=VR(d);(function(){var t=$('ctot');if(!t)return;var n=0,sm=0;VRS.forEach(function(r){if(r.kind!=='in'){n++;sm+=+r.amt||0}});t.innerHTML='<span class="ctl">'+'<img class="ci" src="cat/o-'+(FLT?(CK[FLT]||'box'):'all')+'.png" alt="">'+'<span>'+(FLT?'إجمالي '+(/^مصروفات/.test(FLT)?'':'مصروفات ')+esc(FLT):'إجمالي المصروفات')+'<small>'+n+' حركة</small></span></span><b>'+f3(sm)+' <small>د.ك</small></b>';t.hidden=false;$('list').classList.add('hastot')})();
   if(!VRS.length)L+='<div class="empty">'+(FLT?'لا توجد حركات في تصنيف «'+esc(FLT)+'»':'لا توجد حركات في '+esc(name))+'</div>';
   VRS.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
     var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' تمت تسويتها':' · رصيد مُرحّل <bdi dir="ltr">'+(r.carry>=0?'+':'')+f3(r.carry)+'</bdi>'):''):CI(r.cat)+esc(r.desc);
@@ -1344,7 +1351,7 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
   var pc=t.got>0?Math.round(t.spent/t.got*100):0,ov=t.left<0;
   var h='<div class="rh"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><div class="tx"><h2>كشف حركات العهدة</h2><p>'+E(T.nm)+(T.st?' · <span class="'+(T.st==='مفتوحة'?'op':'cl')+'">'+T.st+'</span>':'')+' · '+E(T.meta)+'</p>'+(FLT?'<p class="fl">'+CI(FLT)+'التصنيف: <b>'+E(FLT)+'</b></p>':'')+'</div><div class="dt">تاريخ الإصدار<b>'+p2(nw.getDate())+'/'+p2(nw.getMonth()+1)+'/'+nw.getFullYear()+' · '+p2(nw.getHours())+':'+p2(nw.getMinutes())+'</b>'+(d.me&&d.me.name?'<span>بواسطة: '+E(d.me.name)+'</span>':'')+'</div></div>';
   h+='<div class="rt"><div class="g"><small>🤝 رصيد العهدة</small><b>'+F(t.got)+'</b><i>د.ك</i></div><div class="r"><small>🧾 إجمالي المصروفات</small><b>'+F(t.spent)+'</b><i>موثّق '+F(doc)+' · غير موثّق '+F(und)+'</i></div><div class="'+(ov?'r':'g')+'"><small>'+(ov?'⚠️ عجز العهدة':'💰 الرصيد المتبقي')+'</small><b>'+F(Math.abs(t.left))+'</b><i>نسبة الصرف '+pc+'%</i></div></div>';
-  h+='<div class="rs"><span>'+(FLT?'حركات التصنيف: '+E(FLT):'الحركات')+'</span><span>'+rows.length+' حركة · '+ne+' مصروف · '+ni+' بفاتورة</span></div>';
+  h+='<div class="rs"><span>'+(FLT?(/^مصروفات/.test(FLT)?'':'مصروفات ')+E(FLT):'المصروفات')+'</span><span>'+rows.length+' حركة · '+ne+' مصروف · '+ni+' بفاتورة</span></div>';
   h+='<div class="tb"><div class="tr th"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span class="n">المبلغ</span><span class="n">المتبقي</span><span class="c">الفاتورة</span></div>';
   rows.forEach(function(r){var isin=r.kind==='in',ds=isin?('🤝 استلام العهدة'+(r.carry?' · رصيد مرحّل '+F(r.carry):'')):(CI(r.cat)+E(r.desc));
    h+='<div class="tr'+(isin?' in':'')+'"><span>'+E(r.date)+'</span><span><i class="nb">عهدة '+r.n+'</i></span><span class="d">'+ds+(isin||!r.cat?'':'<small>'+E(catN(r.cat))+'</small>')+'</span><span class="n'+(isin?' p':'')+'">'+(isin?'+':'')+F(r.amt)+'</span><span class="n '+(r.left<0?'neg':'pos')+'">'+F(r.left)+'</span><span class="c">'+(isin?'':(r.link?'<i class="ok">✓ موثّقة</i>':'<i class="no">بدون فاتورة</i>'))+'</span></div>'});
