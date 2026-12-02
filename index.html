@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1432">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1356,5 +1356,19 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
    var a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);toast('✓ تم حفظ ملف PDF');
   }).catch(function(e){if(el)el.remove();toast(e&&e.message?e.message:'تعذّر إنشاء ملف PDF')}).then(function(){busy=false;W.classList.remove('on')});
  };
+})();
+</script><script>/* ===== تحديث تلقائي: أول ما تنزل نسخة جديدة تنفتح على طول ===== */
+(function(){
+ var cur=(document.querySelector('meta[name=build]')||{}).content||'';if(!cur||location.protocol==='file:')return;
+ var last=0;
+ function busy(){var w=document.getElementById('pdfW');return !!(document.querySelector('.ov.on')||(w&&w.classList.contains('on')))}
+ function chk(){var n=Date.now();if(n-last<60000)return;last=n;
+  fetch(location.pathname+'?chk='+n,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+   var m=/<meta name="build" content="([^"]+)"/.exec(t);if(!m||m[1]===cur)return;
+   var k='daftarUpd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+   if(busy()){last=0;return}
+   location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)
+  }).catch(function(){})}
+ chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('focus',chk);
 })();
 </script></body></html>
