@@ -387,15 +387,30 @@ select.in{-webkit-appearance:none;appearance:none;min-height:46px;background:#ff
 
 .pdfbt{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#E4E1DA);background:#fff;border-radius:20px;padding:2px 10px;font:800 11px Cairo,sans-serif;color:#B4531A;margin-inline-start:auto;margin-inline-end:8px;cursor:pointer;line-height:1.6;flex:none}
 .pdfbt svg{width:14px;height:14px}
-#pdfW{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(245,243,238,.92)}
+#pdfW{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(245,243,238,.97)}
 #pdfW.on{display:flex}#pdfW div{display:flex;align-items:center;gap:10px;font:800 14px Cairo,sans-serif;color:#1D1D1B;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
 #pdfW .sp{width:18px;height:18px;border:3px solid #F5C9A8;border-top-color:#E8742A;border-radius:50%;animation:pdfs .8s linear infinite}
 @keyframes pdfs{to{transform:rotate(360deg)}}
-html.pdfx,html.pdfx body{overflow:visible!important;height:auto!important}
-html.pdfx .wrap{position:absolute!important;left:0!important;right:auto!important;top:0!important;bottom:auto!important;height:auto!important;transform:none!important;width:min(100%,1000px)!important;max-width:none!important;margin:0!important}
-html.pdfx .pad{display:block!important;height:auto!important}
-html.pdfx .pad>.list,html.pdfx #list{overflow:visible!important;max-height:none!important;height:auto!important}
-html.pdfx *{letter-spacing:normal!important;box-shadow:none!important;text-shadow:none!important}html.pdfx .swb{display:none!important}html.pdfx .swp .row{transform:none!important}
+#pdfR{position:absolute;left:0;top:0;z-index:250;width:760px;background:#fff;direction:rtl;font-family:Cairo,sans-serif;color:#1D1D1B;padding:30px 30px 10px;box-sizing:border-box;letter-spacing:normal;transform:none;zoom:1}
+#pdfR *{box-sizing:border-box;letter-spacing:normal;box-shadow:none;text-shadow:none}
+#pdfR .rh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid #E8742A}
+#pdfR .pj{background:#E8742A;color:#fff;border-radius:12px;padding:8px 14px;text-align:center;line-height:1.25;flex:none}#pdfR .pj b{display:block;font-size:19px;font-weight:800}#pdfR .pj small{font-size:12px}
+#pdfR .tx{flex:1;min-width:0}#pdfR h2{font-size:22px;font-weight:800;margin:0;line-height:1.4}#pdfR .tx p{font-size:13px;color:#5F5E5A;margin:2px 0 0}#pdfR .op{color:#2E7D4F;font-weight:700}#pdfR .cl{color:#77756F;font-weight:700}
+#pdfR .dt{flex:none;text-align:left;font-size:11px;color:#8C8984;line-height:1.6}#pdfR .dt b{display:block;font-size:13px;color:#1D1D1B;direction:ltr}#pdfR .dt span{display:block}
+#pdfR .rt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 14px}
+#pdfR .rt>div{border:1.5px solid #CFE8D7;background:#F3FAF5;border-radius:14px;padding:12px 14px}#pdfR .rt>div.r{border-color:#F2C9C4;background:#FDF4F3}
+#pdfR .rt small{display:block;font-size:12.5px;font-weight:700;color:#5F5E5A}#pdfR .rt b{display:block;font-size:26px;font-weight:800;direction:ltr;text-align:right;line-height:1.35}#pdfR .rt .g b{color:#1E7A45}#pdfR .rt .r b{color:#C0392B}#pdfR .rt i{display:block;font-style:normal;font-size:11px;color:#77756F}
+#pdfR .rs{display:flex;justify-content:space-between;font-size:13px;color:#77756F;margin:0 2px 8px}#pdfR .rs span:first-child{font-weight:800;color:#1D1D1B}
+#pdfR .tb{border:1px solid #E4E1DA;border-radius:12px;overflow:hidden}
+#pdfR .tr{display:grid;grid-template-columns:82px 64px 1fr 92px 92px 92px;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #EEEBE4;font-size:13px;break-inside:avoid}
+#pdfR .tr:nth-child(odd):not(.th):not(.in):not(.tf){background:#FAF9F6}
+#pdfR .th{background:#1D1D1B;color:#fff;font-weight:700;font-size:12.5px;border-bottom:0}
+#pdfR .in{background:#FFF1E6;font-weight:700}#pdfR .in .d{color:#B4531A}
+#pdfR .tr .n{text-align:left;direction:ltr;font-weight:700}#pdfR .tr .p{color:#B4531A}#pdfR .pos{color:#1E7A45}#pdfR .neg{color:#C0392B}
+#pdfR .tr .c{text-align:center}#pdfR .d{font-weight:600;overflow-wrap:anywhere}#pdfR .d small{display:block;font-size:11px;color:#8C8984;font-weight:600}
+#pdfR .nb{font-style:normal;font-size:11px;font-weight:700;color:#185FA5;background:#E6F0FB;border-radius:6px;padding:1px 6px;white-space:nowrap}
+#pdfR .ok{font-style:normal;font-size:11px;font-weight:800;color:#1E7A45;background:#EAF7EF;border-radius:20px;padding:2px 8px;white-space:nowrap}#pdfR .no{font-style:normal;font-size:11px;font-weight:700;color:#8C8984;white-space:nowrap}
+#pdfR .tf{background:#F2F1EE;font-weight:800;border-top:2px solid #1D1D1B;border-bottom:0}
 /* التنبيه فوق على الجوال حتى ما يغطي أزرار آخر صف */
 @media (max-width:699px),(any-pointer:coarse){.toast{bottom:auto!important;top:calc(env(safe-area-inset-top) + 10px)}}
 body:has(.ov.on) .toast{bottom:auto;top:16px}
@@ -1282,49 +1297,64 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
 })();
 
 
-</script><script>/* ===== تصدير الشاشة مع الجدول كامل PDF ===== */
+</script><script>/* ===== كشف العهدة PDF — ملف ثابت بمقاس A4 من أي جهاز ===== */
 (function(){
  var LIBS=['lib/html2canvas.min.js','lib/jspdf.umd.min.js'];
  function ld(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('تعذّر تحميل أداة PDF، تأكد من الاتصال بالإنترنت'))};document.head.appendChild(s)})}
  function libs(){if(window.html2canvas&&window.jspdf)return Promise.resolve();return ld(LIBS[0]).then(function(){return ld(LIBS[1])})}
- var B=document.createElement('button');B.className='pdfbt';B.id='pdfB';B.type='button';B.setAttribute('aria-label','حفظ الشاشة PDF');
+ var B=document.createElement('button');B.className='pdfbt';B.id='pdfB';B.type='button';B.setAttribute('aria-label','حفظ كشف العهدة PDF');
  B.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span>PDF</span>';
  var u=document.getElementById('upd');u.parentNode.insertBefore(B,u);
  var W=document.createElement('div');W.id='pdfW';W.innerHTML='<div><span class="sp"></span>جارٍ تجهيز ملف PDF…</div>';document.body.appendChild(W);
- var busy=false;
- function fname(){var n=new Date(),d=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);var k=(window.D&&D.all)?'إجمالي_العهد':'عهدة_'+((window.D&&D.n)||'');return 'دفتر_العهدة_'+k+'_'+d+'.pdf'}
+ var busy=false,p2=function(x){return ('0'+x).slice(-2)},E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var F=function(x){x=+x||0;var s=Math.abs(x).toFixed(3).split('.');return (x<0?'-':'')+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+s[1]};
+ var IC={'عدد وأدوات':'🔧','مواد بناء':'🧱','سيارات وبنزين':'⛽','البمب':'⚙️','نقل وكرين':'🚚','أخرى':'📦'};
+ function title(){var d=D;if(d.all)return {nm:'إجمالي العهد',st:'',meta:'من '+d.first+' · عدد العهد: '+d.custodies.length};var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};return {nm:'عهدة '+d.n,st:d.n===d.lastN?'مفتوحة':'مغلقة',meta:'استلام '+(c.date||'')}}
+ function build(){
+  var d=D,t=d.tiles||{got:0,spent:0,left:0},rows=d.rows||[],T=title(),nw=new Date();
+  var doc=0,und=0,ne=0,ni=0;rows.forEach(function(r){if(r.kind==='exp'){ne++;if(r.link)doc+=r.amt;else und+=r.amt;if(r.link)ni++}});
+  var pc=t.got>0?Math.round(t.spent/t.got*100):0,ov=t.left<0;
+  var h='<div class="rh"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><div class="tx"><h2>كشف حركات العهدة</h2><p>'+E(T.nm)+(T.st?' · <span class="'+(T.st==='مفتوحة'?'op':'cl')+'">'+T.st+'</span>':'')+' · '+E(T.meta)+'</p></div><div class="dt">تاريخ الإصدار<b>'+p2(nw.getDate())+'/'+p2(nw.getMonth()+1)+'/'+nw.getFullYear()+' · '+p2(nw.getHours())+':'+p2(nw.getMinutes())+'</b>'+(d.me&&d.me.name?'<span>بواسطة: '+E(d.me.name)+'</span>':'')+'</div></div>';
+  h+='<div class="rt"><div class="g"><small>🤝 رصيد العهدة</small><b>'+F(t.got)+'</b><i>د.ك</i></div><div class="r"><small>🧾 إجمالي المصروفات</small><b>'+F(t.spent)+'</b><i>موثّق '+F(doc)+' · غير موثّق '+F(und)+'</i></div><div class="'+(ov?'r':'g')+'"><small>'+(ov?'⚠️ عجز العهدة':'💰 الرصيد المتبقي')+'</small><b>'+F(Math.abs(t.left))+'</b><i>نسبة الصرف '+pc+'%</i></div></div>';
+  h+='<div class="rs"><span>الحركات</span><span>'+rows.length+' حركة · '+ne+' مصروف · '+ni+' بفاتورة</span></div>';
+  h+='<div class="tb"><div class="tr th"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span class="n">المبلغ</span><span class="n">المتبقي</span><span class="c">الفاتورة</span></div>';
+  rows.forEach(function(r){var isin=r.kind==='in',ds=isin?('🤝 استلام العهدة'+(r.carry?' · رصيد مرحّل '+F(r.carry):'')):((IC[r.cat]||'📦')+' '+E(r.desc));
+   h+='<div class="tr'+(isin?' in':'')+'"><span>'+E(r.date)+'</span><span><i class="nb">عهدة '+r.n+'</i></span><span class="d">'+ds+(isin||!r.cat?'':'<small>'+E(r.cat)+'</small>')+'</span><span class="n'+(isin?' p':'')+'">'+(isin?'+':'')+F(r.amt)+'</span><span class="n '+(r.left<0?'neg':'pos')+'">'+F(r.left)+'</span><span class="c">'+(isin?'':(r.link?'<i class="ok">✓ موثّقة</i>':'<i class="no">بدون فاتورة</i>'))+'</span></div>'});
+  if(!rows.length)h+='<div class="tr"><span class="d" style="grid-column:1/-1;text-align:center">لا توجد حركات</span></div>';
+  h+='<div class="tr tf"><span></span><span></span><span>الإجمالي</span><span class="n">'+F(t.spent)+'</span><span class="n">'+F(t.left)+'</span><span></span></div></div>';
+  var R=document.createElement('div');R.id='pdfR';R.innerHTML=h;document.body.appendChild(R);return R}
+ function fname(){var n=new Date(),d=n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate());return 'كشف_العهدة_'+((window.D&&D.all)?'إجمالي_العهد':'عهدة_'+((window.D&&D.n)||''))+'_'+d+'.pdf'}
  B.onclick=function(){
   if(busy)return;if(!window.D){toast('انتظر تحميل البيانات');return}
-  busy=true;W.classList.add('on');var H=document.documentElement;
+  busy=true;W.classList.add('on');var el=null;
   libs().then(function(){
-   H.classList.add('pdfx');var el=document.querySelector('.wrap');
-   return new Promise(function(r){setTimeout(r,150)}).then(function(){
-    var R=el.getBoundingClientRect(),w=Math.ceil(el.scrollWidth),h=Math.ceil(el.scrollHeight),X=R.left+window.scrollX,Y=R.top+window.scrollY;
-    var LS=w>760,PW=LS?841.89:595.28,PH=LS?595.28:841.89,M=22,FT=18,sc=(PW-2*M)/w,ph=(PH-2*M-FT)/sc;
-    // نقاط القطع: نهاية كل صف وكل جزء، عشان ما ينقص صف بين صفحتين
-    var cuts=[];document.querySelectorAll('.wrap header,.wrap .tiles,.wrap .prg,.wrap .acts,.wrap .sec,#list .hd,#list .swp,#list>.row,#list .row').forEach(function(e){var b=e.getBoundingClientRect();if(b.height>0)cuts.push(Math.round(b.bottom-R.top))});
-    cuts.push(h);cuts=cuts.filter(function(v,i,s){return v>0&&v<=h&&s.indexOf(v)===i}).sort(function(x,y){return x-y});
-    var hdE=document.querySelector('#list .hd'),hb=hdE?hdE.getBoundingClientRect():null,hT=hb?Math.round(hb.top-R.top):0,hH=hb?Math.ceil(hb.height):0;
-    var pages=[],s=0;while(s<h-1){var cap=ph-(pages.length&&hb&&s>hT?hH:0),lim=s+cap,e=0;cuts.forEach(function(c){if(c>s+20&&c<=lim)e=c});if(!e)e=Math.min(h,lim);pages.push([s,e]);s=e}
-    var bg=getComputedStyle(document.body).backgroundColor||'#F5F3EE',opt=function(y0,hh){return {scale:2,backgroundColor:bg,useCORS:true,logging:false,x:X,y:Y+y0,width:w,height:hh,windowWidth:document.documentElement.clientWidth,windowHeight:Math.max(h+Y,window.innerHeight),scrollX:0,scrollY:0,ignoreElements:function(x){return x.id==='pdfW'||x.id==='pdfB'||x.id==='toast'}}};
-    var J=window.jspdf.jsPDF,pdf=new J({unit:'pt',format:'a4',orientation:LS?'landscape':'portrait',compress:true}),n=pages.length;
-    function foot(i){var c=document.createElement('canvas'),k=3;c.width=Math.round((PW-2*M)*k);c.height=FT*k;var g=c.getContext('2d');g.fillStyle='#8C8984';g.font='600 '+(9*k)+'px Cairo, sans-serif';g.textBaseline='middle';g.direction='rtl';g.textAlign='right';g.fillText('دفتر العهدة · '+((window.D&&D.all)?'إجمالي العهد':'عهدة '+((window.D&&D.n)||'')),c.width,c.height/2);g.textAlign='left';g.fillText('صفحة '+(i+1)+' من '+n,0,c.height/2);return c.toDataURL('image/png')}
-    var big=(w*h*4)<12e6,all=null,i=0,hdI=null;
-    function put(cv,pg){var hh=pg[1]-pg[0],top=M;if(i>0)pdf.addPage('a4',LS?'landscape':'portrait');if(i>0&&hdI&&pg[0]>hT){pdf.addImage(hdI,'JPEG',M,M,PW-2*M,hH*sc);top=M+hH*sc}pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',M,top,PW-2*M,hh*sc);pdf.addImage(foot(i),'PNG',M,PH-M-FT+6,PW-2*M,FT);i++}
+   el=build();
+   return (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return new Promise(function(r){setTimeout(r,120)})}).then(function(){
+    var R=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,X=R.left+window.scrollX,Y=R.top+window.scrollY;
+    var PW=595.28,PH=841.89,M=0,FT=26,sc=PW/w,ph=(PH-FT)/sc;
+    var cuts=[];el.querySelectorAll('.rh,.rt,.rs,.tr').forEach(function(e){var b=e.getBoundingClientRect();cuts.push(Math.round(b.bottom-R.top))});
+    cuts.push(h);cuts=cuts.filter(function(v,i,s){return v>0&&v<=h&&s.indexOf(v)===i}).sort(function(a,b){return a-b});
+    var th=el.querySelector('.th'),tb=th.getBoundingClientRect(),hT=Math.round(tb.top-R.top),hH=Math.ceil(tb.height),PADT=24;
+    var pages=[],s=0;while(s<h-1){var first=!pages.length,cap=ph-(first?0:hH+PADT),lim=s+cap,e=0;cuts.forEach(function(c){if(c>s+20&&c<=lim)e=c});if(!e)e=Math.min(h,lim);pages.push([s,e]);s=e}
+    var opt=function(y0,hh){return {scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,x:X,y:Y+y0,width:w,height:hh,windowWidth:1000,windowHeight:Math.max(h+Y+50,800),scrollX:0,scrollY:0,ignoreElements:function(x){return x.id==='pdfW'}}};
+    var J=window.jspdf.jsPDF,pdf=new J({unit:'pt',format:'a4',orientation:'portrait',compress:true}),n=pages.length,i=0,hdI=null;
+    function foot(k){var c=document.createElement('canvas'),z=3,fw=PW-48;c.width=Math.round(fw*z);c.height=16*z;var g=c.getContext('2d');g.fillStyle='#8C8984';g.font='600 '+(8.5*z)+'px Cairo, sans-serif';g.textBaseline='middle';g.direction='rtl';g.textAlign='right';g.fillText('دفتر العهدة · '+title().nm+' · شركة المساح الآلي',c.width,c.height/2);g.textAlign='left';g.fillText('صفحة '+(k+1)+' من '+n,0,c.height/2);return c.toDataURL('image/png')}
+    function put(cv,pg){var hh=pg[1]-pg[0],top=0;if(i>0)pdf.addPage('a4','portrait');if(i>0&&hdI){top=PADT*sc;pdf.addImage(hdI,'JPEG',0,top,PW,hH*sc);top+=hH*sc}pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,top,PW,hh*sc);pdf.setDrawColor(232,116,42);pdf.setLineWidth(0.8);pdf.line(24,PH-FT+2,PW-24,PH-FT+2);pdf.addImage(foot(i),'PNG',24,PH-FT+6,PW-48,16);i++}
+    var big=(w*h*4)<12e6,all=null;
     function next(){if(i>=n)return pdf;var pg=pages[i];
      if(big){var c=document.createElement('canvas'),k=all.width/w;c.width=all.width;c.height=Math.round((pg[1]-pg[0])*k);c.getContext('2d').drawImage(all,0,Math.round(pg[0]*k),c.width,c.height,0,0,c.width,c.height);put(c,pg);return next()}
      return html2canvas(el,opt(pg[0],pg[1]-pg[0])).then(function(cv){put(cv,pg);return next()})}
-    return (big?html2canvas(el,opt(0,h)).then(function(cv){all=cv;if(hb){var c=document.createElement('canvas'),k=cv.width/w;c.width=cv.width;c.height=Math.round(hH*k);c.getContext('2d').drawImage(cv,0,Math.round(hT*k),c.width,c.height,0,0,c.width,c.height);hdI=c.toDataURL('image/jpeg',0.93)}}):(hb?html2canvas(el,opt(hT,hH)).then(function(cv){hdI=cv.toDataURL('image/jpeg',0.93)}):Promise.resolve())).then(next);
+    function grabH(cv,k){var c=document.createElement('canvas');c.width=cv.width;c.height=Math.round(hH*k);c.getContext('2d').drawImage(cv,0,Math.round(hT*k),c.width,c.height,0,0,c.width,c.height);hdI=c.toDataURL('image/jpeg',0.93)}
+    return (big?html2canvas(el,opt(0,h)).then(function(cv){all=cv;grabH(cv,cv.width/w)}):html2canvas(el,opt(hT,hH)).then(function(cv){hdI=cv.toDataURL('image/jpeg',0.93)})).then(next);
    })
   }).then(function(pdf){
-   H.classList.remove('pdfx');
+   if(el)el.remove();
    var nm=fname(),blob=pdf.output('blob'),f=null;
    try{f=new File([blob],nm,{type:'application/pdf'})}catch(e){}
    if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){
     return navigator.share({files:[f],title:nm}).catch(function(e){if(e&&e.name!=='AbortError')throw e})}
    var a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);toast('✓ تم حفظ ملف PDF');
-  }).catch(function(e){H.classList.remove('pdfx');toast(e&&e.message?e.message:'تعذّر إنشاء ملف PDF')}).then(function(){busy=false;W.classList.remove('on')});
+  }).catch(function(e){if(el)el.remove();toast(e&&e.message?e.message:'تعذّر إنشاء ملف PDF')}).then(function(){busy=false;W.classList.remove('on')});
  };
 })();
 </script></body></html>
-
