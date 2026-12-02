@@ -613,6 +613,34 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #adm .det{font-size:12px;color:#444;margin-top:1px;overflow-wrap:anywhere}
 #adm .meta{font-size:11px;color:#77756F;margin-top:3px;overflow-wrap:anywhere}
 #adm .empty{padding:24px;text-align:center;color:#77756F;font-size:13px}
+#adm .pch{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#adm .pch i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px;background:#E6F4EA;color:#2E7D4F;white-space:nowrap}
+#adm .pch i.off{background:#F1EFE8;color:#A8A59D;text-decoration:line-through}
+#adm .pch i.vw{background:#F1EFE8;color:#5F5E5A}#adm .pch i.st{background:#FCEBEB;color:#A32D2D}
+#adm .uc.sus .un b{color:#8C8984}
+#adm .ust{font-size:11.5px;font-weight:800;color:#8C8984;margin:2px 2px -4px}
+#adm .lvs{display:flex;background:#F2F1EE;border-radius:12px;padding:3px;gap:3px}
+#adm .lvs button{flex:1;min-width:0;border:0;background:none;font:700 12px Cairo,sans-serif;color:#5F5E5A;padding:7px 2px;border-radius:9px;cursor:pointer;white-space:nowrap}
+#adm .lvs button.on{background:#fff;color:#1D1D1B;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+#adm .lvs button[data-lv="cus"]{cursor:default}
+#adm .pbx{background:#F7F6F3;border-radius:10px;padding:0 10px}
+#adm .pinr .eye{padding:6px 9px}
+#adm .pinr b{flex:1 0 auto}
+#adm .lts{display:flex;background:#E9E7E1;border-radius:12px;padding:3px;gap:3px}
+#adm .lts button{flex:1;border:0;background:none;font:800 13px Cairo,sans-serif;color:#5F5E5A;padding:8px 2px;border-radius:9px;cursor:pointer;white-space:nowrap}
+#adm .lts button.on{background:#fff;color:#1D1D1B;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+#adm.rep .st{grid-template-columns:repeat(4,minmax(0,1fr))}
+#adm .st b.sm3{font-size:16px;line-height:1.45}
+#adm .lst{background:#fff;border-radius:12px;border:1px solid #EEEBE4;overflow:hidden;flex:none}
+#adm .lr{display:flex;align-items:center;gap:9px;padding:8px 10px;border-bottom:1px solid #F0EDE6}
+#adm .lr:last-child{border:0}
+#adm .lr .tm{font-size:12px;font-weight:800;color:#5F5E5A;width:38px;flex:none;direction:ltr;text-align:center}
+#adm .lr .av{width:30px;height:30px;border-radius:9px;font-size:14px}
+#adm .lr .tx{flex:1;min-width:0}#adm .lr .tx b{display:block;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#adm .lr .tx small{display:block;font-size:11px;color:#8C8984;line-height:1.45;overflow-wrap:anywhere}
+#adm .bd{font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 8px;white-space:nowrap;flex:none}
+#adm .bd.ok{background:#EAF7EF;color:#1E7A45}#adm .bd.no{background:#FDECEA;color:#C0392B}#adm .bd.ex{background:#FFF1E6;color:#B4531A}#adm .bd.cu{background:#EAF7EF;color:#1E7A45}#adm .bd.ad{background:#EEEDFA;color:#4F46A5}#adm .bd.ed{background:#E6F0FB;color:#185FA5}
+@media (max-width:360px){#adm .lvs button{font-size:11px}#adm .lts button{font-size:12px}#adm .lr .tm{width:32px;font-size:11px}#adm .st b.sm3{font-size:14px}}
 @media (max-width:360px){#adm .st b{font-size:16px}#adm .st small{font-size:9.5px}#adm .un b{font-size:14px}#adm .evt{width:34px;font-size:11px}}
 #vob{margin:10px 0 0;padding:8px 12px;border-radius:11px;background:#FFF4E8;border:1px solid #F2D2BB;color:#8A4B20;font-size:12.5px;line-height:1.5;text-align:center}
 #vob[hidden]{display:none}
@@ -730,7 +758,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 <button class="hchg" id="hC">تغيير العهدة <i>▾</i></button><button class="rf" id="rf" aria-label="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button></header>
 <div class="pad">
   <div id="sel"><div class="bar"><div class="t"><div class="l">العهدة المعروضة</div><div class="nm">جارٍ التحميل…</div></div></div></div>
-  <div class="vob" id="vob" hidden>👁️ حساب <b>عرض وتجربة فقط</b> · جرّب كل شي، ما ينحفظ أي تغيير</div>
+  <div class="vob" id="vob" hidden>👁️ صلاحية <b>اطلاع فقط</b> · لا يُحفظ أي تغيير</div>
   <div class="tiles" id="tiles"></div>
   <div class="prg" id="prg"></div>
   <div class="acts">
@@ -949,7 +977,7 @@ function enter(v,viaBio){var b=L('pk');if(b.classList.contains('v'))return;
  function after(ms,f){setTimeout(f,Math.max(0,ms-(Date.now()-t0)))}
  window._EV='login';var pr=run('mData',SEL);window._EV='';
  pr.then(function(d){try{localStorage.setItem('daftarPin',PIN)}catch(e){}if(badSel(d)){resetSel();setTimeout(function(){load(true)},400)}D=d;
-   if(d&&d.me&&d.me.name){var w=L('lwel');w.querySelector('small').textContent=d.me.wel||'مرحباً';w.querySelector('b').textContent=d.me.name;if(L('instB'))L('instB').style.display='none';w.classList.add('on')}try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();
+   if(d&&d.me&&d.me.name){var w=L('lwel');w.querySelector('small').textContent='مرحباً';w.querySelector('b').textContent=d.me.name;if(L('instB'))L('instB').style.display='none';w.classList.add('on')}try{localStorage.setItem('daftarD_'+SEL,JSON.stringify(d))}catch(e){}draw();
    $('upd').textContent='آخر تحديث '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
    after(1000,function(){b.classList.remove('v');b.classList.add('ok');L('pn').value='';
      setTimeout(function(){hide();setTimeout(function(){b.classList.remove('ok');b.disabled=false;L('lwel').classList.remove('on');if(L('instB'))L('instB').style.display=''},600)},1300)})})
@@ -992,7 +1020,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
  B.addEventListener('click',function(){if(!DP&&IOS){iosGuide();return}if(!DP)return;DP.prompt();DP.userChoice.then(function(c){if(c&&c.outcome==='accepted'){B.hidden=true;DP=null}}).catch(function(){})});
 })();
 </script><div id="adm" role="dialog" aria-label="لوحة التحكم"><div class="atop"><button class="abk" id="admX" aria-label="رجوع">→</button><b>لوحة التحكم</b><span class="ash" id="admW">🔒</span></div>
-<div class="atabs"><button class="on" data-t="u">👥 المستخدمين</button><button data-t="r">📊 التقارير</button></div><div class="asc" id="admS"><div class="asw" id="admB"></div></div></div>
+<div class="atabs"><button class="on" data-t="u">👥 المستخدمون</button><button data-t="r">📊 التقارير</button></div><div class="asc" id="admS"><div class="asw" id="admB"></div></div></div>
 <script>
 (function(){
  /* نوع الجهاز */
@@ -1011,95 +1039,120 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
  function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var PAL=['#8E44AD','#C0392B','#16A085','#D35400','#2C3E50','#B7950B'];function col(id){if(COL[id])return COL[id];var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return PAL[h%PAL.length]}
  function tg(on,attr,dis){return '<button class="tg'+(on?' on':'')+'" '+attr+(dis?' disabled':'')+' role="switch" aria-checked="'+(on?'true':'false')+'"><i></i></button>'}
- function badge(u){if(u.admin)return '<span class="bg ad">صاحب اللوحة</span>';if(!u.active)return '<span class="bg off">موقوف</span>';var p=u.p;
-  if(p.all)return '<span class="bg ok">جميع الصلاحيات</span>';var n=[];if(p.cust)n.push('عهدة');if(p.exp)n.push('صرف');if(p.edit)n.push('تعديل');
-  return n.length?'<span class="bg ok">'+n.join(' + ')+'</span>':'<span class="bg vt">عرض فقط</span>'}
+ var LV={none:{all:false,cust:false,exp:false,edit:false},exp:{all:false,cust:false,exp:true,edit:false},all:{all:true,cust:true,exp:true,edit:true}};
+ function lvk(p){if(p.all||(p.cust&&p.exp&&p.edit))return 'all';if(!p.cust&&!p.exp&&!p.edit)return 'none';if(p.exp&&!p.cust&&!p.edit)return 'exp';return 'cus'}
+ var LVN={none:'اطلاع فقط: يطّلع على البيانات فقط، ولا يُحفظ أي تغيير.',exp:'تسجيل صرف: يسجّل المصروفات فقط، دون إضافة عهدة أو تعديل السجلات وحذفها.',all:'صلاحيات كاملة: إضافة العهد وتسجيل المصروفات وتعديل السجلات وحذفها.',cus:'صلاحيات مخصّصة حسب الاختيارات أدناه.'};
+ function chips(u){if(u.admin)return '<div class="pch"><i>صلاحيات كاملة</i></div>';if(!u.active)return '<div class="pch"><i class="st">الحساب موقوف</i></div>';var k=lvk(u.p);
+  if(k==='all')return '<div class="pch"><i>صلاحيات كاملة</i></div>';if(k==='none')return '<div class="pch"><i class="vw">اطلاع فقط</i></div>';
+  return '<div class="pch"><i'+(u.p.cust?'':' class="off"')+'>إضافة عهدة</i><i'+(u.p.exp?'':' class="off"')+'>تسجيل صرف</i><i'+(u.p.edit?'':' class="off"')+'>التعديل والحذف</i></div>'}
+ function lastS(l){if(!l)return 'لم يسجّل الدخول بعد';var n=new Date(),dd=('0'+n.getDate()).slice(-2)+'/'+('0'+(n.getMonth()+1)).slice(-2),y=new Date(n.getTime()-864e5),yd=('0'+y.getDate()).slice(-2)+'/'+('0'+(y.getMonth()+1)).slice(-2);
+  var p=String(l.t||'').split(' '),d=p[0]===dd?'اليوم':p[0]===yd?'أمس':p[0];return 'آخر دخول: '+d+' '+(p[1]||'')+(l.dev?' · '+l.dev.split(' · ')[0]:'')}
+ function permBox(p,attr){var k=lvk(p);
+  return '<div class="ust">مستوى الصلاحية</div><div class="lvs">'+[['none','اطلاع فقط'],['exp','تسجيل صرف'],['all','كاملة'],['cus','مخصّصة']].map(function(x){return '<button '+attr+' data-lv="'+x[0]+'"'+(k===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
+   '<div class="vnote">'+LVN[k]+'</div><div class="ust">تفاصيل الصلاحيات</div><div class="pbx">'+
+   '<div class="pr"><span>🤝 إضافة عهدة</span>'+tg(p.cust,attr+' data-k="cust"')+'</div>'+
+   '<div class="pr"><span>🧾 تسجيل صرف <small>بفاتورة أو بدون فاتورة</small></span>'+tg(p.exp,attr+' data-k="exp"')+'</div>'+
+   '<div class="pr"><span>✏️ تعديل السجلات وحذفها</span>'+tg(p.edit,attr+' data-k="edit"')+'</div></div>'}
+ var SHOWP={};
  function users(){
   if(!U){B.innerHTML='<div class="empty">جارٍ التحميل…</div>';return}
   var h='';
-  if(NEW){h+='<div class="uc op nu"><div class="nuh">➕ مستخدم جديد</div><div class="ub"><div class="fl"><label>الاسم اللي يطلع في الترحيب</label><input id="nuN" maxlength="30" placeholder="مثال: مهندس خالد" value="'+e(NEW.name)+'"></div>'+
-   '<div class="fl"><label>رسالة الترحيب</label><input id="nuW" maxlength="40" placeholder="مرحباً" value="'+e(NEW.wel||'')+'"></div>'+
-   '<div class="wpv"><span class="wl">تطلع له كذا عند الدخول</span><div class="wbx"><small id="wpS">'+e(NEW.wel||'مرحباً')+'</small><b id="wpN">'+e(NEW.name||'اسم المستخدم')+'</b></div></div>'+'<div class="fl"><label>الرقم السري (4 إلى 8 أرقام)</label><input id="nuP" inputmode="numeric" maxlength="8" value="'+e(NEW.pin)+'"></div>'+
-   '<div class="vw"><div><b>⭐ جميع الصلاحيات</b><small>يضيف ويعدّل ويحذف كل شي</small></div>'+tg(NEW.p.all,'data-n="all"')+'</div>'+
-   '<div><div class="pr"><span>🤝 إضافة عهدة</span>'+tg(NEW.p.cust,'data-n="cust"')+'</div><div class="pr"><span>🧾 إضافة صرف <small>بفاتورة وبدون فاتورة</small></span>'+tg(NEW.p.exp,'data-n="exp"')+'</div><div class="pr"><span>✏️ تعديل وحذف</span>'+tg(NEW.p.edit,'data-n="edit"')+'</div></div>'+
-   '<div class="vnote">لو كل الخيارات مقفلة، يصير الحساب <b>عرض وتجربة فقط</b></div><div class="aer" id="er_new"></div>'+
-   '<div class="nbt"><button class="sm" id="nuS">✓ إضافة المستخدم</button><button class="sm gh" id="nuX">إلغاء</button></div></div></div>'}
-  else h+='<button class="addu" id="nuO">➕ إضافة مستخدم جديد</button>';
+  if(NEW){h+='<div class="uc op nu"><div class="nuh">➕ إضافة مستخدم</div><div class="ub"><div class="fl"><label>اسم المستخدم</label><input id="nuN" maxlength="30" placeholder="مثال: مهندس خالد" value="'+e(NEW.name)+'"></div>'+
+   '<div class="fl"><label>الرقم السري (من 4 إلى 8 أرقام)</label><input id="nuP" inputmode="numeric" maxlength="8" value="'+e(NEW.pin)+'"></div>'+
+   '<div>'+permBox(NEW.p,'data-n="1"')+'</div><div class="aer" id="er_new"></div>'+
+   '<div class="nbt"><button class="sm" id="nuS">✓ حفظ المستخدم</button><button class="sm gh" id="nuX">إلغاء</button></div></div></div>'}
+  else h+='<button class="addu" id="nuO">➕ إضافة مستخدم</button>';
   U.forEach(function(u){var op=OPN===u.id,ini=u.name.replace(/^مهندس\s+/,'').charAt(0);
-   var sub=u.admin?'كل الصلاحيات':'';var ls=u.last?('آخر دخول '+u.last.t+(u.last.dev?' · '+u.last.dev:'')):'ما دخل بعد';sub=(sub?sub+' · ':'')+ls;
-   h+='<div class="uc'+(op?' op':'')+'"><div class="uh" data-o="'+u.id+'"><span class="av" style="background:'+col(u.id)+'">'+e(ini)+'</span><div class="un"><b>'+e(u.name)+'</b><small>'+e(sub)+'</small></div>'+badge(u)+(u.admin?'':tg(u.active,'data-u="'+u.id+'" data-k="active"'))+'</div>';
-   if(op){var p=u.p;
-    h+='<div class="ub"><div class="pinr" id="pr_'+u.id+'"><span class="k">الرقم السري</span><b>'+e(u.pin)+'</b><button class="sm" data-pin="'+u.id+'">تغيير</button></div>';
-    h+='<div class="pinr wr" id="wr_'+u.id+'"><span class="k">رسالة الترحيب</span><b>'+e(u.wel||'مرحباً')+'</b><button class="sm" data-wel="'+u.id+'">تعديل</button></div>';
-    if(!u.admin){
-     h+='<div class="vw"><div><b>⭐ جميع الصلاحيات</b><small>يضيف ويعدّل ويحذف كل شي</small></div>'+tg(p.all,'data-u="'+u.id+'" data-k="all"')+'</div>';
-     h+='<div><div class="pr"><span>🤝 إضافة عهدة</span>'+tg(p.cust,'data-u="'+u.id+'" data-k="cust"')+'</div><div class="pr"><span>🧾 إضافة صرف <small>بفاتورة وبدون فاتورة</small></span>'+tg(p.exp,'data-u="'+u.id+'" data-k="exp"')+'</div><div class="pr"><span>✏️ تعديل وحذف</span>'+tg(p.edit,'data-u="'+u.id+'" data-k="edit"')+'</div></div>';
-     h+='<div class="vnote">لو كل الخيارات مقفلة، يصير الحساب <b>عرض وتجربة فقط</b>: يجرب كل الأزرار بدون ما يحفظ شي</div>';
-    } else h+='<div class="vnote">حساب صاحب اللوحة: كل الصلاحيات دايماً</div>';
-    if(!u.admin)h+='<button class="delu" data-del="'+u.id+'">'+(DELA===u.id?'⚠️ اضغط مرة ثانية لتأكيد حذف '+e(u.name):'🗑 حذف المستخدم')+'</button>';
+   var sub=(u.admin?'مدير النظام · ':'')+lastS(u.last);
+   h+='<div class="uc'+(op?' op':'')+(u.active||u.admin?'':' sus')+'"><div class="uh" data-o="'+u.id+'"><span class="av" style="background:'+col(u.id)+'">'+e(ini)+'</span><div class="un"><b>'+e(u.name)+'</b><small>'+e(sub)+'</small>'+chips(u)+'</div>'+(u.admin?'':tg(u.active,'data-u="'+u.id+'" data-k="active" aria-label="تفعيل الحساب"'))+'</div>';
+   if(op){
+    h+='<div class="ub">';
+    if(!u.admin)h+=permBox(u.p,'data-u="'+u.id+'"');
+    else h+='<div class="vnote">حساب مدير النظام بصلاحيات كاملة دائماً.</div>';
+    h+='<div class="ust">بيانات الدخول</div><div class="pinr" id="pr_'+u.id+'"><span class="k">الرقم السري</span><b>'+(SHOWP[u.id]?e(u.pin):'••••••')+'</b><button class="sm gh eye" data-eye="'+u.id+'" aria-label="إظهار الرقم السري">'+(SHOWP[u.id]?'🙈':'👁')+'</button><button class="sm" data-pin="'+u.id+'">تغيير</button></div>';
+    if(!u.admin)h+='<button class="delu" data-del="'+u.id+'">'+(DELA===u.id?'⚠️ اضغط مرة أخرى لتأكيد حذف '+e(u.name):'🗑 حذف المستخدم')+'</button>';
     h+='<div class="aer" id="er_'+u.id+'"></div></div>'}
    h+='</div>'});
-  h+='<div class="hint">الصلاحيات يتحقق منها السيرفر مع كل عملية</div>';
+  h+='<div class="hint">يتحقق النظام من الصلاحيات عند تنفيذ كل عملية</div>';
   B.innerHTML=h;
   if($a('nuO'))$a('nuO').onclick=function(){NEW={name:'',pin:String(100000+Math.floor(Math.random()*900000)),p:{all:false,cust:false,exp:false,edit:false}};OPN=null;users();setTimeout(function(){$a('nuN').focus()},50)};
   if(NEW){$a('nuX').onclick=function(){NEW=null;users()};
-   var wp=function(){$a('wpS').textContent=$a('nuW').value.trim()||'مرحباً';$a('wpN').textContent=$a('nuN').value.trim()||'اسم المستخدم'};$a('nuW').oninput=wp;$a('nuN').oninput=wp;
-   B.querySelectorAll('.tg[data-n]').forEach(function(x){x.onclick=function(){NEW.name=$a('nuN').value;NEW.pin=$a('nuP').value;NEW.wel=$a('nuW').value;var k=x.dataset.n,on=!x.classList.contains('on');if(k==='all'){NEW.p={all:on,cust:on,exp:on,edit:on}}else{NEW.p[k]=on;NEW.p.all=NEW.p.cust&&NEW.p.exp&&NEW.p.edit}users()}});
+   var keep=function(){NEW.name=$a('nuN').value;NEW.pin=$a('nuP').value};
+   B.querySelectorAll('[data-n][data-lv]').forEach(function(x){x.onclick=function(){keep();var k=x.dataset.lv;if(k==='cus')return;var v=LV[k];NEW.p={all:v.all,cust:v.cust,exp:v.exp,edit:v.edit};users()}});
+   B.querySelectorAll('.tg[data-n]').forEach(function(x){x.onclick=function(){keep();var k=x.dataset.k;NEW.p[k]=!x.classList.contains('on');NEW.p.all=NEW.p.cust&&NEW.p.exp&&NEW.p.edit;users()}});
    $a('nuS').onclick=function(){var nm=$a('nuN').value.trim(),pn=$a('nuP').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).trim(),er=$a('er_new');
-    if(!nm){er.textContent='اكتب اسم المستخدم';return}if(!/^\d{4,8}$/.test(pn)){er.textContent='الرقم السري لازم يكون من 4 إلى 8 أرقام';return}
+    if(!nm){er.textContent='اكتب اسم المستخدم';return}if(!/^\d{4,8}$/.test(pn)){er.textContent='الرقم السري يجب أن يكون من 4 إلى 8 أرقام';return}
     if(BUSYA)return;BUSYA=true;this.disabled=true;var bt=this;
-    run('aAddUser',{name:nm,pin:pn,p:NEW.p,wel:$a('nuW').value.trim()}).then(function(r){BUSYA=false;U=r;NEW=null;toast('✓ تمت إضافة '+nm);users()}).catch(function(x){BUSYA=false;bt.disabled=false;er.textContent=x.message})}}
+    run('aAddUser',{name:nm,pin:pn,p:NEW.p}).then(function(r){BUSYA=false;U=r;NEW=null;toast('✓ تمت إضافة '+nm);users()}).catch(function(x){BUSYA=false;bt.disabled=false;er.textContent=x.message})}}
   B.querySelectorAll('[data-del]').forEach(function(x){x.onclick=function(ev){ev.stopPropagation();var id=x.dataset.del;
    if(DELA!==id){DELA=id;users();setTimeout(function(){if(DELA===id){DELA=null;users()}},6000);return}
    DELA=null;if(BUSYA)return;BUSYA=true;x.disabled=true;
    run('aDelUser',id).then(function(r){BUSYA=false;U=r;OPN=null;toast('🗑 تم حذف المستخدم');users()}).catch(function(z){BUSYA=false;x.disabled=false;var er=$a('er_'+id);if(er)er.textContent=z.message})}});
-  B.querySelectorAll('.uh').forEach(function(x){x.onclick=function(ev){if(ev.target.closest('.tg'))return;OPN=OPN===x.dataset.o?null:x.dataset.o;users();if(OPN){var c=B.querySelector('.uc.op');if(c)setTimeout(function(){var S=$a('admS'),r=c.getBoundingClientRect(),sr=S.getBoundingClientRect();if(r.bottom>sr.bottom-12)S.scrollTop+=r.bottom-sr.bottom+24},30)}}});
+  B.querySelectorAll('.uh').forEach(function(x){x.onclick=function(ev){if(ev.target.closest('.tg'))return;OPN=OPN===x.dataset.o?null:x.dataset.o;users();if(OPN){var c=B.querySelector('.uc.op');if(c)setTimeout(function(){var S=$a('admS'),r=c.getBoundingClientRect(),sr=S.getBoundingClientRect();if(r.bottom>sr.bottom-12)S.scrollTop+=Math.min(r.bottom-sr.bottom+24,r.top-sr.top-8)},30)}}});
   B.querySelectorAll('.tg[data-u]').forEach(function(x){x.onclick=function(ev){ev.stopPropagation();var id=x.dataset.u,k=x.dataset.k,on=!x.classList.contains('on'),pt={};
    if(k==='active')pt.active=on;else{pt.p={};pt.p[k]=on}save(id,pt,x)}});
-  B.querySelectorAll('[data-wel]').forEach(function(x){x.onclick=function(){var id=x.dataset.wel,r=document.getElementById('wr_'+id),u0=U.filter(function(z){return z.id===id})[0]||{};
-   r.innerHTML='<span class="k">رسالة الترحيب</span><input id="nw_'+id+'" maxlength="40" placeholder="مرحباً" autocomplete="off"><button class="sm" id="okw_'+id+'">حفظ</button><button class="sm gh" id="cxw_'+id+'">إلغاء</button>';
-   var I=document.getElementById('nw_'+id);I.value=u0.wel||'';I.focus();document.getElementById('cxw_'+id).onclick=users;
-   document.getElementById('okw_'+id).onclick=function(){save(id,{wel:I.value.trim()},this)}}});
+  B.querySelectorAll('[data-u][data-lv]').forEach(function(x){x.onclick=function(){var k=x.dataset.lv;if(k==='cus'||x.classList.contains('on'))return;var v=LV[k];save(x.dataset.u,{p:{all:v.all,cust:v.cust,exp:v.exp,edit:v.edit}},x)}});
+  B.querySelectorAll('[data-eye]').forEach(function(x){x.onclick=function(){SHOWP[x.dataset.eye]=!SHOWP[x.dataset.eye];users()}});
   B.querySelectorAll('[data-pin]').forEach(function(x){x.onclick=function(){var id=x.dataset.pin,r=document.getElementById('pr_'+id);
    r.innerHTML='<span class="k">رقم سري جديد</span><input id="np_'+id+'" inputmode="numeric" maxlength="8" autocomplete="off"><button class="sm" id="ok_'+id+'">حفظ</button><button class="sm gh" id="cx_'+id+'">إلغاء</button>';
    var I=document.getElementById('np_'+id);I.focus();document.getElementById('cx_'+id).onclick=users;
-   document.getElementById('ok_'+id).onclick=function(){var v=I.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).trim();if(!/^\d{4,8}$/.test(v)){document.getElementById('er_'+id).textContent='الرقم السري لازم يكون من 4 إلى 8 أرقام';return}save(id,{pin:v},this)}}});
+   document.getElementById('ok_'+id).onclick=function(){var v=I.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).trim();if(!/^\d{4,8}$/.test(v)){document.getElementById('er_'+id).textContent='الرقم السري يجب أن يكون من 4 إلى 8 أرقام';return}save(id,{pin:v},this)}}});
  }
  function save(id,pt,el){if(BUSYA)return;BUSYA=true;if(el)el.disabled=true;
   run('aSaveUser',id,pt).then(function(r){U=r;BUSYA=false;
    if(pt.pin){var me=U.filter(function(u){return u.admin})[0];if(me&&me.id===id){PIN=pt.pin;try{localStorage.setItem('daftarPin',PIN)}catch(e){}}toast('✓ تم تغيير الرقم السري')}
    users()}).catch(function(x){BUSYA=false;if(el)el.disabled=false;var er=document.getElementById('er_'+id);if(er)er.textContent=x.message;else toast('⚠️ '+x.message)})}
  function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+ var LT='in',FO='all';
  function rep(){
   if(!LG){B.innerHTML='<div class="empty">جارٍ التحميل…</div>';return}
   var now=new Date(),td=ymd(now),yd=ymd(new Date(now.getTime()-864e5)),wk=ymd(new Date(now.getTime()-6*864e5));
-  var ADM=/^(لوحة التحكم|إضافة مستخدم|حذف مستخدم|تغيير رقم سري|إيقاف حساب|تفعيل حساب|تعديل صلاحيات|تعديل رسالة الترحيب)$/;
-  var kind=function(r){return r.act==='دخول'?'in':ADM.test(r.act)?'adm':'op'};
+  var ADM=/^(لوحة التحكم|إضافة مستخدم|حذف مستخدم|تغيير رقم سري|تغيير الرقم السري|إيقاف حساب|تفعيل حساب|تعديل صلاحيات|تعديل رسالة الترحيب)$/;
+  var isIn=function(r){return r.act==='دخول'||r.act==='محاولة دخول مرفوضة'};
+  var ok=function(r){return !/مرفوضة/.test(r.act)};
+  var amt=function(r){var m=/([\d,]+(?:\.\d+)?)\s*د\.ك/.exec(r.det||'');return m?+m[1].replace(/,/g,''):0};
+  var typ=function(r){if(/مرفوضة$/.test(r.act))return 'rej';if(ADM.test(r.act))return 'adm';if(/^صرف/.test(r.act))return 'exp';if(r.act==='استلام عهدة')return 'cust';if(r.act==='تعديل'||r.act==='حذف')return 'ed';return 'oth'};
   var R0=LG.filter(function(r){if(FU!=='all'&&r.id!==FU)return false;if(FD==='today')return r.d===td;if(FD==='yest')return r.d===yd;if(FD==='week')return r.d>=wk;return true});
-  var R=R0.filter(function(r){return FT==='all'||kind(r)===FT});
-  var nl=0,na=0,nb=0,dv={},us={};R0.forEach(function(r){if(r.act==='دخول'){nl++;us[r.id]=1}else if(/مرفوضة/.test(r.act))nb++;else if(!ADM.test(r.act))na++;if(r.dev)dv[r.dev]=1});
-  var names=[['all','الكل']];(U||[]).forEach(function(u){names.push([u.id,u.name])});
-  var h='<div class="chips">'+names.map(function(n){return '<button data-fu="'+n[0]+'"'+(FU===n[0]?' class="on"':'')+'>'+e(n[1])+'</button>'}).join('')+'</div>';
+  var RI=R0.filter(isIn),RO=R0.filter(function(r){return !isIn(r)});
+  var names=[['all','جميع المستخدمين']];(U||[]).forEach(function(u){names.push([u.id,u.name])});
+  var h='<div class="lts"><button data-lt="in"'+(LT==='in'?' class="on"':'')+'>🔑 سجل الدخول</button><button data-lt="op"'+(LT==='op'?' class="on"':'')+'>📋 سجل العمليات</button></div>';
+  h+='<div class="chips">'+names.map(function(n){return '<button data-fu="'+n[0]+'"'+(FU===n[0]?' class="on"':'')+'>'+e(n[1])+'</button>'}).join('')+'</div>';
   h+='<div class="chips d">'+[['today','اليوم'],['yest','أمس'],['week','آخر 7 أيام'],['all','الكل']].map(function(n){return '<button data-fd="'+n[0]+'"'+(FD===n[0]?' class="on"':'')+'>'+n[1]+'</button>'}).join('')+'</div>';
-  h+='<div class="chips t">'+[['all','الكل'],['in','👋 دخول'],['op','🧾 عمليات'],['adm','⚙️ لوحة التحكم']].map(function(n){return '<button data-ft="'+n[0]+'"'+(FT===n[0]?' class="on"':'')+'>'+n[1]+'</button>'}).join('')+'</div>';
-  h+='<div class="st"><div><b>'+nl+'</b><small>دخول</small></div><div><b>'+Object.keys(us).length+'</b><small>مستخدمين</small></div><div><b>'+na+'</b><small>عمليات</small></div><div class="r"><b>'+nb+'</b><small>مرفوضة</small></div><div><b>'+Object.keys(dv).length+'</b><small>أجهزة</small></div></div>';
+  var R,unit;
+  if(LT==='in'){R=RI;unit='سجل';var nl=0,nb=0,dv={},us={};RI.forEach(function(r){if(ok(r)){nl++;us[r.id]=1}else nb++;if(r.dev)dv[r.dev]=1});
+   h+='<div class="st"><div><b>'+nl+'</b><small>مرات الدخول</small></div><div><b>'+Object.keys(us).length+'</b><small>المستخدمون</small></div><div class="r"><b>'+nb+'</b><small>مرفوضة</small></div><div><b>'+Object.keys(dv).length+'</b><small>الأجهزة</small></div></div>'}
+  else{h+='<div class="chips t">'+[['all','جميع العمليات'],['exp','🧾 الصرف'],['cust','🤝 العهد'],['ed','✏️ التعديل والحذف'],['adm','⚙️ الإدارة']].map(function(n){return '<button data-fo="'+n[0]+'"'+(FO===n[0]?' class="on"':'')+'>'+n[1]+'</button>'}).join('')+'</div>';
+   R=RO.filter(function(r){var t=typ(r);return FO==='all'||t===FO});unit='عملية';
+   var ne=0,sp=0,nc=0,na=0;RO.forEach(function(r){var t=typ(r);if(t==='rej')return;ne++;if(t==='exp')sp+=amt(r);if(t==='cust')nc++;if(t==='adm')na++});
+   h+='<div class="st"><div><b>'+ne+'</b><small>العمليات</small></div><div><b class="sm3">'+sp.toFixed(3)+'</b><small>إجمالي الصرف</small></div><div><b>'+nc+'</b><small>عهد جديدة</small></div><div><b>'+na+'</b><small>إجراءات إدارية</small></div></div>'}
   var FL={today:'اليوم',yest:'أمس',week:'آخر 7 أيام',all:'كل الفترات'}[FD];
-  h+='<div class="lgh"><span>'+FL+(FU!=='all'?' · '+e(((U||[]).filter(function(u){return u.id===FU})[0]||{}).name||''):'')+'</span><span class="r"><button class="lgtop" id="admLgT">⬆ للأعلى</button><b>'+R.length+' حركة</b></span></div>';
+  h+='<div class="lgh"><span>'+FL+(FU!=='all'?' · '+e(((U||[]).filter(function(u){return u.id===FU})[0]||{}).name||''):'')+'</span><span class="r"><button class="lgtop" id="admLgT">⬆ للأعلى</button><b>'+R.length+' '+(R.length===1?unit:unit==='سجل'?'سجلات':'عمليات')+'</b></span></div>';
   h+='<div class="lgw" id="admLgW"><div class="lgbox" id="admLgB">';
-  if(!R.length)h+='<div class="empty">لا توجد حركات في هذي الفترة</div>';
-  var lastD='';R.forEach(function(r){if(r.d!==lastD){lastD=r.d;var p=r.d.split('-');h+='<div class="day">'+(r.d===td?'اليوم · ':r.d===yd?'أمس · ':'')+p[2]+'/'+p[1]+'/'+p[0]+'</div>'}
-   var bl=/مرفوضة/.test(r.act),k=kind(r),cls=bl?'blk':k==='in'?'elg':r.act==='إضافة مستخدم'?'ad':r.act==='حذف مستخدم'||r.act==='إيقاف حساب'?'rm':k==='adm'?'cp':'x';
-   var IC2={'دخول':'👋','حذف':'🗑','تعديل':'✏️','استلام عهدة':'🤝','لوحة التحكم':'⚙️','إضافة مستخدم':'➕','حذف مستخدم':'🗑','تغيير رقم سري':'🔒','إيقاف حساب':'⛔','تفعيل حساب':'✅','تعديل صلاحيات':'🛡️','تعديل رسالة الترحيب':'💬'};
-   var ic=bl?'⛔':(IC2[r.act]||'🧾');
-   var c=col(r.id),det='';
-   if(k==='in')det='<div class="wel">«'+e(r.det||('مرحباً '+r.name))+'»</div>';
-   else if(r.det)det='<div class="det">'+e(r.det)+'</div>';
-   h+='<div class="ev '+cls+'"><div class="evt">'+e(r.t)+'</div><div class="evb"><div class="evh"><span>'+ic+'</span><b>'+e(r.act)+'</b><span class="who" style="color:'+c+';background:'+c+'1a">'+(k==='adm'?'بواسطة ':'')+e(r.name)+'</span></div>'+det+(r.dev?'<div class="meta">📱 '+e(r.dev)+'</div>':'')+'</div></div>'});
+  if(!R.length)h+='<div class="empty">لا توجد '+(LT==='in'?'سجلات دخول':'عمليات')+' في هذه الفترة</div>';
+  var row=function(r,ti,sb,bd,bc){var anon=!r.name,ini=anon?'؟':r.name.replace(/^مهندس\s+/,'').charAt(0);
+   return '<div class="lr"><span class="tm">'+e(r.t)+'</span><span class="av" style="background:'+(anon?'#9A978F':col(r.id))+'">'+e(ini)+'</span><div class="tx"><b>'+ti+'</b><small>'+sb+'</small></div><span class="bd '+bc+'">'+bd+'</span></div>'};
+  var lastD='',grp='';
+  R.forEach(function(r){if(r.d!==lastD){if(grp)h+='</div>';lastD=r.d;var p=r.d.split('-');h+='<div class="day">'+(r.d===td?'اليوم · ':r.d===yd?'أمس · ':'')+p[2]+'/'+p[1]+'/'+p[0]+'</div><div class="lst">';grp=1}
+   var dev=r.dev?'📱 '+e(r.dev):'';
+   if(LT==='in'){if(ok(r))h+=row(r,e(r.name),dev,'دخول ناجح','ok');else h+=row(r,e(r.name||'مستخدم غير معروف'),dev,/موقوف/.test(r.det)?'الحساب موقوف':'رقم سري خاطئ','no');return}
+   var t=typ(r),d=String(r.det||'');if(t==='adm'||t==='rej')d=d.replace(/جميع الصلاحيات/g,'صلاحيات كاملة').replace(/إضافة صرف/g,'تسجيل صرف').replace(/عرض وتجربة فقط|حساب عرض فقط/g,'اطلاع فقط').replace(/تعديل وحذف/g,'تعديل السجلات وحذفها').replace(/الصلاحيات:/g,'الصلاحية:');
+   var ps=d.split(' · ').filter(function(x){return !/^«.*»$/.test(x)||t!=='adm'||/^تعديل صلاحيات$/.test(r.act)}),nm=e(r.name),ti,sb;
+   if(t==='exp'){var a=amt(r);ti=e(r.act)+(a?': '+a.toFixed(3)+' د.ك':'');sb=nm+' · '+e(ps.filter(function(x){return !/د\.ك/.test(x)}).join(' · '))}
+   else if(t==='cust'){var a2=amt(r),cn=(/عهدة\s*(\d+)/.exec(d)||[])[1];ti='إضافة عهدة'+(cn?' '+cn:'')+(a2?': '+a2.toFixed(3)+' د.ك':'');sb=nm}
+   else if(t==='ed'){ti=r.act==='حذف'?'حذف سجل':'تعديل سجل';sb=nm+(d?' · '+e(d):'')}
+   else if(t==='adm'){var A2={'تغيير رقم سري':'تغيير الرقم السري','لوحة التحكم':'فتح لوحة التحكم'};ti=e(A2[r.act]||r.act)+(r.act!=='لوحة التحكم'&&ps[0]?': '+e(ps[0]):'');sb='بواسطة '+nm+(ps.length>1?' · '+e(ps.slice(1).join(' · ')):'')}
+   else if(t==='rej'){ti=e(r.act.replace(/\s*·\s*مرفوضة$/,'').replace('استلام عهدة','إضافة عهدة'));sb=nm+(d?' · '+e(d):'')}
+   else{ti=e(r.act);sb=nm+(d?' · '+e(d):'')}
+   if(dev&&t!=='exp')sb+=' · '+dev;
+   var BD={exp:['صرف','ex'],cust:['عهدة','cu'],ed:[r.act==='حذف'?'حذف':'تعديل','ed'],adm:['إدارة','ad'],rej:['مرفوضة','no'],oth:['عملية','ex']}[t];
+   h+=row(r,ti,sb,BD[0],BD[1])});
+  if(grp)h+='</div>';
   h+='</div></div>';
   B.innerHTML=h;fitLog();
+  B.querySelectorAll('[data-lt]').forEach(function(x){x.onclick=function(){LT=x.dataset.lt;rep()}});
   B.querySelectorAll('[data-fu]').forEach(function(x){x.onclick=function(){FU=x.dataset.fu;rep()}});
   B.querySelectorAll('[data-fd]').forEach(function(x){x.onclick=function(){FD=x.dataset.fd;rep()}});
-  B.querySelectorAll('[data-ft]').forEach(function(x){x.onclick=function(){FT=x.dataset.ft;rep()}});
+  B.querySelectorAll('[data-fo]').forEach(function(x){x.onclick=function(){FO=x.dataset.fo;rep()}});
  }
  function fitLog(){var S=$a('admS'),b=$a('admLgB'),w=$a('admLgW');if(!S||!b||TAB!=='r')return;S.scrollTop=0;
   var cs=getComputedStyle(S),pb=parseFloat(cs.paddingBottom)||0;b.style.height='';var hh=S.getBoundingClientRect().bottom-b.getBoundingClientRect().top-pb-1;
