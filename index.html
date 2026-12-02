@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1610">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1745">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -769,14 +769,13 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 
 /* ===== التصنيفات: أيقونات + بار الفلتر B1 ===== */
 .ci{display:inline-block;height:1.55em;width:1.95em;object-fit:contain;vertical-align:-.45em;margin-inline-end:5px}
-.cfb{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 6px 8px;margin:0 0 4px;position:relative;-webkit-overflow-scrolling:touch}
+.cfb{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:7px 6px 5px;margin:0 0 2px;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain}
 .cfb::-webkit-scrollbar{display:none}.cfb[hidden]{display:none}
-.cfb .k{flex:none;width:84px;height:84px;border-radius:16px;background:#fff;border:1.5px solid #ECE9E2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;font-family:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
-.cfb .k img{height:34px;width:44px;object-fit:contain}
-.cfb .k b{font-size:11.5px;font-weight:700;color:#3F3E3A;white-space:nowrap;line-height:1.2}
-.cfb .k i{position:absolute;top:-6px;left:-6px;font-style:normal;min-width:20px;height:20px;border-radius:10px;border:2px solid #F2F1EE;box-sizing:border-box;background:#F1EEE8;color:#77756F;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;line-height:1}
-.cfb .k.on{border-color:#E8742A;background:#FFF6EF;box-shadow:0 0 0 3px rgba(232,116,42,.12)}.cfb .k.on b{color:#B4531A}.cfb .k.on i{background:#E8742A;color:#fff}
-@media(max-width:360px){.cfb .k{width:76px;height:78px}.cfb .k img{height:30px;width:34px}.cfb .k b{font-size:11px}}
+.cfb .k{flex:none;min-width:50px;height:44px;padding:0 8px;border-radius:10px;background:#fff;border:1.5px solid #ECE9E2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s;touch-action:pan-x}
+.cfb .k img{height:18px;width:24px;object-fit:contain;pointer-events:none}
+.cfb .k b{font-size:10px;font-weight:700;color:#3F3E3A;white-space:nowrap;line-height:1.15}
+.cfb .k i{position:absolute;top:-6px;left:-6px;font-style:normal;min-width:15px;height:15px;border-radius:8px;border:1.5px solid #F2F1EE;box-sizing:border-box;background:#F1EEE8;color:#77756F;font-size:8.5px;font-weight:800;display:grid;place-items:center;padding:0 3px;line-height:1}
+.cfb .k.on{border-color:#E8742A;background:#FFF6EF;box-shadow:0 0 0 2px rgba(232,116,42,.12)}.cfb .k.on b{color:#B4531A}.cfb .k.on i{background:#E8742A;color:#fff}
 #pdfR .ci{height:18px;width:24px;vertical-align:-4px}
 #pdfR .fl{font-size:13px;color:#B4531A!important;font-weight:700}#pdfR .fl b{color:#1D1D1B}
 </style></head><body>
@@ -1057,10 +1056,10 @@ return {
 LGN.start(!!PIN);
 if(PIN){try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd){D=JSON.parse(cd);draw();$('upd').textContent='جارٍ التحديث…'}}catch(e){}load()}
 </script><script>document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<350&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(e.target.click)e.target.click()}_lt=n},{passive:false});</script><script>/* منع السحب المطاطي في iOS: الجدول ما يطلع فراغ فوق ولا تحت */
-(function(){var sy=0;
-function sc(el){while(el&&el!==document.body){if(el.id==='list'||el.classList&&(el.classList.contains('sh')||el.classList.contains('dd')))return el;el=el.parentNode}return null}
-document.addEventListener('touchstart',function(e){sy=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHeight<=500)return;var el=sc(e.target);if(!el){e.preventDefault();return}
+(function(){var sy=0,sx=0;
+function sc(el){while(el&&el!==document.body){if(el.id==='cfb')return 'X';if(el.id==='list'||el.classList&&(el.classList.contains('sh')||el.classList.contains('dd')))return el;el=el.parentNode}return null}
+document.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHeight<=500)return;var el=sc(e.target);if(el==='X'){if(Math.abs(e.touches[0].clientX-sx)<Math.abs(e.touches[0].clientY-sy))e.preventDefault();return}if(!el){e.preventDefault();return}
  var y=e.touches[0].clientY,down=y>sy;
  if(el.scrollHeight<=el.clientHeight+1){e.preventDefault();return}
  if(down&&el.scrollTop<=0)e.preventDefault();
