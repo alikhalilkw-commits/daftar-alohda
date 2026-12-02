@@ -385,6 +385,17 @@ select.in{-webkit-appearance:none;appearance:none;min-height:46px;background:#ff
  .ib{width:26px!important;height:26px!important;font-size:12px!important}
 }
 
+.pdfbt{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#E4E1DA);background:#fff;border-radius:20px;padding:2px 10px;font:800 11px Cairo,sans-serif;color:#B4531A;margin-inline-start:auto;margin-inline-end:8px;cursor:pointer;line-height:1.6;flex:none}
+.pdfbt svg{width:14px;height:14px}
+#pdfW{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(245,243,238,.92)}
+#pdfW.on{display:flex}#pdfW div{display:flex;align-items:center;gap:10px;font:800 14px Cairo,sans-serif;color:#1D1D1B;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+#pdfW .sp{width:18px;height:18px;border:3px solid #F5C9A8;border-top-color:#E8742A;border-radius:50%;animation:pdfs .8s linear infinite}
+@keyframes pdfs{to{transform:rotate(360deg)}}
+html.pdfx,html.pdfx body{overflow:visible!important;height:auto!important}
+html.pdfx .wrap{position:static!important;height:auto!important;transform:none!important;width:auto!important}
+html.pdfx .pad{display:block!important;height:auto!important}
+html.pdfx .pad>.list,html.pdfx #list{overflow:visible!important;max-height:none!important;height:auto!important}
+html.pdfx *{letter-spacing:normal!important;box-shadow:none!important;text-shadow:none!important}html.pdfx .swb{display:none!important}html.pdfx .swp .row{transform:none!important}
 /* التنبيه فوق على الجوال حتى ما يغطي أزرار آخر صف */
 @media (max-width:699px),(any-pointer:coarse){.toast{bottom:auto!important;top:calc(env(safe-area-inset-top) + 10px)}}
 body:has(.ov.on) .toast{bottom:auto;top:16px}
@@ -1271,4 +1282,41 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
 })();
 
 
+</script><script>/* ===== تصدير الشاشة مع الجدول كامل PDF ===== */
+(function(){
+ var LIBS=['lib/html2canvas.min.js','lib/jspdf.umd.min.js'];
+ function ld(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=function(){no(new Error('تعذّر تحميل أداة PDF، تأكد من الاتصال بالإنترنت'))};document.head.appendChild(s)})}
+ function libs(){if(window.html2canvas&&window.jspdf)return Promise.resolve();return ld(LIBS[0]).then(function(){return ld(LIBS[1])})}
+ var B=document.createElement('button');B.className='pdfbt';B.id='pdfB';B.type='button';B.setAttribute('aria-label','حفظ الشاشة PDF');
+ B.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span>PDF</span>';
+ var u=document.getElementById('upd');u.parentNode.insertBefore(B,u);
+ var W=document.createElement('div');W.id='pdfW';W.innerHTML='<div><span class="sp"></span>جارٍ تجهيز ملف PDF…</div>';document.body.appendChild(W);
+ var busy=false;
+ function fname(){var n=new Date(),d=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);var k=(window.D&&D.all)?'إجمالي_العهد':'عهدة_'+((window.D&&D.n)||'');return 'دفتر_العهدة_'+k+'_'+d+'.pdf'}
+ B.onclick=function(){
+  if(busy)return;if(!window.D){toast('انتظر تحميل البيانات');return}
+  busy=true;W.classList.add('on');var H=document.documentElement;
+  libs().then(function(){
+   H.classList.add('pdfx');var el=document.querySelector('.wrap');
+   return new Promise(function(r){setTimeout(r,120)}).then(function(){
+    var w=el.scrollWidth,h=el.scrollHeight;
+    return html2canvas(el,{scale:2,backgroundColor:getComputedStyle(document.body).backgroundColor||'#F5F3EE',useCORS:true,logging:false,width:w,height:h,windowWidth:document.documentElement.clientWidth,windowHeight:h,scrollX:0,scrollY:0,
+     ignoreElements:function(x){return x.id==='pdfW'||x.id==='pdfB'||x.id==='toast'}})
+   })
+  }).then(function(cv){
+   H.classList.remove('pdfx');
+   var J=window.jspdf.jsPDF,pw=595.28,ph=cv.height*pw/cv.width,MAX=14000,pdf=null,y=0,pxPer=cv.width/pw;
+   while(y<ph-0.5){var sh=Math.min(MAX,ph-y),c=document.createElement('canvas');c.width=cv.width;c.height=Math.round(sh*pxPer);
+    c.getContext('2d').drawImage(cv,0,Math.round(y*pxPer),cv.width,c.height,0,0,cv.width,c.height);
+    if(!pdf)pdf=new J({unit:'pt',format:[pw,sh],orientation:'portrait',compress:true});else pdf.addPage([pw,sh],'portrait');
+    pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,pw,sh);y+=sh}
+   var nm=fname(),blob=pdf.output('blob'),f=null;
+   try{f=new File([blob],nm,{type:'application/pdf'})}catch(e){}
+   if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){
+    return navigator.share({files:[f],title:nm}).catch(function(e){if(e&&e.name!=='AbortError')throw e})}
+   var a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);toast('✓ تم حفظ ملف PDF');
+  }).catch(function(e){H.classList.remove('pdfx');toast(e&&e.message?e.message:'تعذّر إنشاء ملف PDF')}).then(function(){busy=false;W.classList.remove('on')});
+ };
+})();
 </script></body></html>
+
