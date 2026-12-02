@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1432">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1610">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -766,6 +766,19 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 #ivw .ivi #ivS{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
+
+/* ===== التصنيفات: أيقونات + بار الفلتر B1 ===== */
+.ci{display:inline-block;height:1.55em;width:1.95em;object-fit:contain;vertical-align:-.45em;margin-inline-end:5px}
+.cfb{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:8px 6px 8px;margin:0 0 4px;position:relative;-webkit-overflow-scrolling:touch}
+.cfb::-webkit-scrollbar{display:none}.cfb[hidden]{display:none}
+.cfb .k{flex:none;width:84px;height:84px;border-radius:16px;background:#fff;border:1.5px solid #ECE9E2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;font-family:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.cfb .k img{height:34px;width:44px;object-fit:contain}
+.cfb .k b{font-size:11.5px;font-weight:700;color:#3F3E3A;white-space:nowrap;line-height:1.2}
+.cfb .k i{position:absolute;top:-6px;left:-6px;font-style:normal;min-width:20px;height:20px;border-radius:10px;border:2px solid #F2F1EE;box-sizing:border-box;background:#F1EEE8;color:#77756F;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;line-height:1}
+.cfb .k.on{border-color:#E8742A;background:#FFF6EF;box-shadow:0 0 0 3px rgba(232,116,42,.12)}.cfb .k.on b{color:#B4531A}.cfb .k.on i{background:#E8742A;color:#fff}
+@media(max-width:360px){.cfb .k{width:76px;height:78px}.cfb .k img{height:30px;width:34px}.cfb .k b{font-size:11px}}
+#pdfR .ci{height:18px;width:24px;vertical-align:-4px}
+#pdfR .fl{font-size:13px;color:#B4531A!important;font-weight:700}#pdfR .fl b{color:#1D1D1B}
 </style></head><body>
 <div id="lgn" aria-label="تسجيل الدخول"><div class="ls" id="lls"><div class="lin">
 <div class="lphb" id="lph"></div>
@@ -793,6 +806,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
     <button class="ac" data-f="in"><span class="e">🤝</span>استلام عهدة</button>
   </div>
   <div class="sec"><span id="secT">الحركات</span><span id="upd"></span></div>
+  <div class="cfb" id="cfb" hidden></div>
   <div class="list" id="list"><div class="empty">جارٍ التحميل…</div></div>
 </div>
 </div>
@@ -802,7 +816,22 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 var PIN='';try{PIN=localStorage.getItem('daftarPin')||''}catch(e){}
 var D=null,SEL='last',OPEN=false,BUSY=false,ARM=null,ARMT=0;
 try{SEL=localStorage.getItem('daftarSel')||'last'}catch(e){}
-var IC={'عدد وأدوات':'🔧','مواد بناء':'🧱','سيارات وبنزين':'⛽','البمب':'⚙️','نقل وكرين':'🚚','أخرى':'📦'};
+var CK={'المعدات':'tools','مواد البناء':'mat','المركبات':'car','المضخة':'pump','الأجهزة':'robot','النقل':'crane','مصروفات أخرى':'box','عدد وأدوات':'tools','مواد بناء':'mat','سيارات وبنزين':'car','البمب':'pump','نقل وكرين':'crane','أخرى':'box'};
+var CNEW={'عدد وأدوات':'المعدات','مواد بناء':'مواد البناء','سيارات وبنزين':'المركبات','البمب':'المضخة','نقل وكرين':'النقل','أخرى':'مصروفات أخرى'};
+function catN(c){c=String(c||'');return CNEW[c]||c}
+function CI(c){return '<img class="ci" src="cat/'+(CK[c]||'box')+'.png" alt="">'}
+var IC=CK,FLT='';
+function VR(d){d=d||D;if(!d||!d.rows)return [];if(!FLT)return d.rows;return d.rows.filter(function(r){return r.kind!=='in'&&catN(r.cat)===FLT})}
+function cfb(){var d=D,el=$('cfb');if(!el)return;if(!d||!d.rows){el.hidden=true;return}
+  var cnt={},tot=0;d.rows.forEach(function(r){if(r.kind==='in')return;var c=catN(r.cat);cnt[c]=(cnt[c]||0)+1;tot++});
+  if(FLT&&!cnt[FLT])FLT='';
+  if(!tot){el.hidden=true;el.innerHTML='';return}
+  var ord=(d.cats||[]).slice();Object.keys(cnt).forEach(function(c){if(ord.indexOf(c)<0)ord.push(c)});
+  var h='<button type="button" class="k'+(FLT?'':' on')+'" data-c=""><i>'+tot+'</i><img src="cat/all.png" alt=""><b>الكل</b></button>';
+  ord.forEach(function(c){if(!cnt[c])return;h+='<button type="button" class="k'+(FLT===c?' on':'')+'" data-c="'+esc(c)+'"><i>'+cnt[c]+'</i>'+CI(c)+'<b>'+esc(c)+'</b></button>'});
+  var sl=el.scrollLeft;el.innerHTML=h;el.hidden=false;el.scrollLeft=sl;
+  el.querySelectorAll('.k').forEach(function(b){b.onclick=function(){var c=b.dataset.c;FLT=(FLT===c?'':c);window._nR=null;draw();var o=el.querySelector('.k.on');if(o&&o.scrollIntoView)try{o.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}}});
+  el.classList.toggle('fd',el.scrollWidth>el.clientWidth+2)}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function f3(x){return Number(x||0).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})}
@@ -835,15 +864,16 @@ function draw(){
   $('sel').innerHTML=h;
   if($('admI'))$('admI').onclick=function(){OPEN=false;draw();ADM.open()};
   $('barB').onclick=function(){OPEN=!OPEN;draw()};
-  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd)D=JSON.parse(cd)}catch(e){}if(!D)$('list').innerHTML='<div class="empty">جارٍ التحميل…</div>';draw0();load()}});
+  document.querySelectorAll('.it').forEach(function(o){o.onclick=function(){SEL=o.dataset.k;FLT='';try{localStorage.setItem('daftarSel',SEL)}catch(e){}OPEN=false;D=null;window._nR=null;try{var cd=localStorage.getItem('daftarD_'+SEL);if(cd)D=JSON.parse(cd)}catch(e){}if(!D)$('list').innerHTML='<div class="empty">جارٍ التحميل…</div>';draw0();load()}});
   var ov=t.left<0;
   $('tiles').innerHTML='<div class="tl"><div class="k">🤝 المستلم'+(d.all?' (الإجمالي)':'')+'</div><div class="v" style="color:#17804F">'+f3(t.got)+'</div></div><div class="tl"><div class="k">🧾 المصروف</div><div class="v" style="color:#C0392B">'+f3(t.spent)+'</div></div><div class="tl '+(ov?'bad':'good')+'"><div class="k">'+(ov?'⚠️ العجز':'💰 المتبقي')+(d.all?' (الحالي)':'')+'</div><div class="v">'+f3(Math.abs(t.left))+'</div></div>';
   var pct=t.got>0?Math.round(t.spent/t.got*100):(t.spent>0?100:0),noInv=d.rows.filter(function(r){return r.kind!=='in'&&!r.link}).length;
   $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ الحركات مرفقة بفواتير بالكامل</span>')+'</div>';
   var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span class="c-inv"><i class="ivt">الفاتورة</i></span><span></span></div>';
-  if(!d.rows.length)L+='<div class="empty">لا توجد حركات في '+esc(name)+'</div>';
-  d.rows.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
-    var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' تمت تسويتها':' · رصيد مُرحّل <bdi dir="ltr">'+(r.carry>=0?'+':'')+f3(r.carry)+'</bdi>'):''):(IC[r.cat]||'📦')+' '+esc(r.desc);
+  cfb();var VRS=VR(d);
+  if(!VRS.length)L+='<div class="empty">لا توجد حركات في '+esc(name)+'</div>';
+  VRS.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
+    var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' تمت تسويتها':' · رصيد مُرحّل <bdi dir="ltr">'+(r.carry>=0?'+':'')+f3(r.carry)+'</bdi>'):''):CI(r.cat)+esc(r.desc);
     L+='<div class="row'+(rec?' rec':'')+'"><span class="c-date"><i class="dfull">'+r.date+'</i><i class="dsh">'+String(r.date).slice(0,5)+'</i></span><span class="c-n"><span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span>'+(rec?'<span class="cst '+(r.n===d.lastN?'op':'cl')+'">'+(r.n===d.lastN?'مفتوحة':'مغلقة')+'</span>':'')+'</span>'+
     '<div class="x"><div class="ds">'+ds+'</div><div class="mt2 d">'+r.date+' · <span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span>'+(rec?'':(r.link?' · <a href="'+esc(r.link)+'" target="_blank" style="color:#17804F">📄 الفاتورة</a>':' · <span style="color:#B07300">⚠️ بدون فاتورة</span>'))+'</div>'+
     (rec?'':'<div class="mt2" style="display:none"></div>')+'</div>'+
@@ -851,7 +881,7 @@ function draw(){
     '<span class="c-inv">'+(rec?'':(r.link?'<button class="invbtn" data-iv="'+r.src+'" aria-label="عرض الفاتورة">📄</button>':'<span class="ivn" title="بدون فاتورة">—</span>'))+'</span>'+
     '<span class="acts2"><button class="ib ed" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="تعديل">✏️</button><button class="ib dl" data-s="'+r.src+'" data-g="'+esc(r.sig)+'" aria-label="حذف">🗑</button></span></div>'});
   
-  var LE=$('list'),nR=d.rows.length,atB=LE.scrollHeight-LE.scrollTop-LE.clientHeight<40,goB=window._nR==null||nR>window._nR||atB,keep=LE.scrollTop;
+  var LE=$('list'),nR=VRS.length,atB=LE.scrollHeight-LE.scrollTop-LE.clientHeight<40,goB=window._nR==null||nR>window._nR||atB,keep=LE.scrollTop;
   LE.innerHTML=L;window._nR=nR;
   if(window.swInit)swInit();
   if(goB)LE.scrollTop=LE.scrollHeight;else LE.scrollTop=keep;
@@ -1285,7 +1315,7 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
  function close(){W.classList.remove('on')}
  document.getElementById('ivX').onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});W.addEventListener('click',function(e){if(e.target===W)close()});
  window.showInv=function(src){var r=(D&&D.rows||[]).filter(function(x){return String(x.src)===String(src)})[0];if(!r)return;var key=fid(r.link),M=document.getElementById('ivM');
-  document.getElementById('ivT').textContent=((window.IC&&IC[r.cat])||'📦')+' '+(r.desc||'فاتورة');document.getElementById('ivA').innerHTML=f3(r.amt)+'<small>د.ك</small>';document.getElementById('ivS').textContent=r.date+' · عهدة '+r.n+(r.cat?' · '+r.cat:'');
+  document.getElementById('ivT').innerHTML=CI(r.cat)+esc(r.desc||'فاتورة');document.getElementById('ivA').innerHTML=f3(r.amt)+'<small>د.ك</small>';document.getElementById('ivS').textContent=r.date+' · عهدة '+r.n+(r.cat?' · '+catN(r.cat):'');
   W._k=key;
   var put=function(u){if(W._k===key){M.innerHTML='<img alt="صورة الفاتورة" src="'+u+'">'}};
   if(MEM[key]){put(MEM[key]);W.classList.add('on');return}
@@ -1308,22 +1338,21 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
  var W=document.createElement('div');W.id='pdfW';W.innerHTML='<div><span class="sp"></span>جارٍ تجهيز ملف PDF…</div>';document.body.appendChild(W);
  var busy=false,p2=function(x){return ('0'+x).slice(-2)},E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var F=function(x){x=+x||0;var s=Math.abs(x).toFixed(3).split('.');return (x<0?'-':'')+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+s[1]};
- var IC={'عدد وأدوات':'🔧','مواد بناء':'🧱','سيارات وبنزين':'⛽','البمب':'⚙️','نقل وكرين':'🚚','أخرى':'📦'};
  function title(){var d=D;if(d.all)return {nm:'إجمالي العهد',st:'',meta:'من '+d.first+' · عدد العهد: '+d.custodies.length};var c=d.custodies.filter(function(x){return x.n===d.n})[0]||{};return {nm:'عهدة '+d.n,st:d.n===d.lastN?'مفتوحة':'مغلقة',meta:'استلام '+(c.date||'')}}
  function build(){
-  var d=D,t=d.tiles||{got:0,spent:0,left:0},rows=d.rows||[],T=title(),nw=new Date();
-  var doc=0,und=0,ne=0,ni=0;rows.forEach(function(r){if(r.kind==='exp'){ne++;if(r.link)doc+=r.amt;else und+=r.amt;if(r.link)ni++}});
+  var d=D,t=d.tiles||{got:0,spent:0,left:0},rows=VR(d),T=title(),nw=new Date(),fs=0;rows.forEach(function(r){fs+=+r.amt||0});
+  var doc=0,und=0,ne=0,ni=0;(d.rows||[]).forEach(function(r){if(r.kind==='exp'){if(r.link)doc+=r.amt;else und+=r.amt}});rows.forEach(function(r){if(r.kind==='exp'){ne++;if(r.link)ni++}});
   var pc=t.got>0?Math.round(t.spent/t.got*100):0,ov=t.left<0;
-  var h='<div class="rh"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><div class="tx"><h2>كشف حركات العهدة</h2><p>'+E(T.nm)+(T.st?' · <span class="'+(T.st==='مفتوحة'?'op':'cl')+'">'+T.st+'</span>':'')+' · '+E(T.meta)+'</p></div><div class="dt">تاريخ الإصدار<b>'+p2(nw.getDate())+'/'+p2(nw.getMonth()+1)+'/'+nw.getFullYear()+' · '+p2(nw.getHours())+':'+p2(nw.getMinutes())+'</b>'+(d.me&&d.me.name?'<span>بواسطة: '+E(d.me.name)+'</span>':'')+'</div></div>';
+  var h='<div class="rh"><div class="pj"><b>قسيمة 313</b><small>المطلاع</small></div><div class="tx"><h2>كشف حركات العهدة</h2><p>'+E(T.nm)+(T.st?' · <span class="'+(T.st==='مفتوحة'?'op':'cl')+'">'+T.st+'</span>':'')+' · '+E(T.meta)+'</p>'+(FLT?'<p class="fl">'+CI(FLT)+'التصنيف: <b>'+E(FLT)+'</b></p>':'')+'</div><div class="dt">تاريخ الإصدار<b>'+p2(nw.getDate())+'/'+p2(nw.getMonth()+1)+'/'+nw.getFullYear()+' · '+p2(nw.getHours())+':'+p2(nw.getMinutes())+'</b>'+(d.me&&d.me.name?'<span>بواسطة: '+E(d.me.name)+'</span>':'')+'</div></div>';
   h+='<div class="rt"><div class="g"><small>🤝 رصيد العهدة</small><b>'+F(t.got)+'</b><i>د.ك</i></div><div class="r"><small>🧾 إجمالي المصروفات</small><b>'+F(t.spent)+'</b><i>موثّق '+F(doc)+' · غير موثّق '+F(und)+'</i></div><div class="'+(ov?'r':'g')+'"><small>'+(ov?'⚠️ عجز العهدة':'💰 الرصيد المتبقي')+'</small><b>'+F(Math.abs(t.left))+'</b><i>نسبة الصرف '+pc+'%</i></div></div>';
-  h+='<div class="rs"><span>الحركات</span><span>'+rows.length+' حركة · '+ne+' مصروف · '+ni+' بفاتورة</span></div>';
+  h+='<div class="rs"><span>'+(FLT?'حركات التصنيف: '+E(FLT):'الحركات')+'</span><span>'+rows.length+' حركة · '+ne+' مصروف · '+ni+' بفاتورة</span></div>';
   h+='<div class="tb"><div class="tr th"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span class="n">المبلغ</span><span class="n">المتبقي</span><span class="c">الفاتورة</span></div>';
-  rows.forEach(function(r){var isin=r.kind==='in',ds=isin?('🤝 استلام العهدة'+(r.carry?' · رصيد مرحّل '+F(r.carry):'')):((IC[r.cat]||'📦')+' '+E(r.desc));
-   h+='<div class="tr'+(isin?' in':'')+'"><span>'+E(r.date)+'</span><span><i class="nb">عهدة '+r.n+'</i></span><span class="d">'+ds+(isin||!r.cat?'':'<small>'+E(r.cat)+'</small>')+'</span><span class="n'+(isin?' p':'')+'">'+(isin?'+':'')+F(r.amt)+'</span><span class="n '+(r.left<0?'neg':'pos')+'">'+F(r.left)+'</span><span class="c">'+(isin?'':(r.link?'<i class="ok">✓ موثّقة</i>':'<i class="no">بدون فاتورة</i>'))+'</span></div>'});
+  rows.forEach(function(r){var isin=r.kind==='in',ds=isin?('🤝 استلام العهدة'+(r.carry?' · رصيد مرحّل '+F(r.carry):'')):(CI(r.cat)+E(r.desc));
+   h+='<div class="tr'+(isin?' in':'')+'"><span>'+E(r.date)+'</span><span><i class="nb">عهدة '+r.n+'</i></span><span class="d">'+ds+(isin||!r.cat?'':'<small>'+E(catN(r.cat))+'</small>')+'</span><span class="n'+(isin?' p':'')+'">'+(isin?'+':'')+F(r.amt)+'</span><span class="n '+(r.left<0?'neg':'pos')+'">'+F(r.left)+'</span><span class="c">'+(isin?'':(r.link?'<i class="ok">✓ موثّقة</i>':'<i class="no">بدون فاتورة</i>'))+'</span></div>'});
   if(!rows.length)h+='<div class="tr"><span class="d" style="grid-column:1/-1;text-align:center">لا توجد حركات</span></div>';
-  h+='<div class="tr tf"><span></span><span></span><span>الإجمالي</span><span class="n">'+F(t.spent)+'</span><span class="n">'+F(t.left)+'</span><span></span></div></div>';
+  h+=FLT?'<div class="tr tf"><span></span><span></span><span>إجمالي '+E(FLT)+'</span><span class="n">'+F(fs)+'</span><span></span><span></span></div></div>':'<div class="tr tf"><span></span><span></span><span>الإجمالي</span><span class="n">'+F(t.spent)+'</span><span class="n">'+F(t.left)+'</span><span></span></div></div>';
   var R=document.createElement('div');R.id='pdfR';R.innerHTML=h;document.body.appendChild(R);return R}
- function fname(){var n=new Date(),d=n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate());return 'كشف_العهدة_'+((window.D&&D.all)?'إجمالي_العهد':'عهدة_'+((window.D&&D.n)||''))+'_'+d+'.pdf'}
+ function fname(){var n=new Date(),d=n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate());return 'كشف_العهدة_'+((window.D&&D.all)?'إجمالي_العهد':'عهدة_'+((window.D&&D.n)||''))+(FLT?'_'+FLT.replace(/ /g,'_'):'')+'_'+d+'.pdf'}
  B.onclick=function(){
   if(busy)return;if(!window.D){toast('انتظر تحميل البيانات');return}
   busy=true;W.classList.add('on');var el=null;
