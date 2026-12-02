@@ -392,7 +392,7 @@ select.in{-webkit-appearance:none;appearance:none;min-height:46px;background:#ff
 #pdfW .sp{width:18px;height:18px;border:3px solid #F5C9A8;border-top-color:#E8742A;border-radius:50%;animation:pdfs .8s linear infinite}
 @keyframes pdfs{to{transform:rotate(360deg)}}
 html.pdfx,html.pdfx body{overflow:visible!important;height:auto!important}
-html.pdfx .wrap{position:static!important;height:auto!important;transform:none!important;width:auto!important}
+html.pdfx .wrap{position:absolute!important;left:0!important;right:auto!important;top:0!important;bottom:auto!important;height:auto!important;transform:none!important;width:min(100%,1000px)!important;max-width:none!important;margin:0!important}
 html.pdfx .pad{display:block!important;height:auto!important}
 html.pdfx .pad>.list,html.pdfx #list{overflow:visible!important;max-height:none!important;height:auto!important}
 html.pdfx *{letter-spacing:normal!important;box-shadow:none!important;text-shadow:none!important}html.pdfx .swb{display:none!important}html.pdfx .swp .row{transform:none!important}
@@ -1298,18 +1298,26 @@ document.addEventListener('scroll',function(){if(OPEN)close(OPEN)},true);
   busy=true;W.classList.add('on');var H=document.documentElement;
   libs().then(function(){
    H.classList.add('pdfx');var el=document.querySelector('.wrap');
-   return new Promise(function(r){setTimeout(r,120)}).then(function(){
-    var w=el.scrollWidth,h=el.scrollHeight;
-    return html2canvas(el,{scale:2,backgroundColor:getComputedStyle(document.body).backgroundColor||'#F5F3EE',useCORS:true,logging:false,width:w,height:h,windowWidth:document.documentElement.clientWidth,windowHeight:h,scrollX:0,scrollY:0,
-     ignoreElements:function(x){return x.id==='pdfW'||x.id==='pdfB'||x.id==='toast'}})
+   return new Promise(function(r){setTimeout(r,150)}).then(function(){
+    var R=el.getBoundingClientRect(),w=Math.ceil(el.scrollWidth),h=Math.ceil(el.scrollHeight),X=R.left+window.scrollX,Y=R.top+window.scrollY;
+    var LS=w>760,PW=LS?841.89:595.28,PH=LS?595.28:841.89,M=22,FT=18,sc=(PW-2*M)/w,ph=(PH-2*M-FT)/sc;
+    // نقاط القطع: نهاية كل صف وكل جزء، عشان ما ينقص صف بين صفحتين
+    var cuts=[];document.querySelectorAll('.wrap header,.wrap .tiles,.wrap .prg,.wrap .acts,.wrap .sec,#list .hd,#list .swp,#list>.row,#list .row').forEach(function(e){var b=e.getBoundingClientRect();if(b.height>0)cuts.push(Math.round(b.bottom-R.top))});
+    cuts.push(h);cuts=cuts.filter(function(v,i,s){return v>0&&v<=h&&s.indexOf(v)===i}).sort(function(x,y){return x-y});
+    var hdE=document.querySelector('#list .hd'),hb=hdE?hdE.getBoundingClientRect():null,hT=hb?Math.round(hb.top-R.top):0,hH=hb?Math.ceil(hb.height):0;
+    var pages=[],s=0;while(s<h-1){var cap=ph-(pages.length&&hb&&s>hT?hH:0),lim=s+cap,e=0;cuts.forEach(function(c){if(c>s+20&&c<=lim)e=c});if(!e)e=Math.min(h,lim);pages.push([s,e]);s=e}
+    var bg=getComputedStyle(document.body).backgroundColor||'#F5F3EE',opt=function(y0,hh){return {scale:2,backgroundColor:bg,useCORS:true,logging:false,x:X,y:Y+y0,width:w,height:hh,windowWidth:document.documentElement.clientWidth,windowHeight:Math.max(h+Y,window.innerHeight),scrollX:0,scrollY:0,ignoreElements:function(x){return x.id==='pdfW'||x.id==='pdfB'||x.id==='toast'}}};
+    var J=window.jspdf.jsPDF,pdf=new J({unit:'pt',format:'a4',orientation:LS?'landscape':'portrait',compress:true}),n=pages.length;
+    function foot(i){var c=document.createElement('canvas'),k=3;c.width=Math.round((PW-2*M)*k);c.height=FT*k;var g=c.getContext('2d');g.fillStyle='#8C8984';g.font='600 '+(9*k)+'px Cairo, sans-serif';g.textBaseline='middle';g.direction='rtl';g.textAlign='right';g.fillText('دفتر العهدة · '+((window.D&&D.all)?'إجمالي العهد':'عهدة '+((window.D&&D.n)||'')),c.width,c.height/2);g.textAlign='left';g.fillText('صفحة '+(i+1)+' من '+n,0,c.height/2);return c.toDataURL('image/png')}
+    var big=(w*h*4)<12e6,all=null,i=0,hdI=null;
+    function put(cv,pg){var hh=pg[1]-pg[0],top=M;if(i>0)pdf.addPage('a4',LS?'landscape':'portrait');if(i>0&&hdI&&pg[0]>hT){pdf.addImage(hdI,'JPEG',M,M,PW-2*M,hH*sc);top=M+hH*sc}pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',M,top,PW-2*M,hh*sc);pdf.addImage(foot(i),'PNG',M,PH-M-FT+6,PW-2*M,FT);i++}
+    function next(){if(i>=n)return pdf;var pg=pages[i];
+     if(big){var c=document.createElement('canvas'),k=all.width/w;c.width=all.width;c.height=Math.round((pg[1]-pg[0])*k);c.getContext('2d').drawImage(all,0,Math.round(pg[0]*k),c.width,c.height,0,0,c.width,c.height);put(c,pg);return next()}
+     return html2canvas(el,opt(pg[0],pg[1]-pg[0])).then(function(cv){put(cv,pg);return next()})}
+    return (big?html2canvas(el,opt(0,h)).then(function(cv){all=cv;if(hb){var c=document.createElement('canvas'),k=cv.width/w;c.width=cv.width;c.height=Math.round(hH*k);c.getContext('2d').drawImage(cv,0,Math.round(hT*k),c.width,c.height,0,0,c.width,c.height);hdI=c.toDataURL('image/jpeg',0.93)}}):(hb?html2canvas(el,opt(hT,hH)).then(function(cv){hdI=cv.toDataURL('image/jpeg',0.93)}):Promise.resolve())).then(next);
    })
-  }).then(function(cv){
+  }).then(function(pdf){
    H.classList.remove('pdfx');
-   var J=window.jspdf.jsPDF,pw=595.28,ph=cv.height*pw/cv.width,MAX=14000,pdf=null,y=0,pxPer=cv.width/pw;
-   while(y<ph-0.5){var sh=Math.min(MAX,ph-y),c=document.createElement('canvas');c.width=cv.width;c.height=Math.round(sh*pxPer);
-    c.getContext('2d').drawImage(cv,0,Math.round(y*pxPer),cv.width,c.height,0,0,cv.width,c.height);
-    if(!pdf)pdf=new J({unit:'pt',format:[pw,sh],orientation:'portrait',compress:true});else pdf.addPage([pw,sh],'portrait');
-    pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,pw,sh);y+=sh}
    var nm=fname(),blob=pdf.output('blob'),f=null;
    try{f=new File([blob],nm,{type:'application/pdf'})}catch(e){}
    if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){
