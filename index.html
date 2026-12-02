@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1945">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1950">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1242,7 +1242,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
  /* ===== تنبيهات الجوال (لمدير النظام فقط) ===== */
  var FBC={apiKey:"AIzaSyB6-FWU49wwSnEZ9slkBpyZO12cGb0pvJ0",authDomain:"daftar-alohda.firebaseapp.com",projectId:"daftar-alohda",storageBucket:"daftar-alohda.firebasestorage.app",messagingSenderId:"813867902478",appId:"1:813867902478:web:225829573f99eccc49fe5f"};
  var VAPID="BDcPDyHz3FG9y2WFMkLEpvQcShQz8EReh3NOkSLA1ktSOvxKgnXXeL4zVDPWmJtf4b_-SyWNxftSfhyDo1bJyxU";
- var PL=null,PBUSY='',PMSG='';
+ var PL=null,PBUSY='',PMSG='',PSTEP='';
  function ldS(src){return new Promise(function(ok,no){if(document.querySelector('script[src="'+src+'"]'))return ok();var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){no(new Error('تعذّر تحميل خدمة التنبيهات'))};document.head.appendChild(s)})}
  function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)}
  function isSA(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(x){return false}}
@@ -1253,6 +1253,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
   else if(!pushOK())h+='<div class="nwarn">هذا المتصفح لا يدعم التنبيهات. استخدم كروم أو التطبيق المثبّت على الشاشة الرئيسية.</div>';
   else if(window.Notification&&Notification.permission==='denied')h+='<div class="nwarn">التنبيهات مرفوضة لهذا التطبيق من إعدادات الجهاز. فعّلها من الإعدادات ثم أعد المحاولة.</div>';
   else h+='<button class="nbtn" id="nOn"'+(PBUSY?' disabled':'')+'>'+(PBUSY==='on'?'جارٍ التفعيل…':'🔔 تفعيل التنبيهات على هذا الجهاز')+'</button>';
+  if(PBUSY==='on')h+='<div class="nmsg nstep">'+e(PSTEP)+'</div>';
   if(PMSG)h+='<div class="nmsg">'+PMSG+'</div>';
   h+='</div><div class="ncard"><h4>📱 الأجهزة المفعّلة</h4>';
   if(!PL)h+='<div class="nem">جارٍ التحميل…</div>';
@@ -1262,14 +1263,18 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1||innerHe
   h+='</div>';B.innerHTML='<div class="nwrap">'+h+'</div>';
   var on=$a('nOn');if(on)on.onclick=enablePush;var t=$a('nTst');if(t)t.onclick=function(){PBUSY='t';PMSG='';ntf();run('aPushTest').then(function(r){PBUSY='';PMSG=r&&r.sent?'✅ تم إرسال إشعار تجريبي إلى '+r.sent+' جهاز.':'⚠️ لم يصل الإشعار'+(r&&r.errs&&r.errs.length?': '+e(r.errs[0]).slice(0,120):'');ntf()}).catch(function(x){PBUSY='';PMSG='⚠️ '+e(x.message);ntf()})};
   B.querySelectorAll('.nx').forEach(function(b){b.onclick=function(){run('aPushDel',b.dataset.id).then(function(r){PL=r;PMSG='';ntf()}).catch(function(x){PMSG='⚠️ '+e(x.message);ntf()})}})}
- function enablePush(){PBUSY='on';PMSG='';ntf();
-  var reg;Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('لم يتم السماح بالإشعارات على هذا الجهاز');
-   return navigator.serviceWorker.register('sw.js')}).then(function(r){reg=r;return navigator.serviceWorker.ready})
-  .then(function(){return ldS('lib/firebase-app-compat.js')}).then(function(){return ldS('lib/firebase-messaging-compat.js')})
-  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg})})
-  .then(function(tok){if(!tok)throw new Error('تعذّر الحصول على رمز الجهاز');return run('aPushReg',tok,window.DEVS||'')})
-  .then(function(r){PL=r;PBUSY='';PMSG='✅ تم تفعيل التنبيهات على هذا الجهاز. اضغط «إرسال إشعار تجريبي» للتأكد.';ntf()})
-  .catch(function(x){PBUSY='';PMSG='⚠️ '+e(x&&x.message||x);ntf()})}
+ function TO(p,ms,st){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('توقف عند: '+st))},ms)})])}
+ function stp(t){PSTEP=t;var m=document.querySelector('#adm .nstep');if(m)m.textContent=t}
+ function enablePush(){PBUSY='on';PMSG='';PSTEP='';ntf();
+  var reg;stp('1/4 · طلب إذن الإشعارات…');
+  var pr;try{pr=Notification.requestPermission()}catch(x){pr=null}
+  if(!pr||!pr.then)pr=new Promise(function(ok){Notification.requestPermission(ok)});
+  TO(pr,90000,'إذن الإشعارات').then(function(p){if(p!=='granted')throw new Error(p==='denied'?'الإشعارات مرفوضة لهذا التطبيق من إعدادات الجهاز':'لم يتم السماح بالإشعارات');
+   stp('2/4 · تجهيز التطبيق…');return TO(navigator.serviceWorker.register('sw.js').then(function(r){reg=r;return navigator.serviceWorker.ready}),20000,'تجهيز التطبيق')})
+  .then(function(){stp('3/4 · الاتصال بخدمة التنبيهات…');return TO(ldS('lib/firebase-app-compat.js').then(function(){return ldS('lib/firebase-messaging-compat.js')}).then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg})}),40000,'خدمة التنبيهات')})
+  .then(function(tok){if(!tok)throw new Error('تعذّر الحصول على رمز الجهاز');stp('4/4 · حفظ الجهاز في السيرفر…');return TO(run('aPushReg',tok,window.DEVS||''),30000,'حفظ الجهاز')})
+  .then(function(r){PL=r;PBUSY='';PSTEP='';PMSG='✅ تم تفعيل التنبيهات على هذا الجهاز. اضغط «إرسال إشعار تجريبي» للتأكد.';ntf()})
+  .catch(function(x){PBUSY='';var m=String(x&&(x.code||'')+' '+(x.message||x)).trim();PMSG='⚠️ '+e(m)+(PSTEP?'<br><small>'+e(PSTEP)+'</small>':'');PSTEP='';ntf()})}
  function fetchAll(){
   run('aUsers').then(function(r){U=r;if(TAB==='u'||TAB==='r')show()}).catch(function(x){B.innerHTML='<div class="empty">⚠️ '+e(x.message)+'</div>'});
   run('aPushList').then(function(r){PL=r;if(TAB==='n')show()}).catch(function(){PL=[]});
