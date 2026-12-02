@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1745">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="build" content="20261202-1755">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفتر العهدة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -775,6 +775,7 @@ body:has(.ov.on) .toast{bottom:auto;top:16px}
 .cfb .k img{height:18px;width:24px;object-fit:contain;pointer-events:none}
 .cfb .k b{font-size:10px;font-weight:700;color:#3F3E3A;white-space:nowrap;line-height:1.15}
 .cfb .k i{position:absolute;top:-6px;left:-6px;font-style:normal;min-width:15px;height:15px;border-radius:8px;border:1.5px solid #F2F1EE;box-sizing:border-box;background:#F1EEE8;color:#77756F;font-size:8.5px;font-weight:800;display:grid;place-items:center;padding:0 3px;line-height:1}
+.cfb .k.z:not(.on){opacity:.5}.cfb .k.z:not(.on) img{filter:grayscale(1)}
 .cfb .k.on{border-color:#E8742A;background:#FFF6EF;box-shadow:0 0 0 2px rgba(232,116,42,.12)}.cfb .k.on b{color:#B4531A}.cfb .k.on i{background:#E8742A;color:#fff}
 #pdfR .ci{height:18px;width:24px;vertical-align:-4px}
 #pdfR .fl{font-size:13px;color:#B4531A!important;font-weight:700}#pdfR .fl b{color:#1D1D1B}
@@ -823,11 +824,10 @@ var IC=CK,FLT='';
 function VR(d){d=d||D;if(!d||!d.rows)return [];if(!FLT)return d.rows;return d.rows.filter(function(r){return r.kind!=='in'&&catN(r.cat)===FLT})}
 function cfb(){var d=D,el=$('cfb');if(!el)return;if(!d||!d.rows){el.hidden=true;return}
   var cnt={},tot=0;d.rows.forEach(function(r){if(r.kind==='in')return;var c=catN(r.cat);cnt[c]=(cnt[c]||0)+1;tot++});
-  if(FLT&&!cnt[FLT])FLT='';
-  if(!tot){el.hidden=true;el.innerHTML='';return}
-  var ord=(d.cats||[]).slice();Object.keys(cnt).forEach(function(c){if(ord.indexOf(c)<0)ord.push(c)});
+  var ord=(d.cats||[]).slice();if(FLT&&ord.indexOf(FLT)<0&&!cnt[FLT])FLT='';
+  if(!ord.length&&!tot){el.hidden=true;el.innerHTML='';return}Object.keys(cnt).forEach(function(c){if(ord.indexOf(c)<0)ord.push(c)});
   var h='<button type="button" class="k'+(FLT?'':' on')+'" data-c=""><i>'+tot+'</i><img src="cat/all.png" alt=""><b>الكل</b></button>';
-  ord.forEach(function(c){if(!cnt[c])return;h+='<button type="button" class="k'+(FLT===c?' on':'')+'" data-c="'+esc(c)+'"><i>'+cnt[c]+'</i>'+CI(c)+'<b>'+esc(c)+'</b></button>'});
+  ord.forEach(function(c){var n=cnt[c]||0;h+='<button type="button" class="k'+(FLT===c?' on':'')+(n?'':' z')+'" data-c="'+esc(c)+'"><i>'+n+'</i>'+CI(c)+'<b>'+esc(c)+'</b></button>'});
   var sl=el.scrollLeft;el.innerHTML=h;el.hidden=false;el.scrollLeft=sl;
   el.querySelectorAll('.k').forEach(function(b){b.onclick=function(){var c=b.dataset.c;FLT=(FLT===c?'':c);window._nR=null;draw();var o=el.querySelector('.k.on');if(o&&o.scrollIntoView)try{o.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}}});
   el.classList.toggle('fd',el.scrollWidth>el.clientWidth+2)}
@@ -870,7 +870,7 @@ function draw(){
   $('prg').innerHTML='<div class="pbar"><i style="width:'+Math.min(100,pct)+'%;background:'+(pct>100?'#C0392B':'#E8742A')+'"></i></div><div class="pinfo"><span>نسبة الصرف <b>'+pct+'%</b> من المتاح</span>'+(noInv?'<span class="pw">⚠️ '+noInv+' بدون فاتورة</span>':'<span class="pok">✓ الحركات مرفقة بفواتير بالكامل</span>')+'</div>';
   var L='<div class="hd"><span>التاريخ</span><span>العهدة</span><span>الوصف</span><span style="text-align:left">المبلغ</span><span style="text-align:left">المتبقي<i class="hdx"> من العهدة</i></span><span class="c-inv"><i class="ivt">الفاتورة</i></span><span></span></div>';
   cfb();var VRS=VR(d);
-  if(!VRS.length)L+='<div class="empty">لا توجد حركات في '+esc(name)+'</div>';
+  if(!VRS.length)L+='<div class="empty">'+(FLT?'لا توجد حركات في تصنيف «'+esc(FLT)+'»':'لا توجد حركات في '+esc(name))+'</div>';
   VRS.forEach(function(r){var cc=chipCol(r.n),rec=r.kind==='in';
     var ds=rec?'🤝 استلام العهدة'+(r.n>1?(r.mode==='تسوية'?' · عهدة '+(r.n-1)+' تمت تسويتها':' · رصيد مُرحّل <bdi dir="ltr">'+(r.carry>=0?'+':'')+f3(r.carry)+'</bdi>'):''):CI(r.cat)+esc(r.desc);
     L+='<div class="row'+(rec?' rec':'')+'"><span class="c-date"><i class="dfull">'+r.date+'</i><i class="dsh">'+String(r.date).slice(0,5)+'</i></span><span class="c-n"><span class="chip" style="background:'+cc[0]+';color:'+cc[1]+'">عهدة '+r.n+'</span>'+(rec?'<span class="cst '+(r.n===d.lastN?'op':'cl')+'">'+(r.n===d.lastN?'مفتوحة':'مغلقة')+'</span>':'')+'</span>'+
